@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence model — Moria Vault</title>
+<meta name="description" content="How Moria Vault grades every fact: document-level receipts, field-level provenance, bitemporal replay. And what 190 competitor teardowns found when they checked who actually shows receipts.">
+<style>
+:root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--good:#7fb069;--bad:#c46a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 24px 80px}
+header{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wm{font-weight:700;letter-spacing:.22em;font-size:14px}
+nav a{color:var(--dim);text-decoration:none;margin-right:16px;font-size:12px;letter-spacing:.06em}
+nav a:hover{color:var(--accent)}
+.tag{margin-left:auto;color:var(--dim);font:11px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:26px;font-weight:650;margin:36px 0 8px;max-width:720px;line-height:1.25}
+h1 em{color:var(--accent);font-style:normal}
+.sub{color:var(--dim);max-width:680px;margin-bottom:32px}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:44px 0 14px;font-weight:600}
+table{border-collapse:collapse;width:100%;max-width:1080px;font-size:12.5px}
+th{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tr:hover td{background:#0f1216}
+.g{font:11px ui-monospace,monospace;letter-spacing:.05em;white-space:nowrap}
+.gA{color:var(--good)}.gC{color:var(--accent)}.gX{color:var(--bad)}
+pre{background:#0f1216;border:1px solid var(--line);padding:16px;overflow-x:auto;font:12px/1.6 ui-monospace,monospace;max-width:880px}
+.k{color:var(--accent)}.v{color:var(--good)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;max-width:1080px;border-top:1px solid var(--line)}
+.cell{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
+.cell b{display:block;font:11px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.cell span{color:var(--dim)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font:11px ui-monospace,monospace}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<span class="wm">MORIA VAULT</span>
+<nav><a href="index.html">Home</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<span class="tag">every fact carries a document</span>
+</header>
+
+<h1>The industry's trust layer is a claim.<br><em>Ours is a document.</em></h1>
+<p class="sub">We tore down 190 competitor products — deal graphs, enrichment platforms, expert networks, terminals. One cell of the provenance table is empty across the entire cohort: nobody ships document-level evidence <b>and</b> field-level grading <b>and</b> a public verification ledger at the same time.</p>
+
+<h2>What 190 teardowns found</h2>
+<table>
+<thead><tr><th>Product</th><th>Provenance grade</th><th>What they actually show</th><th>What they hide</th></tr></thead>
+<tbody>
+<tr><td>RelSci / BoardEx</td><td class="g gX">CLAIMED</td><td>"350 analysts, 2-source corroboration" — a brand statement</td><td>Raw evidence discarded; no citations, no clocks, no confidence in the UI</td></tr>
+<tr><td>PitchBook</td><td class="g gX">CLAIMED (premium layer)</td><td>Click-through citations only where sources are already public</td><td>Valuations = proprietary formula on 41% of rounds; LP preferences, non-public financials receipt-less <b>by design</b></td></tr>
+<tr><td>Bloomberg PORT</td><td class="g gX">ATTESTED</td><td>GP-reported NAVs marked "validated"</td><td>"Validated" means schema-checked, not truth-checked — the receipt is a claim by the fund</td></tr>
+<tr><td>Preqin</td><td class="g gX">ATTESTED</td><td>Fund closes self-submitted by 6,900+ GPs</td><td>LP data via researcher phone interviews; zero per-field receipts</td></tr>
+<tr><td>Tegus / expert networks</td><td class="g gX">TESTIMONY</td><td>300,000+ transcripts — dated documents containing undated claims</td><td>Our receipts end at the filing; theirs end at what someone said</td></tr>
+<tr><td>ZoomInfo</td><td class="g gC">FIELD (weak)</td><td>accuracyScore 70–99, last-verified dates</td><td>Score floor of 70 by design; "valid Jul 1" stamped on two-year-old stale roles</td></tr>
+<tr><td>Crunchbase</td><td class="g gC">FIELD (self-report)</td><td>"Verified" badges</td><td>The company's own website counts as an independent source; accuracy page contradicts itself on the same page (14.2% vs 1.6%)</td></tr>
+<tr><td>Apollo</td><td class="g gC">FIELD (opaque)</td><td>97% accuracy badge</td><td>Own docs admit waterfall credits "typically 1–4, may result in 20+"; independent accuracy 50–90%</td></tr>
+<tr><td>FactSet / LSEG ownership</td><td class="g gC">MODELLED</td><td>"As-reported" vs "consolidated" split (an admission the headline view is adjudicated)</td><td>Carry-forward blend keeps stale holdings "current"; the ~30pp US depth over public data is almost entirely 13F</td></tr>
+<tr><td>Carta</td><td class="g gC">SUBMITTED</td><td>Real cap tables — the strongest private-data hoard</td><td>Attestation-based; 2024: sales desk cold-pitched from clients' confidential cap tables</td></tr>
+<tr><td>Affinity</td><td class="g gA">FIELD (category best)</td><td>Per-cell source chip, refresh cadence, override state, change history</td><td>Stops at vendor name — no document, no accuracy ledger, cannot answer "what was it in March"</td></tr>
+<tr><td><b>Moria Vault</b></td><td class="g gA">DOCUMENT + FIELD + LEDGER</td><td>Every value: source document, acquisition date, grade, confidence, replayable as-of</td><td>Nothing — the gaps are published on <a href="status.html">Status</a> with denominators</td></tr>
+</tbody>
+</table>
+
+<h2>The grading scheme</h2>
+<div class="grid">
+<div class="cell"><b>A · Documented</b><span>Traced to a primary document we hold: an SEC filing, a deed, a registry extract. Click-through to the artifact.</span></div>
+<div class="cell"><b>B · Corroborated</b><span>Two independent source families agree (e.g. a filing + a Wayback capture). Both cited.</span></div>
+<div class="cell"><b>C · Single-source</b><span>One source, named. No corroboration found — stated, not hidden.</span></div>
+<div class="cell"><b>D · Inferred</b><span>Model output (name matching, interval bracketing). The model, its inputs, and its weights ship with the claim.</span></div>
+<div class="cell"><b>U · Ungraded</b><span>Present but not yet verified. Renders as an explicit label — never a blank cell pretending to be data.</span></div>
+<div class="cell"><b>Replay</b><span>Every assertion carries valid-time and seen-time. Ask what we knew on any date, get that answer.</span></div>
+</div>
+
+<h2>A receipt, literally</h2>
+<pre>{
+  <span class="k">"value"</span>: <span class="v">"Amazon Com Inc holds X-Energy Inc"</span>,
+  <span class="k">"grade"</span>: <span class="v">"A"</span>,
+  <span class="k">"source"</span>: <span class="v">"SEC Form 13F, CIK 1018724"</span>,
+  <span class="k">"evidence_url"</span>: <span class="v">"https://www.sec.gov/Archives/edgar/data/1018724/…"</span>,
+  <span class="k">"reported_value_usd"</span>: <span class="v">1208766365</span>,
+  <span class="k">"period"</span>: <span class="v">"30-JUN-2026"</span>,
+  <span class="k">"acquired_at"</span>: <span class="v">"2026-10-14"</span>,
+  <span class="k">"verified_at"</span>: <span class="v">"2026-12-05"</span>,
+  <span class="k">"receipt_id"</span>: <span class="v">"13f-1018724-2026q2-xenergy"</span>,
+  <span class="k">"credits_charged"</span>: <span class="v">0</span>   <span style="color:#8b9298">// cache hit — free, always</span>
+}</pre>
+
+<h2>Why we can show this and they can't</h2>
+<p class="sub" style="max-width:760px">The rented spine: most of the cohort resells 20+ upstream subscriptions (their own field names leak it — <code>lseg_*</code>, <code>snp_*</code>, <code>bombora_*</code>). A vendor whose crown jewels are rented cannot ship receipts it doesn't hold. We parse source-direct — EDGAR, state registries, court records, property rolls, sanctions lists — and own the bytes. That is the whole structural argument, and it is why every answer can carry its document.</p>
+
+<footer>Moria Vault · demo slice: 600 companies from 24,556,066 SEC Form 13F holdings · full corpus on <a href="status.html">Status</a> · teardown evidence available on request</footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — Moria Vault API</title>
+<meta name="description" content="Moria Vault per-pull evidence API: contract, receipt shape, metering, MCP surface. Preview.">
+<style>
+:root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--good:#7fb069}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 24px 80px}
+header{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wm{font-weight:700;letter-spacing:.22em;font-size:14px}
+nav a{color:var(--dim);text-decoration:none;margin-right:16px;font-size:12px;letter-spacing:.06em}
+nav a:hover{color:var(--accent)}
+.tag{margin-left:auto;color:var(--dim);font:11px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:26px;font-weight:650;margin:36px 0 8px}
+.sub{color:var(--dim);max-width:720px;margin-bottom:28px}
+.pill{display:inline-block;font:11px ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;margin-left:10px;vertical-align:middle}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:40px 0 14px;font-weight:600}
+h3{font-size:14px;margin:26px 0 8px;font-family:ui-monospace,monospace}
+h3 .m{color:var(--accent);font-size:11px;letter-spacing:.06em;margin-right:8px}
+p{max-width:780px}
+pre{background:#0f1216;border:1px solid var(--line);padding:16px;overflow-x:auto;font:12px/1.6 ui-monospace,monospace;max-width:880px;margin:10px 0}
+code{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;max-width:880px;font-size:12.5px;margin:10px 0}
+th{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}
+td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font:11px ui-monospace,monospace}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<span class="wm">MORIA VAULT</span>
+<nav><a href="index.html">Home</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<span class="tag">v0.1 · machine surfaces live</span>
+</header>
+
+<h1>API<span class="pill">PREVIEW — keys opening Jan 2027</span></h1>
+<p class="sub">The contract below is final and is exactly what the demo pages on this site run against. Machine surfaces (<code>llms.txt</code>, <code>openapi.json</code>, this page) are live now; authenticated pulls open with the first key cohort — <a href="mailto:hello@moriavault.com?subject=API%20preview%20keys">request a key</a>.</p>
+
+<h2>Principles</h2>
+<table><tbody>
+<tr><td style="width:190px"><b>Receipts, not rows</b></td><td>Every value returns with grade, source, evidence URL, verified_at, receipt_id. A response without receipts is a bug.</td></tr>
+<tr><td><b>Metered honestly</b></td><td><code>credits_charged</code> is echoed on every response. Charged only on verified value. Cache hits return <code>credits_charged: 0</code> — always.</td></tr>
+<tr><td><b>Agent-native</b></td><td>OpenAPI 3.1, llms.txt, MCP server (read-auto / write-confirm). No key required to read the spec; no seat, no dashboard dependency.</td></tr>
+<tr><td><b>Capped enumeration</b></td><td>Every list endpoint is LIMITed and says so. You can pull a graph; you cannot drain a corpus by looping.</td></tr>
+</tbody></table>
+
+<h2>Endpoints</h2>
+<h3><span class="m">GET</span>/v1/company/{name_or_domain}</h3>
+<p>Company dossier: identity resolution, top holders (13F-derived), ownership edges, principals, co-holding map. <b>$2.00</b> on verified return.</p>
+<h3><span class="m">GET</span>/v1/company/{name}/holders</h3>
+<p>Institutional holders with CIK, reported value, period, accession pointer. Paginated, receipt per row.</p>
+<h3><span class="m">GET</span>/v1/person/{id}</h3>
+<p>Person record: employment history (interval-bracketed, UNDATED stated), board seats, graded contacts, sanctions/PEP screen state.</p>
+<h3><span class="m">POST</span>/v1/walk</h3>
+<p>Goal walker: <code>{from, to|goal, max_hops, allow: [employment, board, ownership, coholding]}</code> → ranked paths, per-edge why + grade + document. The homepage demo is this endpoint over the public slice.</p>
+<h3><span class="m">POST</span>/v1/judge</h3>
+<p>Callable verifier: submit a claim + your evidence refs → grades returned against our document corpus. Free tier: 20/mo. (The only vendor in the cohort doing this with receipts — LinqAlpha's judge has no document behind the score.)</p>
+<h3><span class="m">GET</span>/v1/screen</h3>
+<p>PEP/sanctions screen over names: exact + fuzzy with collision counts published (a bare "no hit" is never returned without the denominator).</p>
+
+<h2>Receipt shape</h2>
+<pre>POST /v1/walk
+{ "from": "Cascada Hotel", "to": "family office principals", "max_hops": 3 }
+
+200 OK
+{
+  "paths": [ { "edges": [ { "type": "ownership", "grade": "A",
+      "source": "SEC Form D 2025Q3", "evidence_url": "https://...",
+      "verified_at": "2026-11-30", "receipt_id": "own-8842-..." } ], "why": "..." } ],
+  "credits_charged": 2,
+  "cache": false,
+  "limits": { "enumeration_cap": 50, "as_of": "2026-12-06" }
+}</pre>
+
+<h2>MCP + agent surface</h2>
+<p>The MCP server exposes the same five tools as the REST endpoints (read-auto / write-confirm split). OAuth 2.1 with dynamic client registration at <code>/.well-known/oauth-authorization-server</code> when the key cohort opens. <a href="llms.txt">llms.txt</a> maps every machine-readable surface; <a href="openapi.json">openapi.json</a> is the live spec.</p>
+
+<h2>Waterfall / enrichment integration</h2>
+<p>Moria Vault is designed to slot as an enrichment column in Clay (HTTP-API, no partnership gate), a BYO-key provider in Instantly/Apollo, and a node in any contact waterfall — the response shape carries the source-attribution field most waterfalls print as "Secret Provider", filled with a receipt_id instead.</p>
+
+<footer>Spec v0.1.1 · 2026-12-06 · changes are versioned and announced — the contract does not move under you · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

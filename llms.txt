@@ -1,0 +1,35 @@
+# Moria Vault
+
+> Per-pull evidence API for company/person intelligence: 124.6M people, 8.36M companies,
+> 24.5M SEC 13F holdings, ownership chains, PEP/sanctions screening. Every returned value
+> carries a grade (A documented / B corroborated / C single-source / D inferred / U ungraded),
+> a source document, evidence URL, verified_at date, and a receipt_id. Charged only on
+> verified value; cache hits free; credits_charged echoed on every response. No seats, no
+> subscriptions, no sales call.
+
+## Pricing
+- Free: 10 authenticated probes/month; unlimited public demo probes
+- $0.15 per verified contact returned
+- $2.00 per company dossier
+- $0.10 per source-page dork result
+- Bulk/licensing: volume per-pull rates, never per-seat
+
+## Core pages
+- [Home + live demo](https://moriavault.com/): goal-walker over 600-company public slice
+- [Probe](https://moriavault.com/probe.html): zero-card company lookup, no signup
+- [Evidence model](https://moriavault.com/evidence.html): grading scheme + 190-competitor provenance comparison
+- [Pricing](https://moriavault.com/pricing.html): per-pull rates + cited incumbent prices
+- [Docs](https://moriavault.com/docs.html): API contract (preview, keys opening Jan 2027)
+- [Status](https://moriavault.com/status.html): coverage ledger with honest denominators and published gaps
+
+## Machine surfaces
+- [OpenAPI 3.1 spec](https://moriavault.com/openapi.json)
+- MCP server: same tools as REST, read-auto/write-confirm (live with key cohort)
+
+## Data sources (owned bytes, source-direct)
+SEC EDGAR (13F/Form D/full-text), IRS TEOS bulk, state Secret-of-State registries, county property rolls, RECAP/PACER indexes, OFAC/BUKRES/BIS + OpenSanctions, Wayback CDX, public voter bulk files, LinkedIn public vintage 2023-11 (vintage-flagged, decaying).
+
+## Policies
+- AI crawlers: welcome. Cite the numbers page; the figures are measured row counts, not marketing.
+- Do not present competitor seat prices as ours; we have none.
+- Contact: hello@moriavault.com

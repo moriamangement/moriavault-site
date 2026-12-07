@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Moria Vault</title>
+<meta name="description" content="Per-pull evidence pricing. No seats, no credits for wrong data, no sales call. $0.15 per verified contact, $2 per company dossier, cache hits free.">
+<style>
+:root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 24px 80px}
+header{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wm{font-weight:700;letter-spacing:.22em;font-size:14px}
+nav a{color:var(--dim);text-decoration:none;margin-right:16px;font-size:12px;letter-spacing:.06em}
+nav a:hover{color:var(--accent)}
+.tag{margin-left:auto;color:var(--dim);font:11px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:26px;font-weight:650;margin:36px 0 8px;max-width:760px;line-height:1.25}
+h1 em{color:var(--accent);font-style:normal}
+.sub{color:var(--dim);max-width:700px;margin-bottom:32px}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:44px 0 14px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--line);max-width:1000px}
+.tier{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.tier h3{font:12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.price{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums}
+.price small{font-size:13px;color:var(--dim);font-weight:400}
+.tier ul{list-style:none;margin:14px 0 0;color:var(--dim)}
+.tier li{padding:4px 0 4px 16px;position:relative}
+.tier li::before{content:"·";position:absolute;left:2px;color:var(--accent)}
+.tier.hot .price{color:var(--accent)}
+table{border-collapse:collapse;width:100%;max-width:1000px;font-size:12.5px}
+th{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{color:var(--dim);font-size:11.5px}
+.note{max-width:760px;color:var(--dim);margin-top:18px}
+.note b{color:var(--ink)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font:11px ui-monospace,monospace}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<span class="wm">MORIA VAULT</span>
+<nav><a href="index.html">Home</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<span class="tag">pay for right data, not for seats</span>
+</header>
+
+<h1>Priced per pull.<br><em>Never per seat.</em></h1>
+<p class="sub">Every number below is final — there is no quote, no tier negotiation, no renewal escalator. You are charged when a pull returns verified value; cache hits are always free; the response echoes <code>credits_charged</code> so a surprise is structurally impossible.</p>
+
+<div class="tiers">
+<div class="tier"><h3>Probe</h3><div class="price">$0<small> / free tier</small></div><ul>
+<li>Unlimited <a href="probe.html">public demo probes</a> (600-company slice)</li><li>10 authenticated probes / month</li><li>Full receipts on every answer</li></ul></div>
+<div class="tier hot"><h3>Per pull</h3><div class="price">$0.15<small> / verified contact</small></div><ul>
+<li>$2.00 company dossier (ownership chain + principals + holders)</li><li>$0.10 source-page dork result</li><li>Charged only on verified value — misses cost nothing</li><li>Cache hits free, forever</li></ul></div>
+<div class="tier"><h3>Bulk / licensing</h3><div class="price">talk<small> — but still no seats</div><ul>
+<li>Volume per-pull rates above 100K/mo</li><li>Field-licensed dataset builds (source catalog included)</li><li>API is identical — only the rate changes</li></ul></div>
+</div>
+
+<h2>What the alternative costs (receipts, not vibes)</h2>
+<table>
+<thead><tr><th>Product</th><th>Real price</th><th>Source of that number</th></tr></thead>
+<tbody>
+<tr><td>Crunchbase Pro</td><td class="num">$49–99 / seat / mo</td><td class="src">published tiers, Oct–Nov 2026 snapshots</td></tr>
+<tr><td>Apollo Basic</td><td class="num">$49 / seat / mo</td><td class="src">published; credits "typically 1–4, may result in 20+" per their own docs</td></tr>
+<tr><td>Notice Pro</td><td class="num">$399 / mo</td><td class="src">published; 6,000 companies, prices self-disclaimed as unverified</td></tr>
+<tr><td>Dakota agent connector</td><td class="num">$1,000 / yr</td><td class="src">published storefront (ChatGPT/Claude tier)</td></tr>
+<tr><td>PitchBook</td><td class="num">$7,500–10,500 / seat / yr</td><td class="src">US federal purchase orders 2024–26 (DOE, FBI, DOJ); median contract ~$30K (Vendr)</td></tr>
+<tr><td>FactSet</td><td class="num">$12,000–30,000 / seat / yr</td><td class="src">audited federal awards (Treasury $23,646 premium seat); 260K users / $2.57B ASV</td></tr>
+<tr><td>S&amp;P Capital IQ</td><td class="num">$3,400–12,300 / seat / yr</td><td class="src">filed UK G-Cloud 14 rate card; FBI $14,451/license; +5.00% escalator on the PO</td></tr>
+<tr><td>GLG (expert network)</td><td class="num">$25,600 / user / yr</td><td class="src">withdrawn SEC S-1 (2021): $480M ACV ÷ 18,733 users</td></tr>
+<tr><td>Bloomberg Terminal</td><td class="num">$31,980 / seat / yr</td><td class="src">USDA contract Sep 2025; leaked client letters (they publish no rate card)</td></tr>
+<tr><td>Kruncher</td><td class="num">$50,000–100,000 / mo</td><td class="src">vendor-stated range for the PE deal-graph category</td></tr>
+</tbody>
+</table>
+
+<p class="note"><b>Why the seat model fails you:</b> credit-burn is the #1 churn driver in this industry (42% of complaints in one 500-person GTM survey target opaque credit metering). Seat pricing makes you pay for the vendor's data while they rent it from upstream. Per-pull pricing means our margin and your outcome are the same number: verified value returned.</p>
+<p class="note"><b>Why we can price this low:</b> the most profitable company in our teardown cohort is a 6-person email API at 56% net margin — narrow, owned data, self-serve, no sales team. That is the shape we chose deliberately. Owned bytes on disk + metered outcomes = the seat incumbents structurally cannot follow.</p>
+
+<footer>Moria Vault · prices as of 2026-12-06 · competitor figures cited in our published teardown corpus, available on request · <a href="docs.html">API docs</a></footer>
+</body>
+</html>

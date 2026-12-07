@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — Moria Vault coverage ledger</title>
+<meta name="description" content="Live coverage ledger: row counts, source catalog, refresh cadence, and the gaps — published with denominators.">
+<style>
+:root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--bad:#c46a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 24px 80px}
+header{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wm{font-weight:700;letter-spacing:.22em;font-size:14px}
+nav a{color:var(--dim);text-decoration:none;margin-right:16px;font-size:12px;letter-spacing:.06em}
+nav a:hover{color:var(--accent)}
+.tag{margin-left:auto;color:var(--dim);font:11px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:26px;font-weight:650;margin:36px 0 8px}
+.sub{color:var(--dim);max-width:700px;margin-bottom:28px}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:40px 0 14px;font-weight:600}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:12.5px}
+th{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.freq{font:11px ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.bar{display:inline-block;height:7px;background:var(--accent);vertical-align:middle;opacity:.85}
+.gap td{color:var(--dim)}
+.gap b{color:var(--bad);font:11px ui-monospace,monospace;letter-spacing:.05em}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font:11px ui-monospace,monospace}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<span class="wm">MORIA VAULT</span>
+<nav><a href="index.html">Home</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<span class="tag">ledger as of 2026-12-06</span>
+</header>
+
+<h1>Coverage ledger</h1>
+<p class="sub">Every count below is a measured row count, not a marketing number. Where coverage is partial, the denominator is published — an honest gap beats an inflated total, and this table is versioned with the corpus.</p>
+
+<h2>Corpus</h2>
+<table>
+<thead><tr><th>Layer</th><th>Rows</th><th style="width:220px">Relative</th><th>Refresh</th></tr></thead>
+<tbody>
+<tr><td>People (entity-resolved)</td><td class="num">124,620,834</td><td><span class="bar" style="width:100%"></span></td><td class="freq">daily deltas</td></tr>
+<tr><td>Companies</td><td class="num">8,360,945</td><td><span class="bar" style="width:7%"></span></td><td class="freq">weekly (registry sweeps)</td></tr>
+<tr><td>Employment facts</td><td class="num">609,100,000</td><td><span class="bar" style="width:98%"></span></td><td class="freq">daily</td></tr>
+<tr><td>Contact facts (scored, not raw)</td><td class="num">326,400,000</td><td><span class="bar" style="width:53%"></span></td><td class="freq">continuous probe loop</td></tr>
+<tr><td>SEC 13F holdings (7 quarters)</td><td class="num">24,556,066</td><td><span class="bar" style="width:4%"></span></td><td class="freq">quarterly, T+45</td></tr>
+<tr><td>13F filings parsed</td><td class="num">77,576</td><td><span class="bar" style="width:1%"></span></td><td class="freq">quarterly</td></tr>
+<tr><td>Named institutional managers</td><td class="num">11,772</td><td></td><td class="freq">quarterly</td></tr>
+<tr><td>Ownership edges (cap tables, filings, alt-data)</td><td class="num">8,740,000</td><td><span class="bar" style="width:1.5%"></span></td><td class="freq">weekly</td></tr>
+<tr><td>Board seats</td><td class="num">328,658</td><td></td><td class="freq">weekly</td></tr>
+<tr><td>Sanctions flags (OFAC/BUKRES/BIS + OpenSanctions)</td><td class="num">331,393</td><td></td><td class="freq">daily</td></tr>
+<tr><td>PEP entities screened</td><td class="num">2,004,293</td><td><span class="bar" style="width:0.4%"></span></td><td class="freq">daily</td></tr>
+<tr><td>Foundation trustee/officer rows (IRS TEOS 2026_10A)</td><td class="num">19,738</td><td></td><td class="freq">annual + quarterly diffs</td></tr>
+</tbody>
+</table>
+
+<h2>Known gaps (published, not hidden)</h2>
+<table>
+<thead><tr><th>Gap</th><th>Denominator</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="gap"><td>Employment intervals (start/end dates)</td><td>66–79% hint fill on the LinkedIn-derived vintage; bracketed where Wayback evidence exists, <b>UNDATED</b> otherwise — never invented</td><td><b>PARTIAL</b></td></tr>
+<tr class="gap"><td>Private-company ownership percentages</td><td>Only where a document says so (filings, alt-data cap tables). The rest is <b>UNGRADED</b>, visibly</td><td><b>DELIBERATE</b></td></tr>
+<tr class="gap"><td>Non-US registries</td><td>US complete for federal lanes; state-level SoS sweeps in progress; UK CH + EU declarable-stakeholders partial</td><td><b>GROWING</b></td></tr>
+<tr class="gap"><td>Contact freshness</td><td>Every contact carries last-probe date + deliverability class; stale contacts are downgraded, not deleted</td><td><b>SCORED</b></td></tr>
+<tr class="gap"><td>Form ADV bulk (RIA personnel)</td><td>Bulk endpoints unavailable at time of writing (403/404 across all candidates); IAPD per-firm lane live</td><td><b>BLOCKED</b></td></tr>
+</tbody>
+</table>
+
+<h2>Method notes</h2>
+<table>
+<tbody>
+<tr><td style="width:220px">Source-direct ingestion</td><td>EDGAR (full-text + structured), IRS TEOS bulk, state registries, county property rolls, RECAP/PACER indexes, OpenSanctions/OFAC/BUKRES, Wayback CDX, voter files (public bulk), LinkedIn public vintage 2023-11 (flagged by vintage, decaying honestly)</td></tr>
+<tr><td>Entity resolution</td><td>Deterministic exact-key union-find (EIN/NPI/UEI/URL) → probabilistic (Splink, per-field weights shipped as receipts) → judgement graph for the top of the deal-value funnel only. Everything below stays honestly UNRESOLVED.</td></tr>
+<tr><td>Verification</td><td>Independent validator fleet: falsification, independence, decay, calibration. Outcome loop (did the email get a reply) is tier-0 — nobody fakes a reply to your own mail.</td></tr>
+<tr><td>Quarantine</td><td>Junk rows are never deleted — they move to a quarantine ledger with the reason. Deletion hides mistakes; quarantine proves them.</td></tr>
+</tbody>
+</table>
+
+<footer>Counts measured 2026-12-06 against the production corpus · this page is regenerated from the census nightly when the API ships · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>
