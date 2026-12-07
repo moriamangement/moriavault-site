@@ -3,8 +3,10 @@
   "info": {
     "title": "Moria Vault Evidence API",
     "version": "0.1.1-preview",
-    "description": "Per-pull evidence API. Every value returns with grade, source, evidence_url, verified_at, receipt_id. Charged only on verified value; cache hits free; credits_charged echoed on every response. Keys opening Jan 2027 — this spec is the contract.",
-    "contact": { "email": "hello@moriavault.com" },
+    "description": "Per-pull evidence API. Every value returns with grade, source, evidence_url, verified_at, receipt_id. Charged only on verified value; cache hits free; credits_charged echoed on every response. Preview endpoint live — keys by request (hello@moriavault.com). This spec is the contract.",
+    "contact": {
+      "email": "hello@moriavault.com"
+    },
     "x-pricing": {
       "contact_verified_usd": 0.15,
       "company_dossier_usd": 2.0,
@@ -13,16 +15,50 @@
       "seats": "never"
     }
   },
-  "servers": [{ "url": "https://api.moriavault.com/v1" }],
-  "security": [{ "bearerAuth": [] }],
+  "servers": [
+    {
+      "url": "https://api.moriavault.com/v1",
+      "description": "permanent (pending DNS)"
+    },
+    {
+      "url": "https://arcade-emperor-combinations-realize.trycloudflare.com/v1",
+      "description": "live preview — ephemeral host"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
   "paths": {
     "/company/{name}": {
       "get": {
         "summary": "Company dossier",
-        "parameters": [{ "name": "name", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Company name or domain" }],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Company name or domain"
+          }
+        ],
         "responses": {
-          "200": { "description": "Dossier with graded sections", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Dossier" } } } },
-          "404": { "description": "Not resolved — response carries the search denominator, never a bare miss" }
+          "200": {
+            "description": "Dossier with graded sections",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not resolved — response carries the search denominator, never a bare miss"
+          }
         }
       }
     },
@@ -30,78 +66,245 @@
       "get": {
         "summary": "Institutional holders (13F-derived)",
         "parameters": [
-          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "period", "in": "query", "schema": { "type": "string" }, "description": "Report period, e.g. 30-JUN-2026; default latest" },
-          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50, "maximum": 500 } }
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Report period, e.g. 30-JUN-2026; default latest"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 500
+            }
+          }
         ],
-        "responses": { "200": { "description": "Holder rows, each with CIK, value, period, accession pointer, receipt" } }
+        "responses": {
+          "200": {
+            "description": "Holder rows, each with CIK, value, period, accession pointer, receipt"
+          }
+        }
       }
     },
     "/person/{id}": {
       "get": {
         "summary": "Person record",
         "description": "Employment (interval-bracketed, UNDATED stated), board seats, graded contacts, sanctions/PEP screen state.",
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
-        "responses": { "200": { "description": "Graded person record" } }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Graded person record"
+          }
+        }
       }
     },
     "/walk": {
       "post": {
         "summary": "Goal walker",
-        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WalkRequest" } } } },
-        "responses": { "200": { "description": "Ranked paths; per-edge why + grade + document; enumeration cap echoed" } }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ranked paths; per-edge why + grade + document; enumeration cap echoed"
+          }
+        }
       }
     },
     "/judge": {
       "post": {
         "summary": "Callable verifier",
         "description": "Submit a claim + evidence refs; graded against the document corpus. Free tier 20/mo.",
-        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["claim"], "properties": { "claim": { "type": "string" }, "refs": { "type": "array", "items": { "type": "string" } } } } } } },
-        "responses": { "200": { "description": "Grade + matched documents + receipt" } }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "claim"
+                ],
+                "properties": {
+                  "claim": {
+                    "type": "string"
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grade + matched documents + receipt"
+          }
+        }
       }
     },
     "/screen": {
       "get": {
         "summary": "PEP / sanctions screen",
-        "parameters": [{ "name": "name", "in": "query", "required": true, "schema": { "type": "string" } }],
-        "responses": { "200": "Exact + fuzzy hits with collision counts and the checked denominator" }
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": "Exact + fuzzy hits with collision counts and the checked denominator"
+        }
       }
     }
   },
   "components": {
-    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer" } },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
     "schemas": {
       "Receipt": {
         "type": "object",
-        "required": ["grade", "source", "verified_at", "receipt_id"],
+        "required": [
+          "grade",
+          "source",
+          "verified_at",
+          "receipt_id"
+        ],
         "properties": {
-          "grade": { "type": "string", "enum": ["A", "B", "C", "D", "U"], "description": "A documented / B corroborated / C single-source / D inferred / U ungraded" },
-          "source": { "type": "string" },
-          "evidence_url": { "type": "string", "format": "uri" },
-          "acquired_at": { "type": "string", "format": "date" },
-          "verified_at": { "type": "string", "format": "date" },
-          "receipt_id": { "type": "string" }
+          "grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "U"
+            ],
+            "description": "A documented / B corroborated / C single-source / D inferred / U ungraded"
+          },
+          "source": {
+            "type": "string"
+          },
+          "evidence_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "acquired_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "receipt_id": {
+            "type": "string"
+          }
         }
       },
       "WalkRequest": {
         "type": "object",
-        "required": ["from"],
+        "required": [
+          "from"
+        ],
         "properties": {
-          "from": { "type": "string" },
-          "to": { "type": "string" },
-          "goal": { "type": "string" },
-          "max_hops": { "type": "integer", "default": 3, "maximum": 5 },
-          "allow": { "type": "array", "items": { "type": "string", "enum": ["employment", "board", "ownership", "coholding"] } }
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "max_hops": {
+            "type": "integer",
+            "default": 3,
+            "maximum": 5
+          },
+          "allow": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "employment",
+                "board",
+                "ownership",
+                "coholding"
+              ]
+            }
+          }
         }
       },
       "Dossier": {
         "type": "object",
         "properties": {
-          "company": { "type": "string" },
-          "holders": { "type": "array", "items": { "allOf": [{ "type": "object" }, { "$ref": "#/components/schemas/Receipt" }] } },
-          "credits_charged": { "type": "number" },
-          "cache": { "type": "boolean" },
-          "as_of": { "type": "string", "format": "date" }
+          "company": {
+            "type": "string"
+          },
+          "holders": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              ]
+            }
+          },
+          "credits_charged": {
+            "type": "number"
+          },
+          "cache": {
+            "type": "boolean"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          }
         }
       }
     }
