@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidence model — Moria Vault</title>
 <meta name="description" content="How Moria Vault grades every fact: document-level receipts, field-level provenance, bitemporal replay. And what 190 competitor teardowns found when they checked who actually shows receipts.">
+<script type="speculationrules">{"prefetch":[{"urls":["index.html","probe.html","pricing.html","status.html","docs.html"],"eagerness":"moderate"}]}</script>
 <style>
 :root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--good:#7fb069;--bad:#c46a5a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -91,5 +92,5 @@ a{color:var(--accent)}
 <p class="sub" style="max-width:760px">The rented spine: most of the cohort resells 20+ upstream subscriptions (their own field names leak it — <code>lseg_*</code>, <code>snp_*</code>, <code>bombora_*</code>). A vendor whose crown jewels are rented cannot ship receipts it doesn't hold. We parse source-direct — EDGAR, state registries, court records, property rolls, sanctions lists — and own the bytes. That is the whole structural argument, and it is why every answer can carry its document.</p>
 
 <footer>Moria Vault · demo slice: 600 companies from 24,556,066 SEC Form 13F holdings · full corpus on <a href="status.html">Status</a> · teardown evidence available on request</footer>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script></body>
 </html>

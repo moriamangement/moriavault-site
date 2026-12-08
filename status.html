@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status — Moria Vault coverage ledger</title>
 <meta name="description" content="Live coverage ledger: row counts, source catalog, refresh cadence, and the gaps — published with denominators.">
+<script type="speculationrules">{"prefetch":[{"urls":["index.html","probe.html","evidence.html","pricing.html","docs.html"],"eagerness":"moderate"}]}</script>
 <style>
 :root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--bad:#c46a5a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -82,5 +83,5 @@ a{color:var(--accent)}
 </table>
 
 <footer>Counts measured 2026-12-06 against the production corpus · this page is regenerated from the census nightly when the API ships · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script></body>
 </html>

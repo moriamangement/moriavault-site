@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs — Moria Vault API</title>
 <meta name="description" content="Moria Vault per-pull evidence API: contract, receipt shape, metering, MCP surface. Preview.">
+<script type="speculationrules">{"prefetch":[{"urls":["index.html","probe.html","evidence.html","pricing.html","status.html"],"eagerness":"moderate"}]}</script>
 <style>
 :root{--bg:#0b0d10;--ink:#e6e8ea;--dim:#8b9298;--accent:#d9a441;--line:#1e2328;--good:#7fb069}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -91,5 +92,5 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 <p>Moria Vault is designed to slot as an enrichment column in Clay (HTTP-API, no partnership gate), a BYO-key provider in Instantly/Apollo, and a node in any contact waterfall — the response shape carries the source-attribution field most waterfalls print as "Secret Provider", filled with a receipt_id instead.</p>
 
 <footer>Spec v0.1.1 · 2026-12-06 · changes are versioned and announced — the contract does not move under you · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script></body>
 </html>
