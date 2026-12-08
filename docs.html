@@ -45,11 +45,11 @@ a{color:var(--accent)}
 <h2 id="live">Live preview</h2>
 <p>The <b>entire corpus</b> answers behind this contract — 8,360,945 companies · 124,620,834 people — on an ephemeral preview host. Preview URLs rotate; the permanent host is <code>api.moriavault.com/v1</code>. The shared demo key below has limited credits; when it reads <code>credits exhausted</code>, request your own.</p>
 <pre><code>curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
-  "https://2fa3bdee7a7b31.app.lhr.life/v1/search?q=x-energy"
+  "https://0254cb1524adfc.app.lhr.life/v1/search?q=x-energy"
 
 # receipts, not rows — every value carries grade + source + as_of:
 curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
-  "https://2fa3bdee7a7b31.app.lhr.life/v1/company/x-energy.com/holders?limit=5"</code></pre>
+  "https://0254cb1524adfc.app.lhr.life/v1/company/x-energy.com/holders?limit=5"</code></pre>
 <h2>Principles</h2>
 <table><tbody>
 <tr><td style="width:190px"><b>Receipts, not rows</b></td><td>Every value returns with grade, source, evidence URL, verified_at, receipt_id. A response without receipts is a bug.</td></tr>
