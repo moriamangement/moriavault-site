@@ -23,8 +23,8 @@
 - [Status](https://moriavault.com/status.html): coverage ledger with honest denominators and published gaps
 
 ## Machine surfaces
-- [OpenAPI 3.1 spec](https://moriavault.com/openapi.json)
-- MCP server: same tools as REST, read-auto/write-confirm (live with key cohort)
+- [OpenAPI 3.1 spec](https://moriamangement.github.io/moriavault-site/openapi.json)
+- MCP server: 10 tools over the metered API (stdio + streamable-HTTP), bearer key forwarded per caller, Stripe top-up via buy_credits() — connect snippet in docs
 
 ## Data sources (owned bytes, source-direct)
 SEC EDGAR (13F/Form D/full-text), IRS TEOS bulk, state Secret-of-State registries, county property rolls, RECAP/PACER indexes, OFAC/BUKRES/BIS + OpenSanctions, Wayback CDX, public voter bulk files, LinkedIn public vintage 2023-11 (vintage-flagged, decaying).

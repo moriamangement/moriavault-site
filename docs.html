@@ -263,6 +263,10 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 <p>Callable verifier: submit a claim + your evidence refs → grades returned against our document corpus. Free tier: 20/mo. (The only vendor in the cohort doing this with receipts — LinqAlpha's judge has no document behind the score.)</p>
 <h3><span class="m">GET</span>/v1/screen</h3>
 <p>PEP/sanctions screen over names: exact + fuzzy with collision counts published (a bare "no hit" is never returned without the denominator).</p>
+<h3><span class="m">GET</span>/v1/whoami</h3>
+<p>Caller key status: tier, credit balance, calls/spend this month, rate limit. Free.</p>
+<h3><span class="m">GET</span>/v1/billing/checkout?bundle=25|100|500|1000</h3>
+<p>Stripe Checkout session for your key — 1 USD = 1 credit, credits land automatically via signature-verified webhook. No seats, no subscription.</p>
 
 <h2>Receipt shape</h2>
 <pre>POST /v1/walk
@@ -279,7 +283,21 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 }</pre>
 
 <h2>MCP + agent surface</h2>
-<p>The MCP server exposes the same five tools as the REST endpoints (read-auto / write-confirm split). OAuth 2.1 with dynamic client registration at <code>/.well-known/oauth-authorization-server</code> when the key cohort opens. <a href="llms.txt">llms.txt</a> maps every machine-readable surface; <a href="openapi.json">openapi.json</a> is the live spec.</p>
+<p>The MCP server (<code>moria_mcp.py</code>) exposes ten tools — <code>census, whoami, search_companies, company_dossier, company_holders, person_intel, walk_ownership, screen_entity, judge_claim, buy_credits</code> — and forwards your <code>Authorization: Bearer</code> key per caller, so every agent is metered, rate-limited (60/min) and billed exactly like a REST client. When credits run low, the agent calls <code>buy_credits()</code> and hands you the Stripe Checkout URL; credits land via webhook. Two transports:</p>
+<pre># stdio (local clients: Claude Desktop, Cursor, Hermes)
+{
+  "mcpServers": { "moria-vault": {
+    "command": "python", "args": ["moria_mcp.py"],
+    "env": { "MORIA_API_KEY": "mv_you…key" }
+  }}
+}
+
+# streamable-HTTP (remote): POST /mcp with your bearer key
+python moria_mcp.py --http 8643
+# client header: Authorization: Bearer mv_...
+
+# keys: hello@moriavault.com — free tier 10 pulls/mo, no card</pre>
+<p>OAuth 2.1 with dynamic client registration arrives when the key cohort opens; until then bearer keys gate everything. <a href="llms.txt">llms.txt</a> maps every machine-readable surface; <a href="openapi.json">openapi.json</a> is the live spec.</p>
 
 <h2>Waterfall / enrichment integration</h2>
 <p>Moria Vault is designed to slot as an enrichment column in Clay (HTTP-API, no partnership gate), a BYO-key provider in Instantly/Apollo, and a node in any contact waterfall — the response shape carries the source-attribution field most waterfalls print as "Secret Provider", filled with a receipt_id instead.</p>
