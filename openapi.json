@@ -13,7 +13,8 @@
    "dork_result_usd": 0.1,
    "cache_hit_usd": 0,
    "seats": "never",
-   "sec_13f_holders_usd": 0.15
+   "sec_13f_holders_usd": 0.15,
+   "company_page_usd": 2.0
   }
  },
  "servers": [
@@ -342,6 +343,30 @@
      },
      "400": {
       "description": "missing name"
+     }
+    }
+   }
+  },
+  "/company-page/{key}": {
+   "get": {
+    "summary": "Full company map: funding rounds + institutional holders + people",
+    "description": "Crunchbase-grade company page built from SEC Form D round history, 13F institutional holders, and the person graph. key = company name (or mapped id). $2.00, grade B.",
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "funding + holders + people + denominator"
+     },
+     "400": {
+      "description": "missing key"
      }
     }
    }
