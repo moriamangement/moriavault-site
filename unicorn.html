@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
-<title>The Private Capital Index — Moria Vault</title>
-<meta name="description" content="The 300 largest private capital raises in the United States, ranked from SEC Form D filings. Round history, named investors, placement agents — every number cites its document.">
+<title>The Private Capital Index — $2.29T in SEC Form D Raises — Moria Vault</title>
+<meta name="description" content="Every major private capital raise in the United States, ranked from SEC Form D filings. Round history, named investors, placement agents — every number cites its document.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Private Capital Index — Moria Vault">
-<meta property="og:description" content="$1.45T raised across 2,259 SEC Form D rounds — the 300 largest US private capital raises, ranked from the filings themselves.">
+<meta property="og:description" content="$2.29T raised across 28,118 SEC Form D rounds — every major US private capital raise, from the filings.">
 <meta property="og:url" content="https://moriavault.com/unicorn.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Private Capital Index — Moria Vault">
-<meta name="twitter:description" content="$1.45T raised across 2,259 SEC Form D rounds — the 300 largest US private capital raises.">
+<meta name="twitter:description" content="$2.29T raised across 28,118 SEC Form D rounds — every major US private capital raise, from the filings.">
 <link rel="canonical" href="https://moriavault.com/unicorn.html">
 <style>
 :root{--bg:#0b0d10;--panel:#0e1116;--line:#1e2328;--line2:#2a3138;--ink:#e6e8ea;--dim:#98a1a9;--gold:#d9a441;--blue:#333e4e}
@@ -95,9 +95,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <main class="wrap">
   <section class="hero">
     <h1>The Private Capital <em>Index</em></h1>
-    <p class="sub">The 300 largest private capital raises in the United States, ranked from
-    <b>SEC Form D filings</b> &mdash; the documents issuers file when they sell equity to accredited
-    investors. No estimates, no self-reported valuations. Every dollar below traces to an accession number.</p>
+    <p class="sub">Every major private capital raise in the United States &mdash; <b>5,216 issuers</b> that sold
+    $50M+ through <b>SEC Form D filings</b>, ranked from the documents themselves (2008&ndash;2026).
+    No estimates, no self-reported valuations. Every dollar below traces to an accession number.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -121,6 +121,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </tr></thead>
     <tbody id="tb"></tbody>
   </table>
+  <div style="margin-top:14px"><a class="btn" id="more" style="display:none" href="javascript:void(0)" onclick="showMore()">Show more</a></div>
 
   <p class="note"><b>Investors</b> = named individuals on record with that issuer in the accredited-investor
   corpus (Form D subscribers). <b>Agents</b> = CRD-registered broker-dealers compensated on the round.
@@ -161,28 +162,35 @@ function render(){
     if (typeof x === "string") { x=x.toLowerCase(); y=y.toLowerCase(); return x<y?-sortD:x>y?sortD:0; }
     return (x-y)*sortD;
   });
-  document.getElementById("count").textContent = rows.length + " of " + D.length + " companies";
+  document.getElementById("count").textContent = rows.length.toLocaleString() + " of " + D.length.toLocaleString() + " companies";
   var tot = 0; for (var i=0;i<rows.length;i++) tot += rows[i].tot;
   document.getElementById("stats").innerHTML =
-    '<div class="stat"><b>' + D.length + '</b><span>COMPANIES</span></div>' +
+    '<div class="stat"><b>' + D.length.toLocaleString() + '</b><span>ISSUERS</span></div>' +
     '<div class="stat"><b>' + fmt(D.reduce(function(s,d){return s+d.tot;},0)) + '</b><span>TOTAL RAISED</span></div>' +
     '<div class="stat"><b>' + D.reduce(function(s,d){return s+d.rd;},0).toLocaleString() + '</b><span>FORM D ROUNDS</span></div>' +
     '<div class="stat"><b>2008&ndash;2026</b><span>FILING WINDOW</span></div>';
+  var LIMIT = window.__shown || 120;
   var h = "";
-  for (var i=0;i<rows.length;i++){
+  for (var i=0;i<rows.length && i<LIMIT;i++){
     var d = rows[i];
     h += '<tr class="rowlink" onclick="openDrawer(\'' + esc(d.n).replace(/'/g, "\\'") + '\')"><td class="num" style="color:var(--dim)">' + (i+1) + '</td>' +
       '<td class="co"><div class="nm">' + esc(d.n) + '</div><div class="ind">' + esc(d.ind) + '</div></td>' +
       '<td class="num amt">' + fmt(d.tot) + '</td>' +
       '<td class="num">' + d.rd + '</td>' +
-      '<td class="hide-sm" style="color:var(--dim)">' + (d.first ? esc(d.first.slice(0,4)) + ' &rarr; ' : '') + esc((d.last||"").slice(0,4) || "n/a") + '</td>' +
+      '<td class="hide-sm" style="color:var(--dim)">' + (d.first && d.first.slice(0,4) !== (d.last||"").slice(0,4) ? esc(d.first.slice(0,4)) + ' &rarr; ' : '') + esc((d.last||"").slice(0,4) || "n/a") + '</td>' +
       '<td class="hide-sm">' + esc(d.st) + '</td>' +
       '<td class="num hide-sm">' + (d.inv ? '<span class="badge on">' + d.inv + '</span>' : '<span class="lock">&mdash;</span>') + '</td>' +
       '<td class="num hide-sm">' + (d.ag ? '<span class="badge on">' + d.ag + '</span>' : '<span class="lock">&mdash;</span>') + '</td>' +
       '<td><a class="lock" href="javascript:void(0)">full map &rarr;</a></td></tr>';
   }
   document.getElementById("tb").innerHTML = h;
+  var more = document.getElementById("more");
+  if (rows.length > LIMIT) {
+    more.style.display = "inline-block";
+    more.textContent = "Show 120 more (" + (rows.length - LIMIT).toLocaleString() + " remaining)";
+  } else more.style.display = "none";
 }
+function showMore(){ window.__shown = (window.__shown || 120) + 120; render(); }
 fetch("data/unicorn_index.json").then(function(r){return r.json();}).then(function(d){
   D = d;
   var inds = {}; d.forEach(function(x){ if(x.ind) inds[x.ind]=1; });
@@ -193,8 +201,8 @@ fetch("data/unicorn_index.json").then(function(r){return r.json();}).then(functi
   render();
   if (location.hash.length > 1) openDrawer(decodeURIComponent(location.hash.slice(1)));
 });
-document.getElementById("q").addEventListener("input", render);
-document.getElementById("ind").addEventListener("change", render);
+document.getElementById("q").addEventListener("input", function(){ window.__shown = 120; render(); });
+document.getElementById("ind").addEventListener("change", function(){ window.__shown = 120; render(); });
 
 var SLUG = function(s){ return s.toLowerCase().replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").slice(0,48); };
 function closeDrawer(){
