@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13F holdings vs cap tables: what each actually tells you about who owns a company — Moria Vault</title>
+<meta name="description" content="13F filings show quarterly, long-only, US-listed positions of $100M+ institutional managers. Cap tables show the issuer's full private record. What each proves, what each misses, and how to read holder concentration honestly.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="who-owns-a-private-company.html">
+<link rel="prefetch" href="verify-accredited-investor.html">
+<script type="speculationrules">{"prefetch":[{"urls":["who-owns-a-private-company.html","verify-accredited-investor.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">13F / holders</span>
+<h1>13F holdings vs cap tables: what each actually tells you about who owns a company</h1>
+<p class="meta">2026-12-21 · ~8 min read · mechanics, blind spots, concentration</p>
+
+<p>Two artifacts get cited whenever someone asks who owns a company: the 13F filing and the cap table. They are constantly conflated, and they answer fundamentally different questions. A 13F is a quarterly report by an institutional manager about its long positions in US-listed securities. A cap table is the issuer&rsquo;s own record of every security it has issued and who holds it. One is public and narrow; the other is private and complete. Knowing exactly where each one stops is the difference between a defensible ownership answer and a confident mistake. All examples below use placeholders — &ldquo;the issuer,&rdquo; &ldquo;Manager A&rdquo; — not real entities.</p>
+
+<h2>What a 13F actually is</h2>
+<p>Section 13(f) of the Exchange Act requires institutional investment managers exercising investment discretion over $100 million or more in Section 13(f) securities to file Form 13F quarterly, within 45 days of quarter-end. Section 13(f) securities are, in essence, US exchange-listed equities and certain listed options and convertibles — not private shares, not most debt, not non-US listings.</p>
+<p>The filing&rsquo;s information table reports, position by position: issuer name, class of security, CUSIP, market value at quarter-end, share or principal amount, investment discretion (sole, shared, or none), and voting authority. Three properties matter for reading it correctly:</p>
+<ul>
+<li><b>Long-only.</b> 13F reports long positions. Shorts, most derivatives, and cash do not appear. A manager&rsquo;s net exposure can be very different from its 13F picture.</li>
+<li><b>Point-in-time.</b> The snapshot is quarter-end, published up to 45 days later. Intra-quarter trading is invisible, and by the time you read it the position may have changed.</li>
+<li><b>Value is market value, not cost.</b> The reported dollar figure is what the position was worth at quarter-end — not what the manager paid, and not a percentage of the issuer.</li>
+</ul>
+<p>Because 13F is public on EDGAR, it is the best free evidence of institutional ownership that exists. Our corpus parses it source-direct: 24.5M SEC 13F holdings rows from 11,772 named 13F managers, with 2,276 issuer hits. Every row cites its filing.</p>
+
+<h2>What a cap table actually is</h2>
+<p>A cap table is the issuer&rsquo;s ledger of its own securities: every class of common and preferred, option grants, warrants, SAFEs and convertibles, with holder names, share counts, and percentages on an as-issued or as-converted basis. It is the ground truth for who owns a private company — and it is private. You get it from the company itself, its transfer agent, a data room, or audit/409A materials, usually under NDA.</p>
+<p>There is no public cap-table filing for private companies. That is the structural fact the whole private-market data industry dances around: databases reconstruct <em>slices</em> of cap tables from Form D amounts sold, 13F positions where securities are listed, ADV fund ownership, and press — then present the reconstruction with varying honesty about what is inferred. A reconstructed slice is useful; it is not the cap table, and it should be graded accordingly.</p>
+
+<h2>Side by side</h2>
+<table>
+<tr><th></th><th>13F holdings</th><th>Cap table</th></tr>
+<tr><td>Who reports</td><td>Institutional managers ($100M+ discretion)</td><td>The issuer itself</td></tr>
+<tr><td>Coverage</td><td>Long positions in US-listed 13(f) securities</td><td>Every issued security: common, preferred, options, warrants, converts</td></tr>
+<tr><td>Cadence</td><td>Quarterly, filed within 45 days of quarter-end</td><td>Continuous; snapshots at rounds, audits, transfers</td></tr>
+<tr><td>Granularity</td><td>Manager, CUSIP, value, shares, discretion</td><td>Holder, class, shares, percentage, terms</td></tr>
+<tr><td>Access</td><td>Public on EDGAR</td><td>Private — company, transfer agent, data room</td></tr>
+<tr><td>Blind spots</td><td>Private marks, individuals, shorts, derivatives, non-US</td><td>Whatever the issuer has not updated or chooses not to share</td></tr>
+</table>
+
+<h2>What 13F misses</h2>
+<p>The blind spots are not edge cases; they are most of the private market:</p>
+<ul>
+<li><b>Private companies without listed securities.</b> If the issuer has nothing in Section 13(f), no manager reports it on 13F. The typical venture-backed private company is simply absent — this is why <a href="who-owns-a-private-company.html">the evidence ladder</a> starts with Form D, not 13F.</li>
+<li><b>Individuals and smaller managers.</b> Founders, angels, family offices below the $100M threshold — none of them file 13F. The largest holder of a private company is usually a person or entity 13F never sees.</li>
+<li><b>Shorts and most derivatives.</b> Long-only reporting means the 13F picture can overstate net exposure.</li>
+<li><b>Non-US listings and most debt.</b> Out of scope for 13(f).</li>
+<li><b>Percentages of the issuer.</b> A 13F gives you a manager&rsquo;s shares and value. To turn that into a percentage of the company you need shares outstanding from another source — and for private companies that number is itself usually private.</li>
+</ul>
+<p class="note">The most common error we see: summing 13F values for an issuer and calling it &ldquo;institutional ownership percentage.&rdquo; The sum is a share of <em>reported positions</em>, not of the company. Without shares outstanding, any percentage is an inference — grade D, labeled as such.</p>
+
+<h2>What cap tables miss (or hide)</h2>
+<p>The cap table is ground truth, but it is a snapshot the issuer controls. Between rounds it can be stale; unexercised options and unconverted SAFEs may sit outside the headline percentages; nominee holders can mask beneficial owners; side letters can change economics without changing the share count. For reliance-grade work, even a cap table wants corroboration — a transfer agent confirmation, an audit, or filed documents that match it. In our grading scheme a cap table in hand is A for what it states; a database&rsquo;s reconstruction of one is C or D, depending on what it was built from.</p>
+
+<h2>Reading holder concentration from 13F</h2>
+<p>Where 13F data exists, concentration analysis is genuinely useful — done honestly:</p>
+<ol>
+<li><b>Rank managers by reported value</b> for the issuer in a single quarter. This is your top-holder list, each row citing its filing.</li>
+<li><b>Compute top-10 share of the reported total.</b> If ten managers account for most of the reported value, the institutional register is concentrated; if hundreds of managers hold small positions, it is diffuse. Say &ldquo;of reported positions&rdquo; every time.</li>
+<li><b>Track quarter-over-quarter deltas.</b> New positions, adds, trims, and exits are the signal — a manager appearing for the first time is a documented event with a date.</li>
+<li><b>Look at co-holding overlap.</b> Managers that appear together across many issuers form documented co-holding networks — the paths our free probe walks. Shared holders are correlation, not control; grade them as such.</li>
+</ol>
+<p>For a placeholder issuer with, say, Manager A at the top of the register, the defensible statement is: &ldquo;Manager A reported the largest long position among filing managers for the quarter ending [date], per its 13F; the top ten managers account for [share] of reported value.&rdquo; The indefensible statement is: &ldquo;Manager A owns [percent] of the company.&rdquo; The first is A-grade with a receipt; the second is an inference wearing a fact&rsquo;s clothes.</p>
+
+<h2>Where the two meet</h2>
+<p>The overlap is real but narrow: pre-IPO companies that already have listed securities (dual-class structures, listed debt, ADRs), and companies right after IPO. Our 2,276 issuer hits are exactly this territory — issuers where filed 13F positions exist to be pulled. For everything else private, the cap table stays private and the public evidence is Form D signatories, ADV control persons, registries, and property trails. The honest answer combines them: 13F for the institutional slice where it exists, the ladder for the rest, grades on every rung, and a clear statement of what no public document can show.</p>
+<p>Moria Vault returns the 13F slice per pull — a holders pull is $0.15, a full company dossier with the ownership chain is $2.00, cache hits free — with grade, source document, evidence URL, verified_at, and receipt_id on every row, and honest empties with denominators when no manager files a position. See <a href="../status.html">status.html</a> for coverage and gaps, or run the <a href="../probe.html">free probe</a> to watch a holder lookup cite its filing.</p>
+
+<div class="cta">
+<span class="cta-t">Pull the filed holders, with receipts:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../agentskill/">Agent skill</a>
+<a href="../pricing.html">Per-pull pricing</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

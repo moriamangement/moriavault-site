@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to verify an accredited investor (and why the checkbox isn't proof) — Moria Vault</title>
+<meta name="description" content="Reg D 506(b) vs 506(c), the safe-harbor verification methods, what Form D signatory evidence actually proves, asset-evidence signals, and the honest limits of public records.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="who-owns-a-private-company.html">
+<link rel="prefetch" href="13f-vs-cap-table.html">
+<script type="speculationrules">{"prefetch":[{"urls":["who-owns-a-private-company.html","13f-vs-cap-table.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Investor diligence</span>
+<h1>How to verify an accredited investor (and why the checkbox isn&rsquo;t proof)</h1>
+<p class="meta">2026-12-21 · ~8 min read · Reg D, evidence, and honest limits</p>
+
+<p>Every private offering collects the same checkbox: &ldquo;I am an accredited investor.&rdquo; It is cheap to collect and nearly worthless as proof. Accredited status is a legal definition with specific financial thresholds, and depending on which exemption you are using, the law may require you to take reasonable steps to <em>verify</em> it — not just believe it. This article covers the legal frame, what public evidence can and cannot contribute, and a practical workflow that survives an audit. Examples use placeholders (&ldquo;Investor A,&rdquo; &ldquo;ExampleCo&rdquo;); no real people are named.</p>
+
+<h2>The legal frame: 506(b) vs 506(c)</h2>
+<p>Regulation D&rsquo;s Rule 506 offers two paths, and they impose very different verification burdens.</p>
+<p><b>Rule 506(b)</b> prohibits general solicitation. You may sell to an unlimited number of accredited investors and up to 35 sophisticated non-accredited purchasers. The standard is <em>reasonable belief</em>: the issuer must reasonably believe the investor is accredited, and a signed self-certification questionnaire is the common — and generally accepted — way to form that belief, provided nothing contradicts it. The checkbox, backed by a questionnaire and no red flags, does real work here.</p>
+<p><b>Rule 506(c)</b> permits general solicitation — advertising, demo days, public posts — but every purchaser must actually be accredited, and the issuer must take <em>reasonable steps to verify</em> that status. Self-certification alone is not enough. The rule provides non-exclusive safe-harbor methods:</p>
+<ul>
+<li><b>Income:</b> review official documents (tax returns, W-2s, K-1s) showing income above the threshold for the two most recent years, plus a written representation of expected current-year income.</li>
+<li><b>Net worth:</b> review dated documents (bank/brokerage statements, appraisals, credit reports for liabilities) showing net worth above the threshold, excluding primary residence, plus a written representation that all liabilities are disclosed.</li>
+<li><b>Third-party letter:</b> a written confirmation from a registered broker-dealer, an SEC-registered investment adviser, a licensed attorney, or a CPA that the professional has taken reasonable steps to verify and determined the investor is accredited.</li>
+<li><b>Knowledgeable employees:</b> for private funds, a certification of knowledgeable-employee status under the fund&rsquo;s own rules.</li>
+</ul>
+<p>The thresholds themselves come from Rule 501: for a natural person, individual income over $200,000 (or $300,000 joint with a spouse or spousal equivalent) in each of the two most recent years with a reasonable expectation of the same in the current year; or net worth over $1,000,000, individually or jointly, excluding the value of the primary residence. Entities qualify through other routes — for example, assets over $5,000,000 and not formed to acquire the specific securities, or all equity owners being accredited. The point for this article: every route is defined by <em>documents about money</em>, which is exactly what public records do not contain.</p>
+
+<h2>Why the checkbox isn&rsquo;t proof</h2>
+<p>A self-certification is a claim. In our grading scheme it is U — ungraded — until something corroborates it. Under 506(b) that claim, plus a questionnaire and no contradictory information, can support reasonable belief. Under 506(c) it cannot stand alone: if you solicited publicly and relied only on the checkbox, the exemption is at risk, and a failed exemption can mean rescission rights for every purchaser in the round. The cost of getting this wrong is not a fine at the margin; it can unwind the financing.</p>
+<p>So the verification file is the product: the documents or letter, the date they were reviewed, who reviewed them, and the representations collected alongside. Date-stamp everything — verification is point-in-time, and a stale file is a weak file. Keep the file for the life of the investment and beyond; you may need it years later.</p>
+
+<h2>What public evidence can show: Form D as named-signatory evidence</h2>
+<p>Public records cannot verify wealth, but they can document <em>participation</em> — and participation is the best public signal that someone operates in the private markets. When a private offering happens under Reg D, the issuer files a Form D naming its executive officers, directors, and signatories, with the amount sold and the date.</p>
+<p>Our accredited-investor universe is built from exactly this: 732K named accredited investors, all named Form D signatories. Each name traces to a filing — a documented role in a documented offering, with an amount and a date. Searchable by name, state, city, and amount sold at $1.00 per page, every row graded and receipted.</p>
+<p class="note">Be precise about what this is: named Form D signatories are evidence of documented private-market participation, not a certificate of anyone&rsquo;s current net worth. Form D names the people running the offering; it does not list the investors or their balances. Use it to find and contextualize experienced private-market participants — never as a substitute for 506(c) verification.</p>
+<p>For diligence, a signatory history answers real questions: Has Investor A been on the officer/director side of multiple offerings? In which states? At what reported offering sizes? That is B-grade corroboration of experience and role — genuinely useful context for a subscription file, and honestly labeled as such.</p>
+
+<h2>Asset-evidence signals</h2>
+<p>Beyond Form D, public records offer signals that support — but never complete — a verification file:</p>
+<ul>
+<li><b>Property rolls:</b> county records show real property owned, which supports (not proves) the asset side of a net-worth picture. Values are assessed, not market, and ownership may run through entities.</li>
+<li><b>Business ownership:</b> state registries and Form ADV show entities a person controls — a route to entity-level qualification under Rule 501, and a way to resolve who stands behind an investing LLC.</li>
+<li><b>Institutional roles:</b> 13F manager affiliations and ADV control-person listings document professional roles in markets. Our corpus carries 24.5M SEC 13F holdings rows and 11,772 named 13F managers for exactly this kind of role evidence.</li>
+</ul>
+<p>Each signal gets a grade and a source. Property in a person&rsquo;s name is C until corroborated; a name match across two independent filings is B. None of it is A for &ldquo;this person is accredited,&rdquo; because none of it shows the full balance sheet.</p>
+
+<h2>What no public source can tell you</h2>
+<p>This is the honest limit, and it is the whole reason verification exists: no public source shows bank or brokerage balances, complete liabilities, current income, or full net worth. Property records show one asset class at assessed values. Filings show roles and offering amounts, not personal wealth. A credit report shows liabilities but requires permissible purpose and consent. Anyone selling you a public-records &ldquo;accredited verification&rdquo; as a complete answer is selling you a signal dressed as a certificate.</p>
+<p>Also keep two jobs separate: <b>identity and screening</b> (who is this person, are they a PEP or sanctions hit — our corpus has 2M PEP screened) and <b>eligibility</b> (do they meet Rule 501). A clean screen says nothing about wealth; a wealthy investor can still be a screening hit. You need both, from different evidence.</p>
+
+<h2>A practical verification workflow</h2>
+<ol>
+<li><b>Fix the path.</b> 506(b) or 506(c)? If you solicited publicly, you are in 506(c) territory — plan for verification steps, not belief.</li>
+<li><b>Pick the method per investor.</b> Income docs, net-worth docs, or a qualified third-party letter. The letter is often the cleanest for high-net-worth individuals who will not hand over statements.</li>
+<li><b>Collect and date-stamp.</b> Documents dated within a reasonable window, representations signed, reviewer recorded.</li>
+<li><b>Screen identity separately.</b> PEP/sanctions on the person and any investing entity, with the source of any flag cited.</li>
+<li><b>Contextualize with public evidence.</b> Form D signatory history, roles, entity ownership — graded, receipted, attached as context, never as the verification itself.</li>
+<li><b>Retain and re-check.</b> Keep the file; re-verify if facts change or the file goes stale before closing.</li>
+</ol>
+<p>Moria Vault does the evidence half per pull: accredited-universe search at $1.00 a page, cross-corpus person search at $0.50, PEP/sanctions screening, and person dossiers where every value carries grade, source document, evidence URL, verified_at, and receipt_id. The wealth documents still come from the investor or their professionals — we will never pretend otherwise. Denominators and gaps: <a href="../status.html">status.html</a>. For the ownership side of diligence, see <a href="who-owns-a-private-company.html">who really owns a private company</a>.</p>
+
+<div class="cta">
+<span class="cta-t">Build the evidence half of the file:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../agentskill/">Agent skill</a>
+<a href="../pricing.html">Per-pull pricing</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

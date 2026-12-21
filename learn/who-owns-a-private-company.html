@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find out who really owns a private company — Moria Vault</title>
+<meta name="description" content="Private companies don't publish cap tables. The evidence ladder — Form D signatories, 13F holders, ADV ownership, state registries, property and kin trails — and why documents prove what databases only claim.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="verify-accredited-investor.html">
+<link rel="prefetch" href="13f-vs-cap-table.html">
+<script type="speculationrules">{"prefetch":[{"urls":["verify-accredited-investor.html","13f-vs-cap-table.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Ownership verification</span>
+<h1>How to find out who really owns a private company</h1>
+<p class="meta">2026-12-21 · ~8 min read · the evidence ladder, rung by rung</p>
+
+<p>Ask who owns a public company and the answer is a filing away. Ask who owns a private company and you hit a wall: private issuers do not publish their cap tables, most ownership never touches a public document, and the databases that promise answers are usually selling you aggregated claims. The question is still answerable — but only if you treat it as an evidence problem rather than a lookup problem.</p>
+<p>This article walks the method we use: an evidence ladder of public documents, what each rung actually proves, where each rung goes silent, and how to grade what you find so the answer survives scrutiny. Every example below uses a placeholder entity, &ldquo;ExampleCo&rdquo; — the method is the point, not any real company.</p>
+
+<h2>Claims vs documents</h2>
+<p>An ownership database row that says &ldquo;Founder X holds 40% of ExampleCo&rdquo; is a claim. It may be true. It may come from a press release, a scraped bio, a self-reported profile, or an inference from a job title. Most databases do not tell you which, because they do not carry provenance per row. The number looks the same whether it was read off a filed document or guessed.</p>
+<p>A document is different. A SEC Form D signed by an officer names that person, in that role, on that date, for that offering. A 13F information table names a manager, a position, a value, and a quarter. A state annual report names the people who signed it. Each of these is a fact about a filing — narrow, dated, and re-verifiable. It may not answer your whole question, but it answers <em>something</em> with proof.</p>
+<p>So the discipline is: grade every fact. We use five grades — <b>A</b> documented, <b>B</b> corroborated by independent sources, <b>C</b> single-source, <b>D</b> inferred, <b>U</b> ungraded. A database percentage with no document behind it is D at best. A name on a filed Form D is A for the fact it actually states (that person signed, in that role, on that date) — and D if you stretch it into &ldquo;therefore they own 40%.&rdquo; The grade travels with the fact, or the fact is not usable.</p>
+
+<h2>The evidence ladder</h2>
+<p>Work from the strongest documents down. Each rung answers a different slice of the ownership question.</p>
+
+<h3>Rung 1 — SEC Form D: the named signatories</h3>
+<p>When a private company raises under Regulation D, it files a Form D with the SEC. The form names the issuer&rsquo;s executive officers and directors, the amount sold, the date of first sale, and the exemption claimed. For a private company, this is often the richest public document that exists: real names, real roles, a real dollar amount, a real date.</p>
+<p>What it proves: who was running the company at the time of the offering, and that the offering happened. What it does not prove: the full cap table, current ownership, or anyone&rsquo;s percentage. Officers sign; they are not necessarily the largest holders. Our accredited-investor universe is built from exactly this evidence — 732K named accredited investors, all named Form D signatories, each traceable to a filing. It is a universe of documented private-market participants, not a wealth registry, and we say so on every pull.</p>
+
+<h3>Rung 2 — 13F holders: only where securities are listed</h3>
+<p>If ExampleCo has any US-listed securities — listed equity, certain listed debt or ADRs — institutional managers with $100M+ in discretion must report their long positions quarterly on Form 13F. That gives you named institutional holders, share counts, and quarter-end market values, straight from EDGAR. Our corpus holds 24.5M SEC 13F holdings rows from 11,772 named 13F managers, with 2,276 issuer hits.</p>
+<p>The catch: most private companies have no listed securities, so this rung is simply absent for them. And even where it exists, a 13F position is a manager&rsquo;s reported long position — not a percentage of the issuer, not the whole holder list, and not current between quarters. We cover the mechanics in <a href="13f-vs-cap-table.html">13F holdings vs cap tables</a>.</p>
+
+<h3>Rung 3 — Form ADV: when the owner is a fund</h3>
+<p>Private-company ownership often runs through funds and advisers. SEC-registered investment advisers file Form ADV, whose Schedules A and B name direct and indirect owners and control persons. If ExampleCo&rsquo;s controlling holder is &ldquo;Example Capital Management LLC,&rdquo; the ADV is where you find the natural persons behind that name. This rung is how you climb from an entity to a person — the beneficial-owner hop.</p>
+
+<h3>Rung 4 — state registries: existence, agents, signers</h3>
+<p>Secretary-of-state records prove the entity legally exists, its formation date, its registered agent, and the officers or members who signed its filings. Some states list LLC members and managers in annual reports; many list only the registered agent and a signing officer. Treat registry data as proof of legal existence and of who signed — not as a current ownership map. Nominee signers and stale annual reports are the two classic traps. A registry that has not been updated in three years tells you about three years ago.</p>
+
+<h3>Rung 5 — property, UCC, and kin trails: corroboration</h3>
+<p>County property rolls show who owns the building ExampleCo operates from. UCC filings name secured parties — the lenders with claims on its assets. Court dockets surface disputes between holders. These rarely answer &ldquo;who owns the equity&rdquo; directly, but they corroborate identity, control, and relationships, which is what turns a C-grade fact into a B-grade one.</p>
+<p class="note">Honest caveat: voter-file and family/kinship data in our corpus is cohort-limited — it covers a matched cohort, not everyone. Where a kin or address trail exists it is powerful corroboration; where it does not, we report the gap instead of inventing a link. Denominators and published gaps live on <a href="../status.html">status.html</a>.</p>
+
+<h2>Walking the ladder: the method</h2>
+<ol>
+<li><b>Pin the entity.</b> Exact legal name, state of formation, file number if you have it, domain. &ldquo;ExampleCo&rdquo; in one state is a different company from &ldquo;ExampleCo&rdquo; in another. One good identifier beats three guesses.</li>
+<li><b>Pull the strongest document first.</b> Form D if they raised under Reg D; ADV if the owner is an adviser; 13F if anything is listed. Record the source document, its URL, and its date with every fact.</li>
+<li><b>Grade as you go.</b> A name on a filing is A for what the filing states. A relationship you inferred from two filings is B or C. A percentage you backed into is D — label it, never launder it into fact.</li>
+<li><b>Reconcile conflicts.</b> When two documents disagree, the newer one usually wins, but note the discrepancy and its dates. Ownership changes; a 2023 Form D and a 2026 registry filing can both be right about their own moment.</li>
+<li><b>Stop honestly.</b> When the documents stop, the chain stops. &ldquo;No filed holder found among 8.36M companies searched&rdquo; is a real answer with a denominator — absence of evidence is itself a receipt, not a failure.</li>
+</ol>
+<p>For ExampleCo, a typical walk ends like this: two Form D signatories (A, dated), a controlling fund whose ADV names two control persons (A), a registry officer who matches one signatory (B, corroborated), and a property roll tying one person to the headquarters (C). No document states anyone&rsquo;s percentage — so the answer reports roles and control with grades, and says plainly that the cap table itself is private. That is a defensible answer. &ldquo;Founder X owns 40%&rdquo; with no document is not.</p>
+
+<h2>Why databases show claims and documents show proof</h2>
+<p>The difference is not accuracy — good databases are often right. The difference is <em>re-verifiability</em>. A claim you cannot trace cannot be defended in a diligence memo, a compliance file, or a dispute. A graded fact with a source document, an evidence URL, a verified_at date, and a receipt_id can be re-checked by anyone, including the person who disagrees with you. That is what makes it usable for money decisions.</p>
+<p>This is the whole design of Moria Vault: every returned value carries its grade, source document, evidence URL, verified_at, and receipt_id. D and U values are labeled unconfirmed and never presented as fact. The vault does the ladder walk per pull — a company dossier is $2.00, a 13F holders pull is $0.15, cache hits are free — and returns the chain with its receipts, including the honest empties. No seats, no subscription, no sales call.</p>
+<p>Try the free, no-card probe to see a holder lookup with its evidence, read the <a href="../evidence.html">grading model</a>, or check <a href="../status.html">status.html</a> for what the corpus covers and where the gaps are. If you want the method run on a specific entity, the <a href="../agentskill/">agent skill</a> lets your AI assistant query the vault directly and report back with receipts.</p>
+
+<div class="cta">
+<span class="cta-t">Run the ladder on a real entity:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../agentskill/">Agent skill</a>
+<a href="../pricing.html">Per-pull pricing</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>
