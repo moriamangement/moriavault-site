@@ -283,7 +283,7 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 }</pre>
 
 <h2>MCP + agent surface</h2>
-<p>The MCP server (<code>moria_mcp.py</code>) exposes ten tools — <code>census, whoami, search_companies, company_dossier, company_holders, person_intel, walk_ownership, screen_entity, judge_claim, buy_credits</code> — and forwards your <code>Authorization: Bearer</code> key per caller, so every agent is metered, rate-limited (60/min) and billed exactly like a REST client. When credits run low, the agent calls <code>buy_credits()</code> and hands you the Stripe Checkout URL; credits land via webhook. Two transports:</p>
+<p>The MCP server (<code>moria_mcp.py</code>) exposes twelve tools — <code>census, whoami, search_companies, company_dossier, company_holders, accredited_search, person_contacts, person_intel, walk_ownership, screen_entity, judge_claim, buy_credits</code> — and forwards your <code>Authorization: Bearer</code> key per caller, so every agent is metered, rate-limited (60/min) and billed exactly like a REST client. When credits run low, the agent calls <code>buy_credits()</code> and hands you the Stripe Checkout URL; credits land via webhook. Two transports:</p>
 <pre># stdio (local clients: Claude Desktop, Cursor, Hermes)
 {
   "mcpServers": { "moria-vault": {
