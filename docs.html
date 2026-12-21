@@ -237,18 +237,18 @@ footer .fm,footer .prov{color:var(--dim)!important}
 <div><div class="cb-t">Get a key &mdash; free tier, no card</div>
 <div class="cb-s">Email <a href="mailto:hello@moriavault.com?subject=API%20key">hello@moriavault.com</a> for a key (10 free pulls/month). Already have one? Top up instantly by Stripe: 1 USD = 1 credit, misses and cache hits cost nothing.</div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<a class="btn" href="https://vii6yw-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=25" target="_blank" rel="noopener">Buy 25 credits &mdash; $25</a><a class="btn-ghost" href="https://vii6yw-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=100" target="_blank" rel="noopener">Buy 100 &mdash; $100</a><a class="btn-ghost" href="https://vii6yw-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=500" target="_blank" rel="noopener">Buy 500 &mdash; $500</a></div>
+<a class="btn" href="https://5kjtjo-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=25" target="_blank" rel="noopener">Buy 25 credits &mdash; $25</a><a class="btn-ghost" href="https://5kjtjo-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=100" target="_blank" rel="noopener">Buy 100 &mdash; $100</a><a class="btn-ghost" href="https://5kjtjo-ip-90-201-48-201.tunnelmole.net/v1/billing/checkout?bundle=500" target="_blank" rel="noopener">Buy 500 &mdash; $500</a></div>
 </div>
 <p class="sub" style="margin-top:14px"></p>
 
 <h2 id="live">Live preview</h2>
 <p>The <b>entire corpus</b> answers behind this contract — 8,360,945 companies · 124,620,834 people — on an ephemeral preview host. Preview URLs rotate; the permanent host is <code>api.moriavault.com/v1</code>. The shared demo key below has limited credits; when it reads <code>credits exhausted</code>, request your own.</p>
 <pre><code>curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
-  "https://vii6yw-ip-90-201-48-201.tunnelmole.net/v1/search?q=x-energy"
+  "https://5kjtjo-ip-90-201-48-201.tunnelmole.net/v1/search?q=x-energy"
 
 # receipts, not rows — every value carries grade + source + as_of:
 curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
-  "https://vii6yw-ip-90-201-48-201.tunnelmole.net/v1/company/x-energy.com/holders?limit=5"</code></pre>
+  "https://5kjtjo-ip-90-201-48-201.tunnelmole.net/v1/company/x-energy.com/holders?limit=5"</code></pre>
 <h2>Principles</h2>
 <table><tbody>
 <tr><td style="width:190px"><b>Receipts, not rows</b></td><td>Every value returns with grade, source, evidence URL, verified_at, receipt_id. A response without receipts is a bug.</td></tr>
@@ -272,7 +272,7 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 <p>PEP/sanctions screen over names: exact + fuzzy with collision counts published (a bare "no hit" is never returned without the denominator).</p>
 <h3><span class="m">GET</span>/v1/whoami</h3>
 <p>Caller key status: tier, credit balance, calls/spend this month, rate limit. Free.</p>
-<h3><span class="m">GET</span>/v1/billing/new-key?bundle=25|100|500|1000</h3> <p><b>Self-serve &mdash; no key required.</b> Returns a Stripe Checkout URL; pay once and a fresh key is credited automatically (1 USD = 1 credit). The success page shows your key once &mdash; store it. Abuse-capped at 20 pending keys/hour.</p> <h3><span class="m">GET</span>/v1/billing/checkout?bundle=25|100|500|1000</h3>
+<h3><span class="m">GET</span>/v1/13f/&lt;company&gt;</h3> <p>SEC 13F institutional holders for a cap-table cohort company &mdash; who already owns equity here, ranked by value (2,276 companies, 12,036 holder rows, period 30-JUN-2026). $0.15/pull, grade B.</p> <h3><span class="m">GET</span>/v1/billing/new-key?bundle=25|100|500|1000</h3> <p><b>Self-serve &mdash; no key required.</b> Returns a Stripe Checkout URL; pay once and a fresh key is credited automatically (1 USD = 1 credit). The success page shows your key once &mdash; store it. Abuse-capped at 20 pending keys/hour.</p> <h3><span class="m">GET</span>/v1/billing/checkout?bundle=25|100|500|1000</h3>
 <p>Stripe Checkout session for your key — 1 USD = 1 credit, credits land automatically via signature-verified webhook. No seats, no subscription.</p>
 
 <h2>Receipt shape</h2>
@@ -300,7 +300,7 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 }
 
 # streamable-HTTP (remote, live now): connect directly, no install
-# url: https://5uesag-ip-90-201-48-201.tunnelmole.net/mcp
+# url: https://5kjtjo-ip-90-201-48-201.tunnelmole.net/mcp
 # client header: Authorization: Bearer <your mv_ key>
 
 # keys: hello@moriavault.com — free tier 10 pulls/mo, no card</pre>
