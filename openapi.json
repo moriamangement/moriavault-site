@@ -443,7 +443,7 @@
   "name": "moria-vault",
   "transports": {
    "stdio": "python moria_mcp.py",
-   "streamable_http": "https://5kjtjo-ip-90-201-48-201.tunnelmole.net/mcp"
+   "streamable_http": "https://ub2bi9-ip-90-201-48-201.tunnelmole.net/mcp"
   },
   "auth": "Authorization: Bearer <mv_key> forwarded per caller \u2014 metering and rate limits apply per key",
   "tools": [
