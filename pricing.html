@@ -278,5 +278,29 @@ footer .fm,footer .prov{color:var(--dim)!important}
 </div>
 
 <footer>Moria Vault · prices as of 2026-12-06 · competitor figures cited in our published teardown corpus, available on request · <a href="docs.html">API docs</a></footer>
+<div id="paybanner" class="ctaband" style="max-width:1000px;display:none;margin:0 auto 26px"></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var b = document.getElementById("paybanner");
+  if (q.get("key")) {
+    b.style.display = "flex";
+    b.innerHTML = '<div><div class="cb-t">\u2705 Payment received \u2014 your API key is ready</div>' +
+      '<div class="cb-s">Credits land within seconds of the webhook. Copy your key now and store it \u2014 it is shown once:</div>' +
+      '<code class="mono" style="display:block;margin-top:10px;font-size:14px;color:var(--accent);user-select:all">' +
+      q.get("key") + '</code>' +
+      '<div class="cb-s" style="margin-top:8px">Use it: <span class="mono">Authorization: Bearer &lt;key&gt;</span> \u00b7 docs at <a href="docs.html">docs.html</a></div></div>';
+    history.replaceState(null, "", location.pathname);
+  } else if (q.get("paid")) {
+    b.style.display = "flex";
+    b.innerHTML = '<div><div class="cb-t">\u2705 Payment received</div><div class="cb-s">Credits landed on your key via webhook. Check with <span class="mono">GET /v1/whoami</span>.</div></div>';
+    history.replaceState(null, "", location.pathname);
+  } else if (q.get("cancelled")) {
+    b.style.display = "flex";
+    b.innerHTML = '<div><div class="cb-t">Checkout cancelled</div><div class="cb-s">No charge was made. Your key stays valid \u2014 top up any time.</div></div>';
+    history.replaceState(null, "", location.pathname);
+  }
+})();
+</script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script></body>
 </html>

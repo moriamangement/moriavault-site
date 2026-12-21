@@ -258,6 +258,45 @@
      }
     }
    }
+  },
+  "/billing/new-key": {
+   "get": {
+    "summary": "Self-serve new API key via Stripe Checkout (no auth)",
+    "description": "Creates a pending key and returns a Stripe Checkout URL for the chosen bundle (1 USD = 1 credit). After payment the webhook credits the key; the success page displays it once. Abuse-capped at 20 pending keys/hour (429).",
+    "parameters": [
+     {
+      "name": "bundle",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        25,
+        100,
+        500,
+        1000
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "checkout_url + bundle_usd"
+     },
+     "400": {
+      "description": "invalid bundle"
+     },
+     "429": {
+      "description": "pending-key cap"
+     },
+     "501": {
+      "description": "billing not configured"
+     },
+     "502": {
+      "description": "stripe session failed"
+     }
+    }
+   }
   }
  },
  "components": {
