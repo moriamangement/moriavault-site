@@ -20,7 +20,14 @@
 - [Evidence model](https://moriavault.com/evidence.html): grading scheme + 190-competitor provenance comparison
 - [Pricing](https://moriavault.com/pricing.html): per-pull rates + cited incumbent prices
 - [Docs](https://moriavault.com/docs.html): API contract (preview, keys opening Jan 2027)
+- [Deal Partners](https://moriavault.com/dealpartners/): sourcing program — refer private-market deals, keep 50% of deal-attributed carry
 - [Status](https://moriavault.com/status.html): coverage ledger with honest denominators and published gaps
+
+## Learn (method articles, product-authored)
+- [Learn hub](https://moriavault.com/learn/): ownership-evidence methods, every claim graded
+- [Who owns a private company](https://moriavault.com/learn/who-owns-a-private-company.html): the evidence ladder — Form D, 13F, ADV, registries, property/kin trails
+- [Verify an accredited investor](https://moriavault.com/learn/verify-accredited-investor.html): 506(b)/506(c), safe-harbor methods, Form D signatory evidence, honest limits
+- [13F vs cap table](https://moriavault.com/learn/13f-vs-cap-table.html): 13F mechanics, blind spots, holder concentration
 
 ## Machine surfaces
 - [Agent skill / instructions](https://moriavault.com/agentskill): what an AI assistant must do to query the vault for its user (memory trigger, 8-part brief, transports, receipts)
