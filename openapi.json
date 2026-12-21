@@ -563,6 +563,8 @@
       "company_dossier",
       "company_holders",
       "sec_13f_holders",
+      "company_page",
+      "private_capital_index",
       "accredited_search",
       "person_intel",
       "person_contacts",
