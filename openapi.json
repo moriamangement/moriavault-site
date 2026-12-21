@@ -350,7 +350,7 @@
   "/company-page/{key}": {
    "get": {
     "summary": "Full company map: funding rounds + institutional holders + people",
-    "description": "Crunchbase-grade company page built from SEC Form D round history, 13F institutional holders, and the person graph. key = company name (or mapped id). $2.00, grade B.",
+    "description": "Crunchbase-grade company page built from SEC Form D round history ($ by date), 13F institutional holders, C-suite/VP people with LinkedIn, NAMED individual investors who signed the rounds (Form D subscribers; emails included only when domain-verified), and CRD-registered placement agents. 3,310 companies mapped. $2.00, grade B.",
     "parameters": [
      {
       "name": "key",

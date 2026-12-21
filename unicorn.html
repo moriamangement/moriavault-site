@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<title>The Private Capital Index — Moria Vault</title>
+<meta name="description" content="The 300 largest private capital raises in the United States, ranked from SEC Form D filings. Round history, named investors, placement agents — every number cites its document.">
+<style>
+:root{--bg:#0b0d10;--panel:#0e1116;--line:#1e2328;--line2:#2a3138;--ink:#e6e8ea;--dim:#98a1a9;--gold:#d9a441;--blue:#333e4e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",Menlo,monospace}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.mast{border-bottom:1px solid var(--line);background:var(--panel)}
+.mast .wrap{display:flex;align-items:center;gap:22px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.wordmark{font-weight:700;letter-spacing:.12em;color:var(--gold);font-size:15px}
+nav.mastnav{display:flex;gap:22px}
+nav.mastnav a{color:var(--dim);font-size:12px;letter-spacing:.04em}
+nav.mastnav a:hover{color:var(--ink);text-decoration:none}
+.tag{color:var(--dim);font-size:11px;letter-spacing:.06em}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:7px 14px;font-size:12px;letter-spacing:.05em}
+.btn:hover{background:var(--gold);color:#171208;text-decoration:none}
+.btn-ghost{border:1px solid var(--line2);color:var(--dim);padding:7px 14px;font-size:12px}
+.btn-ghost:hover{color:var(--ink);border-color:var(--dim);text-decoration:none}
+.hero{padding:44px 0 26px}
+h1{font-size:26px;letter-spacing:.02em;font-weight:700}
+h1 em{color:var(--gold);font-style:normal}
+.sub{color:var(--dim);max-width:760px;margin-top:10px;font-size:13px}
+.stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:22px;color:var(--gold);font-weight:700}
+.stat span{font-size:11px;color:var(--dim);letter-spacing:.05em}
+.controls{display:flex;gap:12px;margin:26px 0 14px;flex-wrap:wrap;align-items:center}
+input[type=search]{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:8px 12px;font:inherit;font-size:12px;width:280px}
+input[type=search]:focus{outline:none;border-color:var(--gold)}
+select{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:8px 10px;font:inherit;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:var(--panel);color:var(--dim);text-align:left;font-weight:400;letter-spacing:.06em;font-size:10.5px;padding:9px 10px;border-bottom:1px solid var(--line2);cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{color:var(--ink)}
+thead th.num,td.num{text-align:right}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#121722}
+td.co{max-width:340px}
+td.co .nm{color:var(--ink)}
+td.co .ind{color:var(--dim);font-size:10.5px}
+td.amt{color:var(--gold);white-space:nowrap}
+.badge{display:inline-block;border:1px solid var(--blue);color:var(--dim);font-size:10px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.badge.on{border-color:var(--gold);color:var(--gold)}
+.lock{color:var(--dim);font-size:10.5px;letter-spacing:.04em}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 40px;color:var(--dim);font-size:11.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{margin-top:14px;font-size:11px;color:var(--dim);max-width:820px}
+@media(max-width:760px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="wordmark">MORIA&nbsp;VAULT</div>
+    <nav class="mastnav">
+      <a href="index.html">Home</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="docs.html">Docs</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <div class="tag">per-pull evidence API</div>
+    <a class="btn" href="pricing.html">Get an API key</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>The Private Capital <em>Index</em></h1>
+    <p class="sub">The 300 largest private capital raises in the United States, ranked from
+    <b>SEC Form D filings</b> &mdash; the documents issuers file when they sell equity to accredited
+    investors. No estimates, no self-reported valuations. Every dollar below traces to an accession number.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="controls">
+    <input type="search" id="q" placeholder="Filter&hellip;" title="Filter companies, states, industries" style="width:220px">
+    <select id="ind"><option value="">All industries</option></select>
+    <span class="tag" id="count"></span>
+  </section>
+
+  <table>
+    <thead><tr>
+      <th data-k="rank">#</th>
+      <th data-k="n">Company</th>
+      <th data-k="tot" class="num">Raised (Form D)</th>
+      <th data-k="rd" class="num">Rounds</th>
+      <th data-k="first" class="hide-sm">First &rarr; Last</th>
+      <th data-k="st" class="hide-sm">HQ</th>
+      <th data-k="inv" class="num hide-sm">Investors</th>
+      <th data-k="ag" class="num hide-sm">Agents</th>
+      <th></th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <p class="note"><b>Investors</b> = named individuals on record with that issuer in the accredited-investor
+  corpus (Form D subscribers). <b>Agents</b> = CRD-registered broker-dealers compensated on the round.
+  The free index shows the headline; the API returns the full map &mdash; round-by-round amounts, holder
+  chains, C-suite with LinkedIn, and the receipts behind each row. $2.00 per company, no subscription.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Moria Vault &mdash; evidence API. Source: SEC EDGAR Form D, 2008&ndash;2026.</div>
+    <div><a class="btn-ghost" href="docs.html">Docs</a> &nbsp; <a class="btn" href="pricing.html">Pull a company &rarr;</a></div>
+  </div>
+</footer>
+
+<script>
+var D = [];
+var fmt = function(v){
+  if (v >= 1e12) return "$" + (v/1e12).toFixed(2) + "T";
+  if (v >= 1e9) return "$" + (v/1e9).toFixed(1) + "B";
+  if (v >= 1e6) return "$" + Math.round(v/1e6) + "M";
+  return "$" + v.toLocaleString();
+};
+function esc(s){return String(s).replace(/[&<>"]/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var sortK = "tot", sortD = -1;
+function render(){
+  var q = document.getElementById("q").value.toLowerCase();
+  var ind = document.getElementById("ind").value;
+  var rows = D.filter(function(d){
+    if (ind && d.ind !== ind) return false;
+    if (!q) return true;
+    return (d.n + " " + d.st + " " + d.ind).toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(function(a,b){
+    var x = a[sortK], y = b[sortK];
+    if (typeof x === "string") { x=x.toLowerCase(); y=y.toLowerCase(); return x<y?-sortD:x>y?sortD:0; }
+    return (x-y)*sortD;
+  });
+  document.getElementById("count").textContent = rows.length + " of " + D.length + " companies";
+  var tot = 0; for (var i=0;i<rows.length;i++) tot += rows[i].tot;
+  document.getElementById("stats").innerHTML =
+    '<div class="stat"><b>' + D.length + '</b><span>COMPANIES</span></div>' +
+    '<div class="stat"><b>' + fmt(D.reduce(function(s,d){return s+d.tot;},0)) + '</b><span>TOTAL RAISED</span></div>' +
+    '<div class="stat"><b>' + D.reduce(function(s,d){return s+d.rd;},0).toLocaleString() + '</b><span>FORM D ROUNDS</span></div>' +
+    '<div class="stat"><b>2008&ndash;2026</b><span>FILING WINDOW</span></div>';
+  var h = "";
+  for (var i=0;i<rows.length;i++){
+    var d = rows[i];
+    h += '<tr><td class="num" style="color:var(--dim)">' + (i+1) + '</td>' +
+      '<td class="co"><div class="nm">' + esc(d.n) + '</div><div class="ind">' + esc(d.ind) + '</div></td>' +
+      '<td class="num amt">' + fmt(d.tot) + '</td>' +
+      '<td class="num">' + d.rd + '</td>' +
+      '<td class="hide-sm" style="color:var(--dim)">' + (d.first ? esc(d.first.slice(0,4)) + ' &rarr; ' : '') + esc((d.last||"").slice(0,4) || "n/a") + '</td>' +
+      '<td class="hide-sm">' + esc(d.st) + '</td>' +
+      '<td class="num hide-sm">' + (d.inv ? '<span class="badge on">' + d.inv + '</span>' : '<span class="lock">&mdash;</span>') + '</td>' +
+      '<td class="num hide-sm">' + (d.ag ? '<span class="badge on">' + d.ag + '</span>' : '<span class="lock">&mdash;</span>') + '</td>' +
+      '<td><a class="lock" href="docs.html#company-page">full map &rarr;</a></td></tr>';
+  }
+  document.getElementById("tb").innerHTML = h;
+}
+fetch("data/unicorn_index.json").then(function(r){return r.json();}).then(function(d){
+  D = d;
+  var inds = {}; d.forEach(function(x){ if(x.ind) inds[x.ind]=1; });
+  var sel = document.getElementById("ind");
+  Object.keys(inds).sort().forEach(function(k){
+    var o = document.createElement("option"); o.value=k; o.textContent=k; sel.appendChild(o);
+  });
+  render();
+});
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("ind").addEventListener("change", render);
+var ths = document.querySelectorAll("thead th");
+for (var i=0;i<ths.length;i++){
+  ths[i].addEventListener("click", function(){
+    var k = this.getAttribute("data-k"); if (!k || k==="rank") return;
+    if (sortK===k) sortD=-sortD; else { sortK=k; sortD = (k==="n"||k==="st"||k==="first")?1:-1; }
+    render();
+  });
+}
+</script>
+</body>
+</html>

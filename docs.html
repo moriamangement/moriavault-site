@@ -225,7 +225,7 @@ footer .fm,footer .prov{color:var(--dim)!important}
 <body>
 <header>
 <span class="wm">MORIA VAULT</span>
-<nav><a href="index.html">Home</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<nav><a href="index.html">Home</a><a href="unicorn.html">Index</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
 <span class="tag">v0.1 · machine surfaces live</span>
 <a class="btn" href="probe.html">Free probe</a><a class="btn-ghost" href="#get-a-key">Get an API key</a>
 </header>
@@ -274,7 +274,7 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 <p>PEP/sanctions screen over names: exact + fuzzy with collision counts published (a bare "no hit" is never returned without the denominator).</p>
 <h3><span class="m">GET</span>/v1/whoami</h3>
 <p>Caller key status: tier, credit balance, calls/spend this month, rate limit. Free.</p>
-<h3><span class="m">GET</span>/v1/company-page/&lt;key&gt;</h3> <p><b>Full company map</b> &mdash; the whole Crunchbase page in one pull: complete Form D round history ($ by date), 13F institutional holders, and C-suite/VP people with LinkedIn. Keyed by company name. $2.00, grade B.</p> <h3><span class="m">GET</span>/v1/13f/&lt;company&gt;</h3> <p>SEC 13F institutional holders for a cap-table cohort company &mdash; who already owns equity here, ranked by value (2,276 companies, 12,036 holder rows, period 30-JUN-2026). $0.15/pull, grade B.</p> <h3><span class="m">GET</span>/v1/billing/new-key?bundle=25|100|500|1000</h3> <p><b>Self-serve &mdash; no key required.</b> Returns a Stripe Checkout URL; pay once and a fresh key is credited automatically (1 USD = 1 credit). The success page shows your key once &mdash; store it. Abuse-capped at 20 pending keys/hour.</p> <h3><span class="m">GET</span>/v1/billing/checkout?bundle=25|100|500|1000</h3>
+<h3><span class="m">GET</span>/v1/company-page/&lt;key&gt;</h3> <p><b>Full company map</b> &mdash; the whole Crunchbase page in one pull: complete Form D round history ($ by date), 13F institutional holders, C-suite/VP people with LinkedIn, <b>named individual investors</b> who signed the rounds (Form D subscribers; emails only when domain-verified), and <b>CRD placement agents</b> who sold the deals. 3,310 companies mapped. $2.00, grade B.</p> <h3><span class="m">GET</span>/v1/13f/&lt;company&gt;</h3> <p>SEC 13F institutional holders for a cap-table cohort company &mdash; who already owns equity here, ranked by value (2,276 companies, 12,036 holder rows, period 30-JUN-2026). $0.15/pull, grade B.</p> <h3><span class="m">GET</span>/v1/billing/new-key?bundle=25|100|500|1000</h3> <p><b>Self-serve &mdash; no key required.</b> Returns a Stripe Checkout URL; pay once and a fresh key is credited automatically (1 USD = 1 credit). The success page shows your key once &mdash; store it. Abuse-capped at 20 pending keys/hour.</p> <h3><span class="m">GET</span>/v1/billing/checkout?bundle=25|100|500|1000</h3>
 <p>Stripe Checkout session for your key — 1 USD = 1 credit, credits land automatically via signature-verified webhook. No seats, no subscription.</p>
 
 <h2>Receipt shape</h2>
