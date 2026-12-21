@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moriavault.com/sitemap.xml

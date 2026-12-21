@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://moriavault.com/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://moriavault.com/unicorn.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://moriavault.com/probe.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moriavault.com/pricing.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moriavault.com/docs.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://moriavault.com/evidence.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://moriavault.com/status.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+<url><loc>https://moriavault.com/learn/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://moriavault.com/dealpartners/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>
