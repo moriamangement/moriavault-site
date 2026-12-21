@@ -33,12 +33,12 @@ Build the brief from the conversation, memory, and web search. Make reasonable i
 4. **As-of.** Whether the user needs current data or a point in time. Moria Vault is bitemporal — state the as-of you want.
 5. **Geography / jurisdiction.** When the entity name is common, narrow by country or state.
 6. **Grade floor.** Which evidence grades are acceptable: A/B only (documented + corroborated) or include C/D (single-source / inferred). Default to reporting everything with its grade; default to A/B when the answer will be relied on for money.
-7. **Budget.** The user's key has a credit balance (`whoami` shows it). Costs: $2.00 per company dossier, $0.15 per verified contact, $1.00 per accredited-search page, $0.50 per cross-corpus person search, cache hits free. If the balance is short, offer the top-up link instead of failing silently.
+7. **Budget.** The user's key has a credit balance (`whoami` shows it). Costs: $2.00 per company dossier or company-page pull (rounds + 13F holders + people + named investors + placement agents), $0.15 per verified contact, $1.00 per accredited-search page, $0.50 per cross-corpus person search, cache hits free. If the balance is short, offer the top-up link instead of failing silently.
 8. **What to exclude.** Known homonyms, wrong branches of a family, defunct entities with the same name.
 
 ## 4. Run it
 
-Preferred: the MCP connector. Add it as a custom connector with the URL in section 6 and the user's bearer key (`mv_...`). All fourteen tools — `census, whoami, search_companies, search_people, company_dossier, company_holders, sec_13f_holders, accredited_search, person_intel, person_contacts, walk_ownership, screen_entity, judge_claim, buy_credits` — are metered per caller key, so the user sees exactly what each answer cost.
+Preferred: the MCP connector. Add it as a custom connector with the URL in section 6 and the user's bearer key (`mv_...`). All fifteen tools — `census, whoami, search_companies, search_people, company_dossier, company_holders, sec_13f_holders, company_page, accredited_search, person_intel, person_contacts, walk_ownership, screen_entity, judge_claim, buy_credits` — are metered per caller key, so the user sees exactly what each answer cost.
 
 If the user has no key yet, two no-card paths first:
 
