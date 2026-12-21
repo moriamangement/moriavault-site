@@ -263,7 +263,9 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 <h3><span class="m">GET</span>/v1/company/{name}/holders</h3>
 <p>Institutional holders with CIK, reported value, period, accession pointer. Paginated, receipt per row.</p>
 <h3><span class="m">GET</span>/v1/person/{id}</h3>
-<p>Person record: employment history (interval-bracketed, UNDATED stated), board seats, graded contacts, sanctions/PEP screen state.</p>
+<p>Person dossier: employment history (interval-bracketed, UNDATED stated), board seats, co-seats (who shares the boards), graded contacts, voter registration (cohort-verified or national name-matched), family/kinship edges (household inference, Wikidata, court name-changes), sanctions/PEP screen state.</p>
+<h3><span class="m">GET</span>/v1/people?q=</h3>
+<p>Cross-corpus person search &mdash; one name fans out across seven indexed rails totalling ~635M person records: registry (325M), public-records with DOB (167M), voter rolls (132.7M &mdash; party, status, city), professional profiles (9.2M), SEC IAPD advisers (445K), FAA aircraft registry (317K), accredited Form D investors (732K). Each rail answers with its own receipt and grade; a locked or unavailable rail degrades to <code>temporarily_unavailable</code> instead of failing the query. $0.50 per verified pull; misses and cache hits cost nothing.</p>
 <h3><span class="m">POST</span>/v1/walk</h3>
 <p>Goal walker: <code>{from, to|goal, max_hops, allow: [employment, board, ownership, coholding]}</code> → ranked paths, per-edge why + grade + document. The homepage demo is this endpoint over the public slice.</p>
 <h3><span class="m">POST</span>/v1/judge</h3>

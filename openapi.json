@@ -102,7 +102,7 @@
   },
   "/person/{id}": {
    "get": {
-    "summary": "Person record",
+    "summary": "Person dossier: roles, co-seats, contacts, voter, kinship, sanctions",
     "description": "Employment (interval-bracketed, UNDATED stated), board seats, graded contacts, sanctions/PEP screen state.",
     "parameters": [
      {
@@ -117,6 +117,29 @@
     "responses": {
      "200": {
       "description": "Graded person record"
+     }
+    }
+   }
+  },
+  "/people": {
+   "get": {
+    "summary": "Cross-corpus person search (seven indexed rails, ~635M records)",
+    "operationId": "searchPeople",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Person name, e.g. 'joshua kushner'"
+     }
+    ],
+    "description": "One name fans out across seven indexed rails: registry (325M), public-records with DOB (167M), voter rolls (132.7M, name-matched), professional profiles (9.2M), SEC IAPD advisers (445K), FAA aircraft registry (317K), accredited Form D investors (732K). Per-rail receipts and grades; unavailable rails degrade to temporarily_unavailable. 0.50 credits per verified pull; misses and cache hits are free.",
+    "responses": {
+     "200": {
+      "description": "Rails result with denominator and receipts"
      }
     }
    }
