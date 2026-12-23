@@ -552,7 +552,7 @@
     "name": "moria-vault",
     "transports": {
       "stdio": "python moria_mcp.py",
-      "streamable_http": "https://dead-placeholder.trycloudflare.com/mcp"
+      "streamable_http": "https://radius-situation-short-valley.trycloudflare.com/mcp"
     },
     "auth": "Authorization: Bearer <mv_key> forwarded per caller \u2014 metering and rate limits apply per key",
     "tools": [
