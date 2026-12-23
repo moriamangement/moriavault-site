@@ -319,6 +319,10 @@ footer .fm,footer .prov{color:var(--dim)!important}
   section.thesis{padding:52px 0 34px}
   .mast .tag{display:none}
 }
+/*==REVEAL (zero-dep AOS/scrollreveal pattern; html.js-scoped so no-JS is safe)==*/
+html.js [data-rv]{opacity:0;transform:translateY(10px)}
+html.js [data-rv].rv-in{opacity:1;transform:none;transition:opacity .12s ease-out,transform .12s ease-out}
+@media(prefers-reduced-motion:reduce){html.js [data-rv]{opacity:1;transform:none}}
 /*==END POLISH==*/
 </style>
 </head>
@@ -353,10 +357,10 @@ footer .fm,footer .prov{color:var(--dim)!important}
   </div>
 </section>
 
-<div class="strip"><div class="wrap" id="strip"></div></div>
+<div class="strip"><div class="wrap" id="strip" data-rv></div></div>
 
 <section class="walker">
-  <div class="wrap">
+  <div class="wrap" data-rv>
     <div class="walker-head">
       <h2>Co-holding walk</h2>
       <span class="denom" id="walk-denom"></span>
@@ -381,12 +385,12 @@ footer .fm,footer .prov{color:var(--dim)!important}
 </section>
 
 <section class="teaser">
-  <div class="wrap">
+  <div class="wrap" data-rv>
     <div class="tier"><div class="p">Free</div><div class="l">Probe</div><div class="d">Name/URL probe, no signup — <a href="probe.html">try it</a></div></div>
     <div class="tier hot"><div class="p">$0.15</div><div class="l">Per verified contact</div><div class="d">Attributed to its source document</div></div>
     <div class="tier"><div class="p">$2</div><div class="l">Per company dossier</div><div class="d">Full ownership chain + principals</div></div>
   </div>
-  <div class="teaser-note"><div class="wrap">
+  <div class="teaser-note"><div class="wrap" data-rv>
     <span class="mono">cache hits are free. No seats, ever.</span>
     <a href="pricing.html">Pricing detail →</a>
     <a href="mailto:hello@moriavault.com?subject=API%20preview%20key">Request API key →</a>
@@ -408,6 +412,21 @@ footer .fm,footer .prov{color:var(--dim)!important}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
+  /* ---------- reveal (zero-dep AOS/scrollreveal pattern) ---------- */
+  document.documentElement.classList.add('js');
+  var rvEls = [].slice.call(document.querySelectorAll('[data-rv]'));
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12 });
+    rvEls.forEach(function (el) { io.observe(el); });
+  } else {
+    rvEls.forEach(function (el) { el.classList.add('rv-in'); });
+  }
+
   var DATA = JSON.parse(document.getElementById('slice').textContent);
   var NUM = DATA.numbers, COMPANIES = DATA.companies, HOLDERS = { length: DATA.holder_count || 0 }, EDGES = [];
 

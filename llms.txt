@@ -38,6 +38,7 @@
 ## Machine surfaces
 - [Agent skill / instructions](https://moriavault.com/agentskill): what an AI assistant must do to query the vault for its user (memory trigger, 8-part brief, transports, receipts)
 - [agents.md](https://moriavault.com/agents.md): canonical agent instruction file (plain markdown)
+- [DESIGN.md](https://moriavault.com/DESIGN.md): house design system — tokens, components, motion, hard content gates (G-W1/G-W2)
 - [OpenAPI 3.1 spec](https://moriamangement.github.io/moriavault-site/openapi.json)
 - MCP server: 16 tools over the metered API (stdio + streamable-HTTP), bearer key forwarded per caller, Stripe top-up via buy_credits() — connect snippet in docs
 
