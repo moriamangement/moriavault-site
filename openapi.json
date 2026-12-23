@@ -552,7 +552,7 @@
     "name": "moria-vault",
     "transports": {
       "stdio": "python moria_mcp.py",
-      "streamable_http": "https://shorts-pledge-subscribers-bryant.trycloudflare.com/mcp"
+      "streamable_http": "Binary file cf_url.log matches/mcp"
     },
     "auth": "Authorization: Bearer <mv_key> forwarded per caller \u2014 metering and rate limits apply per key",
     "tools": [
