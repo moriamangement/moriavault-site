@@ -24,7 +24,7 @@
       "description": "permanent (pending DNS)"
     },
     {
-      "url": "https://cqcpyh-ip-90-201-48-201.tunnelmole.net/v1",
+      "url": "https://nzqvrl-ip-90-201-48-201.tunnelmole.net/v1",
       "description": "live preview \u2014 ephemeral host"
     }
   ],
@@ -552,7 +552,7 @@
     "name": "moria-vault",
     "transports": {
       "stdio": "python moria_mcp.py",
-      "streamable_http": "https://nursery-shots-accept-unit.trycloudflare.com/mcp"
+      "streamable_http": "https://shorts-pledge-subscribers-bryant.trycloudflare.com/mcp"
     },
     "auth": "Authorization: Bearer <mv_key> forwarded per caller \u2014 metering and rate limits apply per key",
     "tools": [
