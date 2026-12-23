@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactSet alternative: modeled ownership vs filed ownership — Moria Vault</title>
+<meta name="description" content="FactSet's ownership model is adjudicated and carry-forward blended; here is what that means for private companies, and how a receipts API compares. Audited federal award prices cited.">
+<link rel="canonical" href="https://moriavault.com/compare/factset.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FactSet alternative: modeled ownership vs filed ownership — Moria Vault">
+<meta property="og:description" content="FactSet's ownership model is adjudicated and carry-forward blended; here is what that means for private companies, and how a receipts API compares. Audited federal award prices cited.">
+<meta property="og:url" content="https://moriavault.com/compare/factset.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an alternative to FactSet for private company ownership?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — a document-grade evidence API. Instead of a modeled ownership view built on carry-forward consolidation, it returns filed records: SEC Form D signatories, 13F institutional holders, state registry officers, with per-field grades and receipts. Priced per pull, not per seat ($12,000–30,000/seat/yr for FactSet per audited federal awards)."}}, {"@type": "Question", "name": "How accurate is FactSet ownership data?", "acceptedAnswer": {"@type": "Answer", "text": "For public markets, it is an industry standard with documented methodology. For private companies, the ownership layer is modeled and carry-forward blended — their own 'as-reported vs consolidated' split acknowledges the headline view is adjudicated rather than filed."}}, {"@type": "Question", "name": "Why does Moria Vault quote government prices for FactSet?", "acceptedAnswer": {"@type": "Answer", "text": "Because audited federal awards (e.g., Treasury at $23,646 per premium seat) are public, verifiable price signals — the same honesty standard we apply to our own published numbers."}}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+p,li{color:#d5d3ce}
+a{color:#c9a86a}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.note{border-left:3px solid #c9a86a;padding:.5rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:#c9a86a;color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #2a2f36;font-size:.85rem;color:#9aa0a8}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}.note{background:#f0eee9;color:#3a3d43;border-color:#d8d4cc}th,td{border-color:#d8d4cc}h1{color:#1c1e22}.badge{color:#5a5d63;border-color:#d8d4cc}.btn{color:#faf9f6}a,h2,th{color:#8a6414}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs FactSet</span>
+<h1>FactSet alternative: for the questions their ownership model was never built for</h1>
+<p class="note">FactSet is a first-class public-market workstation — that is not in dispute. The dispute is about private companies: their ownership layer is MODELLED, the "as-reported vs consolidated" split is an admission the headline view is adjudicated, and carry-forward blending keeps stale holdings marked current. For private-market ownership, the model has almost nothing to model from.</p>
+<h2>What they are, at what real price</h2>
+<p>Institutional research and portfolio-analytics platform, 260K+ seats. Audited US federal awards show a premium seat at <b>$23,646/yr</b> (Treasury); observable market range <b>$12,000–$30,000 per seat per year</b>.</p>
+<h2>Where FactSet is genuinely strong</h2>
+<ul><li>Public-market fundamentals, estimates, and portfolio tooling at institutional depth.</li><li>Transparent methodology documentation — they do publish how models work.</li><li>Analyst-grade support and integration into fund workflows.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>Ownership is adjudicated.</b> The "as-reported" vs "consolidated" distinction exists precisely because the headline number is a judgment call, not a filing.</li><li><b>Carry-forward keeps ghosts alive.</b> Their own docs describe blending stale holdings forward — positions stay "current" after the evidence went stale.</li><li><b>Private depth is thin by construction.</b> The ~30pp US ownership depth over public data is almost entirely 13F — a quarterly, listed-securities-only artifact. Private cap tables are outside the model's input space.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Provenance grade</td><td>MODELLED — adjudicated consolidation, carry-forward blending</td><td>DOCUMENT — every value points at its filing</td></tr><tr><td>Private companies</td><td>Outside the model's input space (13F is listed-only)</td><td>The core product: Form D, registries, ADV, ownership chains</td></tr><tr><td>Staleness</td><td>Carry-forward keeps stale holdings 'current'</td><td>verified_at per field; as-of replay shows what was known when</td></tr><tr><td>Real price</td><td>$12,000–30,000 / seat / yr (audited federal awards)</td><td>$2.00 per dossier, $0.15 per verified contact</td></tr><tr><td>Receipts</td><td>Methodology docs, not per-value provenance</td><td>receipt_id per value</td></tr><tr><td>Best used for</td><td>Public-market portfolio work</td><td>Private-market ownership verification</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Ask FactSet who owns a private company and you get a model's opinion. Ask the vault and you get the filings — or a named gap where filings don't exist. Run your hardest private name through the free probe.</p>
+<p><a class="btn" href="../probe.html">Run a free probe</a> <a class="btn-ghost" href="../status.html">Coverage ledger</a></p>
+<h2>FAQ</h2>
+<p><b>Does FactSet cover private companies?</b> Partially, via contributed private datasets — but its ownership engine is built on public-market instruments. For filed private-market ownership (Form D signatories, SPV chains), the inputs simply aren't there.</p>
+<p><b>What does 'carry-forward' mean?</b> When a holding's source data goes stale, the model blends the last known value forward so the field stays populated. Useful for continuity; dangerous when the number is read as current evidence.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

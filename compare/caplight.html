@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caplight alternative: secondary market data vs ownership evidence — Moria Vault</title>
+<meta name="description" content="Caplight's real secondary-transaction dataset, what its ownership mapping is built from, and where a document-grade API differs. Pricing not public — stated honestly. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/caplight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Caplight alternative: secondary market data vs ownership evidence — Moria Vault">
+<meta property="og:description" content="Caplight's real secondary-transaction dataset, what its ownership mapping is built from, and where a document-grade API differs. Pricing not public — stated honestly. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/caplight.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Caplight publish pricing?", "acceptedAnswer": {"@type": "Answer", "text": "No — Caplight's data licensing and Markets pricing are not public (demo-gated enterprise sales as of December 2026). Any site quoting a Caplight price is estimating."}}, {"@type": "Question", "name": "What data does Caplight's ownership graph use?", "acceptedAnswer": {"@type": "Answer", "text": "Published sourcing includes Form ADV exhibits and transfer agreements, combined with their proprietary secondary transaction data. Per-field document receipts and as-of replay are not part of the product surface."}}, {"@type": "Question", "name": "Caplight vs Moria Vault for secondaries?", "acceptedAnswer": {"@type": "Answer", "text": "Different instruments: Caplight shows where secondary trades clear (Q1 2026: $737M closed, ~70% via SPVs). The vault shows who owns what on filed evidence — Form D signatories, 13F holders, ownership chains — with grades and receipts. Diligence teams use both."}}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+p,li{color:#d5d3ce}
+a{color:#c9a86a}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.note{border-left:3px solid #c9a86a;padding:.5rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:#c9a86a;color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #2a2f36;font-size:.85rem;color:#9aa0a8}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}.note{background:#f0eee9;color:#3a3d43;border-color:#d8d4cc}th,td{border-color:#d8d4cc}h1{color:#1c1e22}.badge{color:#5a5d63;border-color:#d8d4cc}.btn{color:#faf9f6}a,h2,th{color:#8a6414}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs Caplight</span>
+<h1>Caplight alternative: they show the market; we show the paper</h1>
+<p class="note">Caplight built something genuinely new: a real window into secondary transactions — $300B+ of secondary data, 1,300+ traded companies, and quarterly closed-volume reporting (Q1 2026: $737M). That is market data. The ownership layer underneath it is assembled from Form ADV exhibits and transfer agreements — and when you ask who owns what, through which vehicle, on what document, the two products diverge.</p>
+<h2>What they are, at what real price</h2>
+<p>Private-market data and transaction venue (Caplight Markets, FINRA/SIPC). Published scale: 156K+ VC-backed companies, 160K rounds, $5B+ live orders, ~70% of Q1'26 volume through SPVs. <b>Pricing is not public</b> — demo-gated, enterprise sales. We state that plainly because we can't cite a number, not because we're withholding one.</p>
+<h2>Where Caplight is genuinely strong</h2>
+<ul><li>Actual secondary transaction evidence: closed volume, bid/ask, price discovery on pre-IPO names — data that exists nowhere else in public form.</li><li>A live venue: they execute, not just report.</li><li>Modern API surface: REST, streaming, and an MCP server.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>Person-level depth is bought, not held.</b> Our teardown finding: neither Caplight nor its peers maintain a person-level ownership moat — they are buyers of person-level holder data. The vault's 732K named Form D signatories and 24.5M 13F holdings are first-party bytes.</li><li><b>Mapping without receipts.</b> Ownership graphs assembled from ADV exhibits and transfer agreements don't expose per-field source documents, grades, or as-of replay.</li><li><b>Concentration.</b> Their own Q1'26 report: top 15 names = 90% of volume. The market view covers the liquid head of the distribution, not the long tail where most private companies live.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Core asset</td><td>Secondary market data + execution venue</td><td>First-party evidence corpus: 124.6M persons, 8.36M companies, 24.5M 13F holdings</td></tr><tr><td>Ownership provenance</td><td>Assembled from ADV/transfer docs, no per-field receipts</td><td>Source document + acquisition date + grade on every value</td></tr><tr><td>Coverage shape</td><td>Liquid head: top 15 names = 90% of Q1'26 volume</td><td>Long tail: every Form D issuer since 2009, 2,276 companies with 13F holders, published denominators</td></tr><tr><td>Price</td><td>Not public (demo-gated enterprise)</td><td>Published per-pull: $2.00 dossier, $0.15 contact, free probe</td></tr><tr><td>Person intelligence</td><td>Company-centric</td><td>Person dossiers: roles, boards, kinship, voter cohort, sanctions screen</td></tr><tr><td>Complementary?</td><td>Yes — for price discovery</td><td>Yes — for verification</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>If you're trading a block, Caplight's market data is the right instrument. If you need to prove who controls an entity — for diligence, a claim, or a counterparty screen — run the dossier and read the receipts.</p>
+<p><a class="btn" href="../probe.html">Run a free probe</a> <a class="btn-ghost" href="../status.html">Coverage ledger</a></p>
+<h2>FAQ</h2>
+<p><b>Is Caplight an ownership database?</b> It presents ownership graphs, but its differentiator is secondary-transaction market data. The ownership layer is assembled from filings (ADV exhibits, transfer agreements) rather than maintained as a first-party, per-field receipted corpus.</p>
+<p><b>Why doesn't the page cite a Caplight price?</b> None is public — the product is demo-gated enterprise. Publishing an estimated price would violate our own citation rule, so we publish the absence instead.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

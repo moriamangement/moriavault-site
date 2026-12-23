@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomberg PORT alternative: 'validated' means schema-checked, not truth-checked — Moria Vault</title>
+<meta name="description" content="What Bloomberg PORT actually validates on private-fund NAVs, real terminal pricing from a filed USDA contract, and how a receipts API compares. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/bloomberg.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bloomberg PORT alternative: 'validated' means schema-checked, not truth-checked — Moria Vault">
+<meta property="og:description" content="What Bloomberg PORT actually validates on private-fund NAVs, real terminal pricing from a filed USDA contract, and how a receipts API compares. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/bloomberg.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an alternative to Bloomberg for private market ownership data?", "acceptedAnswer": {"@type": "Answer", "text": "For ownership evidence specifically: a document-grade API returning SEC Form D signatories, 13F holders, and registry officers with per-field receipts — versus Bloomberg PORT's GP-attested, schema-validated reporting. Terminal pricing is $31,980/seat/yr per a filed USDA contract (Sep 2025); the vault charges $2.00 per company dossier."}}, {"@type": "Question", "name": "What does 'validated' mean in Bloomberg PORT?", "acceptedAnswer": {"@type": "Answer", "text": "Schema validation: submitted figures pass format, range, and consistency checks. It does not mean truth-checked against independent documents — the receipt remains the fund's own claim."}}, {"@type": "Question", "name": "Why quote a USDA contract for Bloomberg pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Because it is a filed, public, verifiable price. Bloomberg's list price is otherwise negotiated; the government contract corroborates what leaked client letters already showed."}}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+p,li{color:#d5d3ce}
+a{color:#c9a86a}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.note{border-left:3px solid #c9a86a;padding:.5rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:#c9a86a;color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #2a2f36;font-size:.85rem;color:#9aa0a8}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}.note{background:#f0eee9;color:#3a3d43;border-color:#d8d4cc}th,td{border-color:#d8d4cc}h1{color:#1c1e22}.badge{color:#5a5d63;border-color:#d8d4cc}.btn{color:#faf9f6}a,h2,th{color:#8a6414}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs Bloomberg</span>
+<h1>Bloomberg alternative: the receipt problem at the center of 'validated'</h1>
+<p class="note">Bloomberg PORT is the institutional plumbing for alternatives reporting — ubiquity is not in question. The question is what "validated" means: GP-reported figures run through schema checks. The receipt is a claim by the fund, not a document about the world. For ownership evidence, we start from the filing instead.</p>
+<h2>What they are, at what real price</h2>
+<p>The dominant financial terminal plus PORT (performance &amp; order management for alternatives). Terminal list price is effectively published: a <b>USDA contract (Sep 2025) at $31,980 per seat per year</b>, corroborated by leaked client letters Bloomberg itself has circulated in negotiations.</p>
+<h2>Where Bloomberg is genuinely strong</h2>
+<ul><li>Unmatched public-market depth, execution, and messaging network effects.</li><li>PORT's attestation workflow is real institutional discipline — funds reconcile to it.</li><li>Reference-data quality on listed instruments is the market's benchmark.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>"Validated" = schema-checked.</b> A GP-reported NAV that passes format and range checks is still a self-reported number. The attestation chain ends at the fund's own submission.</li><li><b>Private ownership is reported, not filed.</b> PORT sees what managers choose to report; it does not go find the Form D, the registry row, or the deed.</li><li><b>No per-value provenance for the private layer.</b> You cannot ask which document supports a holding, or what the record said in March.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Provenance grade</td><td>ATTESTED — GP self-report, schema-validated</td><td>DOCUMENT — filed records with source pointers</td></tr><tr><td>Private ownership</td><td>What managers report</td><td>What filings show: Form D, 13F, ADV, registries, chains</td></tr><tr><td>Real price</td><td>$31,980 / seat / yr (filed USDA contract, Sep 2025)</td><td>$2.00 per dossier, $0.15 per verified contact — no seats</td></tr><tr><td>Receipts</td><td>Attestation workflow, not per-value provenance</td><td>receipt_id per value, replayable as-of</td></tr><tr><td>Gaps</td><td>Not visible — absence of reporting looks like absence of data</td><td>Published on Status with denominators</td></tr><tr><td>Best used for</td><td>Portfolio accounting, public markets</td><td>Ownership verification, diligence evidence</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Take a fund whose NAV you see in PORT. Ask the vault who actually signed its offerings and what institutions report holding — filed names, dated documents. Two different kinds of knowledge.</p>
+<p><a class="btn" href="../probe.html">Run a free probe</a> <a class="btn-ghost" href="../evidence.html">The evidence model</a></p>
+<h2>FAQ</h2>
+<p><b>Is Bloomberg PORT data verified?</b> It is attested and schema-validated: figures are checked for format and plausibility, not against independent documents. The underlying values remain GP-reported.</p>
+<p><b>Does Bloomberg cover private company ownership?</b> Partially, through contributed and scraped datasets. It cannot show the filed document behind a private holding — that layer is outside the terminal's attestation model.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

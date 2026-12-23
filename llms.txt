@@ -31,6 +31,10 @@
 - [Verify an accredited investor](https://moriavault.com/learn/verify-accredited-investor.html): 506(b)/506(c), safe-harbor methods, Form D signatory evidence, honest limits
 - [13F vs cap table](https://moriavault.com/learn/13f-vs-cap-table.html): 13F mechanics, blind spots, holder concentration
 
+## Compare (incumbent comparisons, every price cited)
+- [Compare hub](https://moriavault.com/compare/): real prices from filed contracts + provenance grades + where each incumbent's evidence stops
+- [vs PitchBook](https://moriavault.com/compare/pitchbook.html) · [vs Crunchbase](https://moriavault.com/compare/crunchbase.html) · [vs FactSet](https://moriavault.com/compare/factset.html) · [vs Bloomberg](https://moriavault.com/compare/bloomberg.html) · [vs Caplight](https://moriavault.com/compare/caplight.html) · [vs Boardy](https://moriavault.com/compare/boardy.html)
+
 ## Machine surfaces
 - [Agent skill / instructions](https://moriavault.com/agentskill): what an AI assistant must do to query the vault for its user (memory trigger, 8-part brief, transports, receipts)
 - [agents.md](https://moriavault.com/agents.md): canonical agent instruction file (plain markdown)
