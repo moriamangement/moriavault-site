@@ -24,7 +24,7 @@
       "description": "permanent (pending DNS)"
     },
     {
-      "url": "https://manufacturers-stomach-eva-spirits.trycloudflare.com/v1",
+      "url": "https://9f272976614abb9a-90-201-48-201.serveousercontent.com/v1",
       "description": "live preview \u2014 ephemeral host"
     }
   ],
@@ -552,7 +552,7 @@
     "name": "moria-vault",
     "transports": {
       "stdio": "python moria_mcp.py",
-      "streamable_http": "https://levy-elsewhere-endorsed-independent.trycloudflare.com/mcp"
+      "streamable_http": "https://c0e75cb3cdc2f01a-90-201-48-201.serveousercontent.com/mcp"
     },
     "auth": "Authorization: Bearer <mv_key> forwarded per caller \u2014 metering and rate limits apply per key",
     "tools": [
