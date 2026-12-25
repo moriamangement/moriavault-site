@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moria Vault in Instantly: BYO-key enrichment on the send side — receipts behind every lead — Moria Vault</title>
+<meta name="description" content="Instantly's Lead Finder runs a BYO-key waterfall; the vault plugs in as the receipted data node. Provider-registry door, bulk enrich-and-reimport pattern, and the credit math vs ~1.5 credits per verified email. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/integrations/instantly.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moria Vault in Instantly: BYO-key enrichment on the send side">
+<meta property="og:description" content="Instantly's Lead Finder runs a BYO-key waterfall; the vault plugs in as the receipted data node. Provider-registry door, bulk enrich-and-reimport pattern, credit math. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/integrations/instantly.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="index.html" as="document"><link rel="prefetch" href="clay.html" as="document"><link rel="prefetch" href="apollo.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Moria Vault inside Instantly's Lead Finder?", "acceptedAnswer": {"@type": "Answer", "text": "Instantly's Lead Finder supports BYO-API-key custom waterfall flows with named third-party providers (per our teardown, Dec 2026), and its API exposes an integrations provider-registry endpoint. The vault is not yet a listed provider there; the working path today is bulk-enrich exported leads via POST /v1/people and re-import, or drive both APIs from an agent over MCP."}}, {"@type": "Question", "name": "Does Instantly compete with Moria Vault?", "acceptedAnswer": {"@type": "Answer", "text": "No — they are the exchange side, we are the evidence side. Instantly's contact layer is licensed and aggregated behind credits (their own pricing distinguishes first-party hits at 1 credit from partner-sourced at 2+); the vault returns filed-document receipts per value. The two compose: receipted leads in, campaigns out."}}, {"@type": "Question", "name": "What does enrichment cost through the vault instead?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per row on POST /v1/people (up to 1,000 rows per call), charged only on verified value; misses and cache hits return credits_charged: 0. Instantly's own figures average about 1.5 credits per verified email for waterfall enrichment, with email verification at 0.25 credits per address (per our teardown, Dec 2026)."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--foreground)}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault · Integrations · Instantly</span>
+<h1>Instantly: the vault as the receipted node on the send side</h1>
+<p class="note">Instantly (Foo Monk LLC) is the exchange side of outbound — campaigns, inboxes, warmup, a deliverability network — with a rented, credit-gated contact layer on top: Lead Finder's waterfall names FindyMail, LeadMagic, IcyPeas, Prospeo, Wiza, ContactOut and BetterContact, and supports bring-your-own-API-key flows (per our teardown, Dec 2026). That BYO-key door is where the vault plugs in: not a sender, the evidence node your sends should have been running on.</p>
+
+<h2>The three doors, honestly ranked</h2>
+<table><tr><th>Door</th><th>Status</th><th>What it takes</th></tr>
+<tr><td><b>1. Bulk enrich + re-import</b></td><td>Works today</td><td>Export the campaign's leads (or your own list) → one <code>POST /v1/people</code> per 1,000 rows → re-import with grade / source / receipt_id columns. No vendor cooperation needed.</td></tr>
+<tr><td><b>2. Agent-driven (MCP + API)</b></td><td>Works today</td><td>Instantly exposes its entire v2 API as MCP tools at <code>mcp.instantly.ai/mcp</code> (per our teardown, Dec 2026); the vault ships its own 16-tool MCP. One assistant can pull a receipted cohort from the vault and load it into a campaign through Instantly's API — bearer keys on both sides.</td></tr>
+<tr><td><b>3. Lead Finder provider registry</b></td><td>The listed-provider path</td><td>Their API carries <code>GET /api/v2/supersearch-enrichment/integrations/providers</code> — a full integration provider registry — and the enrichment enum includes a <code>custom_flow</code> type with BYO keys (per our teardown, Dec 2026). The vault is not yet a named provider there; the registration flow is auth-gated on their side — <b>verify against live docs</b>.</td></tr></table>
+
+<h2>Door 1, step by step — the pattern that works today</h2>
+<h3>1 · Export the leads you're about to send</h3>
+<p>From the Instantly campaign/lead list (CSV export in-app, or the Leads endpoints of API v2 — 273 paths, bearer-key auth, per our teardown, Dec 2026). You need one identity anchor per row: email, or name + company domain, or a LinkedIn URL.</p>
+<h3>2 · Enrich through the vault — one call per 1,000 rows</h3>
+<pre>curl -X POST "https://api.moriavault.com/v1/people" \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "rows": [
+      {"email": "jane@acme-robotics.com"},
+      {"full_name": "Sam Owner", "company_domain": "wehbe-osko.com"}
+    ]
+  }'
+
+# per row: match verdict + for each returned value
+#   {value, grade, source, evidence_url, verified_at, receipt_id}
+# envelope: credits_charged, cache, as_of — misses cost 0</pre>
+<h3>3 · Re-import with the receipt columns</h3>
+<p>Attach <code>grade</code>, <code>source</code> and <code>receipt_id</code> to each lead before uploading back. Two immediate uses on the send side:</p>
+<ul>
+<li><b>Gate the campaign on grade.</b> Send to A/B rows; hold C/D rows for manual review. A "verified" boolean from a rented waterfall can't be filtered this way — there is no document under it.</li>
+<li><b>Put the receipt in the reply loop.</b> When a prospect asks "how did you find me," the <code>source</code> field answers with a filed document, not a data-broker claim. For regulated outreach (advisers, accredited investors), the <code>receipt_id</code> is your audit trail.</li>
+</ul>
+<h3>4 · Screen before you scale</h3>
+<p><code>GET /v1/screen</code> ($0.15) runs PEP/sanctions over the cohort — 2,004,293 entities screened, and a "no hit" always comes with the checked denominator. Feed the pass-list to the campaign; Instantly's blocklists and webhooks (16 event types, per our teardown, Dec 2026) handle the send mechanics from there.</p>
+
+<h2>The credit math, both sides of the pipe</h2>
+<table><tr><th>Item</th><th>Instantly (per our teardown, Dec 2026)</th><th>Moria Vault</th></tr>
+<tr><td>Waterfall email</td><td>First-party hits 1 credit; partner-sourced 2+; avg ≈ 1.5 credits/verified email — credits priced from $9/150 up to $197+/10,000–200,000 blocks</td><td>$0.50/row flat on the bulk node, charged only on verified value</td></tr>
+<tr><td>Verification</td><td>Email verification 0.25 credits/address</td><td>Grade + probe evidence ships with the contact — no second meter</td></tr>
+<tr><td>Send</td><td>Broadcast ≈ 0.04 credits/recipient — keep this on their side; it's their product</td><td>Not a sender; no opinion on your SMTP economics</td></tr>
+<tr><td>Misses</td><td>Credits economy is query-gated; the "450M+ contacts" headline is a single-source marketing number with no bulk-export layer (per our teardown, Dec 2026)</td><td>Miss returns <code>credits_charged: 0</code>; 402 when the balance is out, never a silent blank</td></tr>
+<tr><td>Provenance</td><td>Partner-sourced rows are someone else's database hit; no per-field document pointer in the response</td><td>source + evidence_url + verified_at + receipt_id on every value</td></tr></table>
+<p>Read it as complement, not substitution: Instantly's credits buy reach (inboxes, warmup, sending); the vault's per-pull price buys proof. The strongest outbound stack runs both — receipted cohort in, deliverability engine out.</p>
+
+<h2>What we could not verify</h2>
+<ul>
+<li>The provider-registry registration flow and any listing requirements are behind Instantly's auth — <b>verify against live docs</b> (developer.instantly.ai) before promising a listing timeline.</li>
+<li>Named waterfall partners and the 1/2/1.5-credit figures come from their llms.txt and third-party reviews captured in our Dec 2026 teardown; the in-app BYO-key UI may have moved since.</li>
+<li>Lead CSV export shape per workspace tier — <b>verify against live docs</b>.</li>
+</ul>
+
+<p><a class="btn" href="../docs.html">Get a key + contract</a> <a class="btn-ghost" href="./">All integrations</a></p>
+<p class="sources">Sources: Instantly facts per our teardown, Dec 2026 — ui_decomp/instantly.md (Foo Monk LLC; Lead Finder partner names + BYO-key flows; provider-registry endpoint and custom_flow enum; 1/2/≈1.5-credit email economics; 0.25-credit verification; 0.04-credit broadcast; API v2 273 paths + OAuth + MCP full-API-as-tools; 16 webhook event types; credit block tiers; "450M+" single-source flag) and ui_decomp/gtm_mega.md §5 (rented-spine pattern). Moria contract: openapi.json v0.1.1-preview, llms-full.txt, docs.html (2026-12-25).</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All integrations</a></footer>
+</body>
+</html>

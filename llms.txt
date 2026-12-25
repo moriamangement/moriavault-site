@@ -23,6 +23,7 @@
 - [Evidence model](https://moriavault.com/evidence.html): grading scheme + 190-competitor provenance comparison
 - [Pricing](https://moriavault.com/pricing.html): per-pull rates + cited incumbent prices
 - [Docs](https://moriavault.com/docs.html): API contract (preview, keys opening Jan 2027)
+- [Integrations](https://moriavault.com/integrations/): drop-in enrichment node for the GTM waterfalls — Clay HTTP-API column, Instantly BYO-key, Apollo data source, generic HTTP (POST /v1/people, $0.50/row, receipts per value)
 - [Deal Partners](https://moriavault.com/dealpartners/): sourcing program — refer private-market deals, keep 50% of deal-attributed carry
 - [Status](https://moriavault.com/status.html): coverage ledger with honest denominators and published gaps
 

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moria Vault in Clay: HTTP API column setup, field mapping, and the credit math — Moria Vault</title>
+<meta name="description" content="Wire the vault into a Clay table as an HTTP API enrichment column: exact headers, JSON body template, response field paths for email/phone/name/grade/receipt_id, waterfall placement, and $0.50/row vs Clay Data Credit burn. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/integrations/clay.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moria Vault in Clay: HTTP API column setup, field mapping, and the credit math">
+<meta property="og:description" content="Wire the vault into a Clay table as an HTTP API enrichment column: exact headers, body template, response field paths, waterfall placement, and pricing vs Clay's credit burn. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/integrations/clay.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="index.html" as="document"><link rel="prefetch" href="instantly.html" as="document"><link rel="prefetch" href="apollo.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Moria Vault have a native Clay integration?", "acceptedAnswer": {"@type": "Answer", "text": "Clay's marketplace carries 150+ providers (per our teardown, Dec 2026); the vault is not yet a listed marketplace provider. The supported path today is Clay's HTTP API column — Clay documents it for anything not in the marketplace — which needs no partnership gate. A marketplace listing is on our roadmap."}}, {"@type": "Question", "name": "What does Moria Vault cost per Clay row vs Clay providers?", "acceptedAnswer": {"@type": "Answer", "text": "The vault is $0.50 per row on POST /v1/people, charged only on verified value, misses and cache hits free. Clay's own docs put a fully enriched record at roughly 6-20 Data Credits, with Data Credits priced from $0.05 each (per our teardown, Dec 2026) — about $0.30-$1.00+ per row before the 1 Action Clay bills per run. Clay's per-provider waterfall costs range from 0.2 to 6.0 credits per row in its own waterfall-builder examples."}}, {"@type": "Question", "name": "Which Clay plan includes the HTTP API column?", "acceptedAnswer": {"@type": "Answer", "text": "Per our teardown of Clay's pricing page (Dec 2026), the HTTP API column is listed with the Growth plan ($495/mo, $446 annual). Verify against live docs — Clay's packaging changes."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--foreground)}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault · Integrations · Clay</span>
+<h1>Clay: the vault as an HTTP API column</h1>
+<p class="note">Clay is a spreadsheet-shaped routing layer over 150–200 third-party providers, billed on two meters — Actions and Data Credits (per our teardown, Dec 2026). It documents an HTTP API column "for anything not in the marketplace," which is exactly what the vault is today: no partnership gate, no provider contract, one bearer key. What Clay's waterfall makes visible — who answered, who missed, what it cost — the vault answers with a document.</p>
+
+<h2>Column setup — field mapping</h2>
+<p>Add a column in your Claytable → choose the <b>HTTP API</b> integration → configure as follows. Map the input columns on the left to your table's columns in Clay's request-body template (Clay substitutes row values into the JSON).</p>
+<table><tr><th>Clay setting</th><th>Value</th></tr>
+<tr><td>Method</td><td><code>POST</code></td></tr>
+<tr><td>URL</td><td><code>https://api.moriavault.com/v1/people</code></td></tr>
+<tr><td>Header 1</td><td><code>Authorization: Bearer &lt;mv_key&gt;</code></td></tr>
+<tr><td>Header 2</td><td><code>Content-Type: application/json</code></td></tr>
+<tr><td>Request body</td><td>Template below — one <code>rows[]</code> object per Clay row (batch up to 1,000 rows per call; one row per call is the simple column mode)</td></tr>
+<tr><td>Run condition</td><td>Recommended: "Only run if … email is empty" — Clay supports conditional runs (per our teardown, Dec 2026); it is the cheapest lever in the product</td></tr>
+<tr><td>Test</td><td>Save &amp; Run (10 Rows) first — Clay's documented dry-run ritual; a 10-row test costs ≤ $5.00 at $0.50/row, and misses return <code>credits_charged: 0</code></td></tr></table>
+
+<h3>Request body template (paste into Clay's HTTP API column)</h3>
+<pre>{
+  "rows": [
+    {
+      "full_name": "{{Name}}",
+      "company_domain": "{{Company Domain}}",
+      "linkedin_url": "{{LinkedIn Profile URL}}",
+      "email": "{{Email}}"
+    }
+  ]
+}</pre>
+<p>Any subset of the four keys works — the vault resolves on whichever identity anchors your table carries (name + domain, a LinkedIn URL, or an email to enrich/re-verify).</p>
+
+<h3>Response — copy-paste example</h3>
+<pre>POST https://api.moriavault.com/v1/people
+Authorization: Bearer ***
+Content-Type: application/json
+
+{"rows":[{"full_name":"Jane Founder","company_domain":"acme-robotics.com"}]}
+
+200 OK
+{
+  "results": [
+    {
+      "row": 0,
+      "match": true,
+      "name":  {"value": "Jane Founder", "grade": "B", "source": "DE registry + Form D 2025Q3",
+                 "evidence_url": "https://...", "verified_at": "2026-12-10", "receipt_id": "per-7741-..."},
+      "email": {"value": "jane@acme-robotics.com", "grade": "A", "source": "SEC Form D 2025Q3 signatory",
+                 "evidence_url": "https://...", "verified_at": "2026-12-10", "receipt_id": "con-8842-..."},
+      "phone": {"value": null, "grade": "U", "match": false}
+    }
+  ],
+  "credits_charged": 0.5,
+  "cache": false,
+  "as_of": "2026-12-25"
+}</pre>
+<p class="note">The receipt fields (<code>grade</code>, <code>source</code>, <code>evidence_url</code>, <code>verified_at</code>, <code>receipt_id</code>, <code>credits_charged</code>, <code>cache</code>, <code>as_of</code>) are the documented contract on every value, every endpoint. The bulk endpoint's exact JSON key names are not yet in the published openapi.json (v0.1.1-preview documents the person-search rails) — <b>verify field paths against live docs</b> or one authenticated test call before mapping columns.</p>
+
+<h2>Response field paths to promote into Clay columns</h2>
+<p>Clay returns enrichment results as nested objects; you click the cell and "Add as column" to promote sub-fields (per our teardown, Dec 2026). Promote at least the value, the grade, and the receipt:</p>
+<table><tr><th>Clay column</th><th>Response path</th><th>Why</th></tr>
+<tr><td>Email</td><td><code>results[0].email.value</code></td><td>The deliverable field itself</td></tr>
+<tr><td>Phone</td><td><code>results[0].phone.value</code></td><td>Direct dial when filed/corroborated; null is honest, not a bug</td></tr>
+<tr><td>Name (resolved)</td><td><code>results[0].name.value</code></td><td>Canonical identity the vault matched to</td></tr>
+<tr><td>Match</td><td><code>results[0].match</code></td><td>Per-row verdict — feeds "Only run if" logic downstream</td></tr>
+<tr><td>Grade</td><td><code>results[0].email.grade</code></td><td>A–U; filter your send list on A/B and stop shipping C/D as fact</td></tr>
+<tr><td>Receipt</td><td><code>results[0].email.receipt_id</code></td><td>The audit handle — Clay's waterfall prints "which provider won"; this prints which document proved it</td></tr>
+<tr><td>Verified at</td><td><code>results[0].email.verified_at</code></td><td>Freshness clock per field — the column Clay's provider contract does not carry</td></tr>
+<tr><td>Source</td><td><code>results[0].email.source</code></td><td>e.g. "SEC Form D 2025Q3" — fills the attribution slot waterfalls redact as "Secret Provider"</td></tr></table>
+
+<h2>Waterfall placement</h2>
+<p>Clay waterfalls are ordered provider stacks with stop-on-first-match (per our teardown, Dec 2026). Two shapes that work:</p>
+<ul>
+<li><b>First position for filed-evidence fields.</b> When the row is an investor, signatory or officer, the vault answers from documents the rented providers don't index at all — Form D signatories (732,171 named), 13F holdings, registry officers. Nothing downstream needs to run.</li>
+<li><b>Last position as the receipt layer.</b> Let the cheap marketplace providers fire first; the vault runs only on rows they missed ("Only run if … is empty"), and its grade + receipt_id land as sibling columns. Clay's provider contract carries only staleness flags, so receipts flow as user-mapped columns — that is the documented pattern, not a limitation of the vault.</li>
+</ul>
+
+<h2>The pricing math, both meters</h2>
+<table><tr><th>Line item</th><th>Clay marketplace providers</th><th>Moria Vault column</th></tr>
+<tr><td>Per-row data cost</td><td>A fully enriched record ≈ <b>6–20 Data Credits</b>; Data Credits priced <b>from $0.05</b> → ≈ $0.30–$1.00+/row (per our teardown, Dec 2026)</td><td><b>$0.50 flat</b> per row on <code>POST /v1/people</code></td></tr>
+<tr><td>Per-provider spread</td><td>Waterfall builder shows 0.2 credits/row (Icypeas) up to 6.0 (SMARTe) — per our teardown, Dec 2026</td><td>One price; every rail answered or not, same $0.50 ceiling</td></tr>
+<tr><td>Orchestration meter</td><td>1 Action per enrichment run (&lt; $0.01 each; Actions don't roll over)</td><td>Same 1 Action — Clay bills its own meter regardless of provider</td></tr>
+<tr><td>Misses</td><td>Clay's rule: no Data Credits or Actions if enrichment returns no result; third-party reviewers note a wrong-but-returned value still bills before validation rejects it (per our teardown, Dec 2026)</td><td>Charged only on verified value; a miss returns <code>credits_charged: 0</code> — the value itself is the meter, not a verdict badge</td></tr>
+<tr><td>Top-ups</td><td>≈ 30% premium over plan rate (per our teardown, Dec 2026)</td><td>1 USD = 1 credit, always; self-serve key purchase</td></tr>
+<tr><td>Forecasting</td><td>42% of Clay's negative reviews cite credit burn (per our teardown, Dec 2026, citing 11x.ai)</td><td>Rows × $0.50, known before the run; <code>credits_charged</code> echoed after it</td></tr></table>
+<p>Clay's plan gate to know about: the HTTP API column is listed with the <b>Growth plan ($495/mo, $446 annual)</b> in our Dec 2026 teardown — verify against live docs, because Clay's packaging moves. BYO-provider keys inside marketplace integrations skip Data Credits but still cost 1 Action; the HTTP API column is the no-partnership path.</p>
+
+<h2>Before you run 50,000 rows</h2>
+<ul>
+<li>Run the 10-row test, read the <code>grade</code> on each hit, and open one <code>evidence_url</code>. That is the whole pitch: a column where you can see the document.</li>
+<li>Rate limit is 60 req/min per key — Clay's per-row column calls fit comfortably; for 1,000-row batches use <code>POST /v1/people</code> from a script and write results back, which is 1 request per 1,000 rows.</li>
+<li>Exhausted credits answer <b>402</b>, loudly — the column fails visibly instead of silently returning blanks that look like misses.</li>
+<li>Free tier: 10 authenticated pulls/month; keys by request at <a href="mailto:hello@moriavault.com">hello@moriavault.com</a> or self-serve key purchase.</li>
+</ul>
+
+<p><a class="btn" href="../docs.html">Get a key + contract</a> <a class="btn-ghost" href="index.html">All integrations</a></p>
+<p class="sources">Sources: Clay facts per our teardown, Dec 2026 — ui_decomp/clay.md (two-meter billing, 6–20 Data Credits per enriched record, Data Credits from $0.05, per-provider waterfall costs, HTTP API column + Growth plan, Actions &lt; $0.01, top-up ~30% premium, conditional runs, Save &amp; Run 10 Rows, nested-object "Add as column"; 42% credit-burn complaint share via 11x.ai as cited therein) and ui_decomp/gtm_mega.md §5 (waterfall provider contract, "Secret Provider" redaction). Moria contract: openapi.json v0.1.1-preview, llms-full.txt, docs.html (2026-12-25). Bulk response key names: verify against live docs.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All integrations</a></footer>
+</body>
+</html>

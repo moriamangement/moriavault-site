@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moria Vault in Apollo: connect a data source, fix the reveal price — Moria Vault</title>
+<meta name="description" content="Apollo's waterfall accepts BYO-key providers and its MCP ships a 'Connect a data source' action. How the vault slots in, with Apollo's own published credit math (1-4 may be 20+) against a fixed per-pull price. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/integrations/apollo.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moria Vault in Apollo: connect a data source, fix the reveal price">
+<meta property="og:description" content="Apollo's waterfall accepts BYO-key providers and its MCP ships a 'Connect a data source' action. How the vault slots in, with Apollo's own credit math against a fixed per-pull price. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/integrations/apollo.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="index.html" as="document"><link rel="prefetch" href="../compare/apollo.html" as="document"><link rel="prefetch" href="clay.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Apollo use an external data source for enrichment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apollo's enrichment waterfall supports bring-your-own-key providers — Wiza's own documentation describes adding Wiza to Apollo's waterfall with a Wiza API key (per our teardown, Dec 2026) — and Apollo's MCP server lists 'Connect a data source' and 'Import data from a data source' actions, with a documented marketplace listing flow at marketplace.apollo.io. The vault is not yet listed; the waterfall-vendor config is the entry point to verify against live docs."}}, {"@type": "Question", "name": "How much does an Apollo reveal cost?", "acceptedAnswer": {"@type": "Answer", "text": "Apollo's own docs (2026-11-17) state: 1 email = 1 credit, 1 phone = 8 credits, people enrichment 1-9 credits, and an email waterfall 'typically 1-4' credits but it 'may result in 20+'; phone waterfalls 8-25 with 45+ possible. Email validation is charged up to 1 credit whatever the verdict, and a repeat check within 30 days is still charged. The vault's equivalent is a fixed $0.50 per bulk row / $0.15 per verified contact with a credits_charged echo on every response."}}, {"@type": "Question", "name": "Is Moria Vault an Apollo replacement?", "acceptedAnswer": {"@type": "Answer", "text": "For most teams, no — Apollo is a full workflow platform (sequencing, dialer, CRM objects) and the vault is an evidence API. The composition is deliberate: keep the workflow, add a receipted enrichment step where filed ownership, accredited-investor identity, or per-value provenance matters. Note Apollo's ToS restricts standard-plan data to internal use, so the two datasets stay separate by design."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--foreground)}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault · Integrations · Apollo</span>
+<h1>Apollo: connect a data source, and know the price before the reveal</h1>
+<p class="note">Apollo (ZenLeads, Inc.) is the seat-play incumbent of GTM data — a 240M-contact database (their current claim; the figure has moved 270M → 224M → 230M → 240M across vintages, per our teardown, Dec 2026) wrapped in sequencing, dialer and CRM. Two of its doors are already built for an external evidence node: a BYO-key enrichment waterfall — Wiza's own docs describe plugging into it with a Wiza API key — and an MCP action list that includes "Connect a data source" / "Import data from a data source," with a documented listing flow at marketplace.apollo.io. This page is the integration mechanics, stated factually.</p>
+
+<h2>Where the vault adds a layer Apollo doesn't have</h2>
+<p>Apollo's supply is a contributor network (2M+ users' inboxes/CRMs), third-party providers and web crawling, with pattern-guessing where no confirmed email exists (their own description plus third-party characterization, per our teardown, Dec 2026). That is a wide, fast contact graph — and it carries no filed-ownership layer. The vault's rails are the ones a Form D or a 13F can prove:</p>
+<table><tr><th>Field</th><th>Apollo record</th><th>Vault record (same call)</th></tr>
+<tr><td>Email / phone</td><td>Cross-checked "verified" badge; <code>last_refreshed_at</code> timestamp — a freshness marker, not provenance (per our teardown, Dec 2026)</td><td>Value + grade + source document + evidence_url + verified_at + receipt_id</td></tr>
+<tr><td>Who owns the company</td><td>Not in the product</td><td>Form D signatories (732,171 named), 13F holdings (24,556,066 rows), registry officers, ownership chains</td></tr>
+<tr><td>Accredited-investor identity</td><td>Not in the product</td><td>Named SEC Form D subscribers, per-signature receipts</td></tr>
+<tr><td>Sanctions / PEP</td><td>Not a documented response field</td><td><code>GET /v1/screen</code> — exact + fuzzy with the checked denominator published</td></tr></table>
+
+<h2>The reveal price, in each system's own units</h2>
+<p>Apollo publishes its credit math in its developer docs (2026-11-17, per our teardown, Dec 2026). Quoted directly, because the numbers are theirs:</p>
+<table><tr><th>Operation (Apollo docs)</th><th>Published cost</th><th>Vault equivalent</th></tr>
+<tr><td>Email reveal</td><td>1 credit</td><td rowspan="4">One bulk call: <b>$0.50 per row</b> (up to 1,000 rows), charged only on verified value; <code>credits_charged</code> echoed per response; misses and cache hits 0</td></tr>
+<tr><td>Phone reveal</td><td>8 credits</td></tr>
+<tr><td>Email waterfall</td><td>"typically 1–4" credits, "may result in 20+"</td></tr>
+<tr><td>Phone waterfall</td><td>8–25 credits, "45+" possible</td></tr>
+<tr><td>Email validation</td><td>up to 1 credit <i>whatever the verdict</i>; repeat check within 30 days still charged</td><td>Grade ships with the contact; re-pull of a cached value returns <code>credits_charged: 0</code></td></tr>
+<tr><td>Seat</td><td>Free $0 (900 credits/seat/yr) · Basic $49/seat/mo annual · Professional $79 annual · Organization → custom since 2026-11-23; credits pooled, never roll over (published tiers, Dec 2026 snapshots)</td><td>No seats. 1 USD = 1 credit; self-serve key purchase</td></tr></table>
+<p>The relevant difference is not the rate card — it is predictability. Apollo's own documentation concedes a waterfall reveal can cost 20+ or 45+ credits against a "1–4" headline, which means the buyer cannot price a list before running it. The vault's response envelope makes every charge legible after the fact and the fixed per-row price makes it legible before.</p>
+
+<h2>Integration mechanics</h2>
+<h3>Door 1 — waterfall vendor config (BYO key)</h3>
+<p>Apollo's enrichment waterfall accepts external providers under customer API keys (the Wiza integration is documented on Wiza's side: "add Wiza to Apollo's enrichment waterfall with your Wiza API key," per our teardown, Dec 2026). The vault speaks the assumed contract: bearer-key REST, per-valid-result billing, flat JSON. The exact vendor-config UI and current key-registration requirements are inside Apollo's app — <b>verify against live docs</b> (docs.apollo.io ships an llms.txt mirror; every page fetches as <code>.md</code>).</p>
+<h3>Door 2 — MCP "Connect a data source"</h3>
+<p>Apollo hosts an MCP server at <code>mcp.apollo.io/mcp</code> with ~46 documented actions including data-source connect/import, and an unauthenticated <code>.well-known/oauth-authorization-server</code> contract (probe-verified in our Dec 2026 teardown). The vault's own MCP (16 tools, stdio + streamable-HTTP) forwards your bearer key per caller, so an agent sitting on both servers can enrich an Apollo-shaped cohort through the vault and write the receipt columns back.</p>
+<h3>Door 3 — marketplace listing</h3>
+<p>marketplace.apollo.io has a documented listing flow (per our teardown, Dec 2026). The vault is not yet listed; applying is on the integration roadmap. Until then, doors 1–2 need no approval from anyone.</p>
+<h3>Practical pattern today</h3>
+<pre># Apollo export → vault re-pull → diff. One call per 1,000 rows:
+curl -X POST "https://api.moriavault.com/v1/people" \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{"rows":[{"email":"jane@acme-robotics.com"},{"email":"bd@fund-llc.com"}]}'
+
+# For each row: does the vault have a filed-document answer?
+# grade A/B + receipt_id  -> proven; keep or upgrade the record
+# grade C/D or no match   -> the badge was aggregate cross-checking
+# credits_charged echoes the exact cost of every answer</pre>
+
+<h2>Two constraints we state plainly</h2>
+<ul>
+<li><b>Apollo ToS keeps the datasets separate.</b> Standard-plan Apollo data is internal-use only; reselling or powering external products requires a custom agreement (their pricing FAQ, per our teardown, Dec 2026). The vault never ingests Apollo records — the diff pattern above reads our corpus against your list, and our data stays ours, receipts included.</li>
+<li><b>Where Apollo is the better tool, use Apollo.</b> Engagement history, buying signals, sequencing and the dialer are its product; the vault has no opinion on sending. And its contributor network — consent-reciprocity from 2M+ connected inboxes — is supply the vault cannot rebuild from public records. What we carry is the document behind the value.</li>
+</ul>
+
+<p><a class="btn" href="../compare/apollo.html">Full Apollo comparison</a> <a class="btn-ghost" href="./">All integrations</a></p>
+<p class="sources">Sources: Apollo facts per our teardown, Dec 2026 — ui_decomp/gtm_mega.md §1 (docs.apollo.io api-pricing.md credit math quoted above; contributor network + sourcing description; 240M/30M claim and its drift; MCP ~46 actions incl. "Connect a data source", unauthenticated .well-known OAuth; marketplace.apollo.io; internal-use ToS; Wiza BYO-key precedent via docs.wiza.co §5) and compare/apollo.html + compare/refresh_2026-12-25.json (seat tiers, Organization → custom 2026-11-23). Moria figures byte-match the 2026-12-25 census; contract: openapi.json v0.1.1-preview, llms-full.txt, docs.html.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All integrations</a></footer>
+</body>
+</html>

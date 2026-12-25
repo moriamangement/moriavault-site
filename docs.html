@@ -233,7 +233,7 @@ footer .fm,footer .prov{color:var(--dim)!important}
 <body>
 <header>
 <span class="wm">MORIA VAULT</span>
-<nav><a href="index.html">Home</a><a href="unicorn.html">Index</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="status.html">Status</a></nav>
+<nav><a href="index.html">Home</a><a href="unicorn.html">Index</a><a href="evidence.html">Evidence</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="integrations/">Integrations</a><a href="status.html">Status</a></nav>
 <span class="tag">v0.1 · machine surfaces live</span>
 <a class="btn" href="probe.html">Free probe</a><a class="btn-ghost" href="#get-a-key">Get an API key</a>
 </header>
@@ -317,8 +317,8 @@ curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
 # keys: hello@moriavault.com — free tier 10 pulls/mo, no card</pre>
 <p>OAuth 2.1 with dynamic client registration arrives when the key cohort opens; until then bearer keys gate everything. <a href="llms.txt">llms.txt</a> maps every machine-readable surface; <a href="openapi.json">openapi.json</a> is the live spec.</p>
 
-<h2>Waterfall / enrichment integration</h2>
-<p>Moria Vault is designed to slot as an enrichment column in Clay (HTTP-API, no partnership gate), a BYO-key provider in Instantly/Apollo, and a node in any contact waterfall — the response shape carries the source-attribution field most waterfalls print as "Secret Provider", filled with a receipt_id instead.</p>
+<h2 id="integrations">Integrations</h2>
+<p>Moria Vault is designed to slot as an enrichment node in the waterfalls you already run — the response shape carries the source-attribution field most providers print as "Secret Provider", filled with a receipt_id instead. Setup pages with exact field mappings, copy-paste examples and the credit math: <a href="integrations/">/integrations/</a> — <a href="integrations/clay.html">Clay HTTP-API column</a> (no partnership gate) · <a href="integrations/instantly.html">Instantly BYO-key, send side</a> · <a href="integrations/apollo.html">Apollo data source</a> · any tool with an HTTP request step.</p>
 
 </div>
 <footer>Spec v0.1.1 · 2026-12-06 · changes are versioned and announced — the contract does not move under you · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>

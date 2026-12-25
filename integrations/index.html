@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrations: use Moria Vault inside the tools you already run — Clay, Instantly, Apollo, any HTTP step</title>
+<meta name="description" content="Drop the vault into your GTM waterfall as an enrichment node: a Clay HTTP-API column, an Instantly BYO-key provider, an Apollo data source, or any tool with an HTTP request step. Per-pull pricing, receipts on every value. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/integrations/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Integrations: use Moria Vault inside the tools you already run">
+<meta property="og:description" content="Drop the vault into your GTM waterfall as an enrichment node: a Clay HTTP-API column, an Instantly BYO-key provider, an Apollo data source, or any tool with an HTTP request step. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/integrations/">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="clay.html" as="document"><link rel="prefetch" href="instantly.html" as="document"><link rel="prefetch" href="apollo.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I connect Moria Vault to Clay, Instantly or Apollo?", "acceptedAnswer": {"@type": "Answer", "text": "All three accept external enrichment via a bearer-key HTTP call. Clay: an HTTP API column (Growth plan and up) pointed at POST /v1/people. Instantly: a BYO-key custom waterfall flow in Lead Finder. Apollo: its BYO-key enrichment waterfall / 'Connect a data source' door. Any other tool with an HTTP request step uses the same contract."}}, {"@type": "Question", "name": "What does an integration call return?", "acceptedAnswer": {"@type": "Answer", "text": "Per-row match plus, for every returned value, a grade (A-U), source document, evidence URL, verified_at date and receipt_id, with credits_charged echoed on the response. Charged only on verified value; misses and cache hits cost nothing."}}, {"@type": "Question", "name": "Do I need a sales call to get a key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-serve key purchase is built, and keys are issued by request at hello@moriavault.com with 10 free pulls per month on the free tier."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:.85rem;color:var(--muted-foreground)}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault · Integrations</span>
+<h1>Use Moria Vault inside the tools you already run</h1>
+<p class="note">The three biggest GTM waterfalls — Clay, Instantly, Apollo — all accept external enrichment through the same door: a bearer-key HTTP call. The vault is built for that door. One <code>POST /v1/people</code> per batch, and every value that comes back carries a grade, a source document, a verified_at date and a receipt_id — the fields none of the incumbent providers ship.</p>
+
+<h2>The rails</h2>
+<div class="cards">
+<div class="card"><h3><a href="clay.html">Clay</a></h3><p>An HTTP API column pointed at <code>POST /v1/people</code>. Exact header, body template and response field paths for email / phone / name / grade / receipt_id — plus the credit math vs Clay's Data Credits.</p></div>
+<div class="card"><h3><a href="instantly.html">Instantly</a></h3><p>BYO-key enrichment on the send side: Lead Finder's custom waterfall flow, the provider-registry door in their API, and the bulk-enrich-then-re-import pattern that works today.</p></div>
+<div class="card"><h3><a href="apollo.html">Apollo</a></h3><p>Their waterfall is BYO-key (Wiza's docs document the integration) and their MCP ships a "Connect a data source" action. Fixed per-pull price against their own "1–4 may be 20+" credit admission.</p></div>
+<div class="card"><h3><a href="../docs.html">Generic HTTP</a></h3><p>Any tool with an HTTP request step — n8n, Make, Zapier, Power Automate, a cron script — speaks the same contract: bearer key, JSON in, receipted JSON out, <code>credits_charged</code> echoed.</p></div>
+</div>
+
+<h2>What one call returns</h2>
+<p>Every integration below is the same endpoint. Batch up to 1,000 rows; get a per-row match verdict, and for each returned value the full receipt:</p>
+<table><tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>match</code></td><td>Per-row: did the vault resolve this identity at all</td></tr>
+<tr><td><code>grade</code></td><td>A documented / B corroborated / C single-source / D inferred / U ungraded</td></tr>
+<tr><td><code>source</code> · <code>evidence_url</code></td><td>The document or corpus the value came from, and a pointer to it</td></tr>
+<tr><td><code>verified_at</code></td><td>When the value was checked against the document — staleness is visible, not hidden</td></tr>
+<tr><td><code>receipt_id</code></td><td>Unique per returned value; the audit handle (the field waterfalls usually print "Secret Provider")</td></tr>
+<tr><td><code>credits_charged</code></td><td>On every response. Misses and cache hits return 0 — always</td></tr></table>
+
+<h2>Contract and metering</h2>
+<table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Auth</td><td>Header <code>Authorization: Bearer &lt;mv_key&gt;</code> — the shape every BYO-key waterfall assumes</td></tr>
+<tr><td>Bulk enrichment</td><td><code>POST /v1/people</code> — $0.50 per row, up to 1,000 rows per call, per-row match + grade + receipt_id</td></tr>
+<tr><td>Search</td><td><code>GET /v1/search</code> — $0.10 per verified pull</td></tr>
+<tr><td>Contacts</td><td><code>GET /v1/contacts</code> — $0.10</td></tr>
+<tr><td>Screening</td><td><code>GET /v1/screen</code> — $0.15 (PEP/sanctions, with the checked denominator — never a bare "no hit")</td></tr>
+<tr><td>Exhausted credits</td><td>HTTP 402 — the waterfall step fails loudly instead of silently returning empty</td></tr>
+<tr><td>Rate limit</td><td>60 req/min per key (429)</td></tr>
+<tr><td>Free tier</td><td>10 authenticated pulls/month; unlimited public demo probes at <a href="../probe.html">/probe.html</a> with no key</td></tr>
+<tr><td>Keys</td><td>Self-serve key purchase; or request at <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. No seats, no subscription, no sales call</td></tr></table>
+<p>Base URL: <code>https://api.moriavault.com/v1</code> (permanent). The live demo edge runs on a rotating tunnelmole host — the current one is on the <a href="../docs.html">docs page</a>. Spec: <a href="../openapi.json">openapi.json</a> (OpenAPI 3.1, v0.1.1-preview) · machine index: <a href="../llms.txt">llms.txt</a> · MCP server (16 tools, stdio + streamable-HTTP) also forwards your bearer key per caller.</p>
+
+<h2>Honesty note on the setup steps</h2>
+<p>The integration mechanics on these pages trace to dated teardown receipts of Clay's, Instantly's and Apollo's own documentation (Dec 2026). Vendor UIs move; where a step is inferred from their docs rather than verified in a live account, the page says <b>verify against live docs</b>. Where a competitor number is quoted, it carries its source and as-of date.</p>
+
+<p><a class="btn" href="../pricing.html">Per-pull pricing</a> <a class="btn-ghost" href="../docs.html">API docs</a></p>
+<p class="sources">Sources: our teardown receipts — ui_decomp/clay.md, ui_decomp/instantly.md, ui_decomp/gtm_mega.md §1 and §5 (Dec 2026); Moria contract: openapi.json v0.1.1-preview, llms-full.txt (census as of 2026-12-25). Route existence on the live edge verified 2026-12-25.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="../compare/">All comparisons</a></footer>
+</body>
+</html>
