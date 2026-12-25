@@ -6,9 +6,11 @@ const SHELL = [
   "agents.md", "agentskill/", "dealpartners/",
   "compare/", "compare/pitchbook.html", "compare/crunchbase.html",
   "compare/factset.html", "compare/bloomberg.html", "compare/caplight.html", "compare/boardy.html",
+  "compare/kruncher.html", "compare/apollo.html", "compare/cognism.html",
+  "compare/leadocean.html", "compare/dakota.html", "compare/sayari.html",
   "data/edges.json", "llms.txt"
 ];
-const CACHE = "moria-vault-v5";
+const CACHE = "moria-vault-v6";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

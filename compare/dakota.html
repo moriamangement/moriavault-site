@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakota alternative: a CRM change-log is not a document receipt — Moria Vault</title>
+<meta name="description" content="Dakota's ~10× homepage-vs-API number drift, its boolean 'verified' flags and Salesforce change-logs, and how a source-direct evidence API compares. $1K/yr connector cited. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/dakota.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dakota alternative: a CRM change-log is not a document receipt — Moria Vault">
+<meta property="og:description" content="Dakota's ~10× homepage-vs-API number drift, its boolean 'verified' flags and Salesforce change-logs, and how a source-direct evidence API compares. $1K/yr connector cited. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/dakota.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../docs.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Dakota cost?", "acceptedAnswer": {"@type": "Answer", "text": "Almost nothing is published. The one hard price point is the ChatGPT/Claude/Copilot Connectors at $1,000/yr (1,700 subscribers across 560 orgs, per Dakota's own disclosure). API access is customer-only and internal-use-only; the database itself is 'on request.' Moria Vault publishes per-pull prices — $0.15 per verified contact, $2.00 per company dossier."}}, {"@type": "Question", "name": "Is Dakota's data verified?", "acceptedAnswer": {"@type": "Answer", "text": "Verification is boolean flags (transaction_verified__c, marketplace_verified__c, dakota_certified__c) plus a source URL, and '100% verified active allocators' is research-team attestation. Its field-level history is a Salesforce CRM change-log — who changed what when — not a document receipt with a grade and as-of replay. Its homepage counts also run ~10× above the licensed API scope."}}, {"@type": "Question", "name": "Dakota vs Moria Vault?", "acceptedAnswer": {"@type": "Answer", "text": "Dakota wins on LP/allocator preferences built by 28 years of human research — a moat we do not replicate and whose field taxonomy we adopt. The vault wins on ownership evidence: source-direct SEC/county/bulk bytes with per-field receipts, over the same EDGAR corpora Dakota derives from, plus the cap-table/UBO layer Dakota does not carry."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:.85rem;color:var(--muted-foreground)}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs Dakota</span>
+<h1>Dakota alternative: the allocator directory, and the receipt it doesn't ship</h1>
+<p class="note">Dakota is a real LP/capital-raising intelligence business — 28 years of human curation, a 60-person research team, and an allocator-preference taxonomy that is the best free schema spec in the cohort. Two findings define the comparison. Its homepage claims <b>250K+ LP accounts / 640K+ private companies</b>, while the API-hub sells a licensed scope of <b>21K+ US/CA LP accounts (+5.4K intl) / 236K+ private companies</b> — roughly a 10× drift. And its nearest thing to a receipt is a Salesforce field-level change-log: who changed what when in their CRM, not which document asserted a value with a replayable citation.</p>
+<h2>What they are, at what real price</h2>
+<p>LP/allocator directory plus Form D/13F-derived intelligence for fundraisers (Bryn Mawr PA; "Built for Fundraisers, by Fundraisers"). The whole product is a Salesforce Experience Cloud org; the API is a single legacy PHP endpoint with Mongo-style filters. <b>Almost nothing is priced publicly</b> — the one hard price point is the ChatGPT/Claude/Copilot <b>Connectors at $1,000/yr</b> (1,700 subscribers across 560 orgs, their own disclosure). API access is customer-only and internal-use-only; everything else is "on request." A live MCP server (marketplace-mcp.dakota.com, OAuth 2.1 + DCR + PKCE) sits behind customer login.</p>
+<h2>Where Dakota is genuinely strong</h2>
+<ul><li>A human-research moat for LP preferences that is not scrapeable: probe sizes, ticket sizes by asset class, dry powder, co-invest willingness, fundraising status — 24 objects / 621 documented fields.</li><li>Field-level history objects (AccountHistory / ContactHistory with oldvalue/newvalue) — the closest thing to receipts in their stack, and they sell API access to it.</li><li>A full Form D parse (FundNews, 123 fields incl. accession_no, CIK, signature block) and a $1K/yr connector that validates a cheap agent-rental tier.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>~10× claim-vs-evidence drift.</b> Homepage 250K LP / 640K companies vs API-hub 21K+5.4K LP / 236K companies; a docs example shows an account record_count of 160,167. The headline is marketing scope, not licensed scope.</li><li><b>"Verified" is a boolean flag.</b> transaction_verified__c, marketplace_verified__c, dakota_certified__c plus a source URL — no per-field evidence pointer, no grade, no as-of replay. "100% verified active allocators" is research-team attestation, not machine-checkable.</li><li><b>No ownership graph, and the filings layers are EDGAR-derived.</b> Hierarchy is just parentid plus a sponsor-of-record row; cap tables and UBO chains are untouched. Their holdings/transactions/Form D layers come from the same EDGAR corpora the vault ingests source-direct.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Core asset</td><td>LP/allocator directory + Form D/13F-derived intelligence</td><td>Ownership evidence corpus: 510,677,371 deduped persons / 8,360,945 companies, source-direct SEC/county/bulk</td></tr><tr><td>Scale claims</td><td>250K LP / 640K cos homepage vs 21K+5.4K / 236K API (~10× drift)</td><td>Measured row counts with denominators, published on Status</td></tr><tr><td>Verification</td><td>Boolean flags + source URL; '100% verified' = attestation</td><td>receipt_id + grade + verified_at on every row</td></tr><tr><td>History</td><td>Salesforce CRM change-log (who changed what when)</td><td>as_of replay over a verification ledger (which document asserted it)</td></tr><tr><td>Ownership graph</td><td>None — parentid + sponsor-of-record only</td><td>Form D signatories, 13F holders (24,556,066 rows), registry officers, UBO chains</td></tr><tr><td>Real price</td><td>$1K/yr connector public; everything else on request</td><td>Per pull: $0.15 contact / $2.00 dossier; 10 free pulls/mo; self-serve</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Take an LP or a private company from Dakota's directory. Run it through the vault: filed signatories, institutional holders and registry officers, each with its document and grade. Preferences are their moat; ownership evidence is ours.</p>
+<p><a class="btn" href="../pricing.html">See per-pull pricing</a> <a class="btn-ghost" href="../docs.html">Read the docs</a></p>
+<p class="sources">Sources: Dakota teardown receipts, Dec 2026 — ui_decomp/dakota.md (verified 2026-11-08; Salesforce org, single PHP endpoint, 24 objects/621 fields, homepage-vs-API ~10× drift, boolean verified flags, AccountHistory/ContactHistory, $1K/yr connector 1,700 subs/560 orgs, MCP OAuth 2.1+DCR), COMPETITOR_REVIEW_MASTER_2026-12.md §1.1 + R9 ($1K agent-rental anchor). Moria figures byte-match the 2026-12-25 census.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

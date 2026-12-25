@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kruncher alternative: traceability is a pointer; a receipt is a grade — Moria Vault</title>
+<meta name="description" content="Kruncher's Time Machine and source-traceability claims, its rented data spine, and how a graded, replayable evidence API differs. Pricing not public — stated honestly. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/kruncher.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kruncher alternative: traceability is a pointer; a receipt is a grade — Moria Vault">
+<meta property="og:description" content="Kruncher's Time Machine and source-traceability claims, its rented data spine, and how a graded, replayable evidence API differs. Pricing not public — stated honestly. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/kruncher.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../docs.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Kruncher publish pricing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kruncher is 'sold as infrastructure, not seats' — modules times volume credits on an annual licence, quoted after a two-company scoping call. A per-action credit table is public, but no dollar rate card is; the only figure on file is a prior $50–100K/mo anchor (Oct 2026 teardown). Any site quoting a current Kruncher price is estimating."}}, {"@type": "Question", "name": "Does Kruncher have receipts?", "acceptedAnswer": {"@type": "Answer", "text": "It markets source traceability — a timestamp plus the document, filing, or URL behind each data point — and Time Machine time series. That is a pointer into a rented source, not a graded, replayable receipt over owned bytes with a verification ledger. Moria Vault ships receipt_id + grade + verified_at on every row."}}, {"@type": "Question", "name": "Kruncher vs Moria Vault for diligence?", "acceptedAnswer": {"@type": "Answer", "text": "Different instruments. Kruncher is a research application that rents its data spine; the vault is an evidence API over source-direct SEC/county/bulk bytes. Kruncher is stronger as an interactive workflow today; the vault is stronger on provenance you can audit and replay. Many teams would use both."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:.85rem;color:var(--muted-foreground)}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs Kruncher</span>
+<h1>Kruncher alternative: they market the timeline; we ship the ledger</h1>
+<p class="note">Kruncher is a serious private-market research product, and it has moved into our temporal lane: it now markets <b>Time Machine</b> ("every value stored as a time series — what changed, when, what was true before") and <b>source traceability</b> ("every data point carries a timestamp and the document, filing, or URL behind it") on every engagement (kruncher.ai/pricing, live 2026-12-25). The disagreement is narrower than the marketing: a timestamp plus a pointer into a rented source is not a graded, replayable receipt over owned bytes. That cell is still ours.</p>
+<h2>What they are, at what real price</h2>
+<p>AI deal-intelligence platform — origination, diligence, monitoring — "sold as infrastructure, not seats." Modules (Origination / Diligence / Monitoring / API) times volume credits, annual licence, quoted after a two-company scoping call ("Two companies, forty-five minutes, a number"). A per-action credit table is published (company analysis 1 credit / 15–20 min, +Excel 1, +3 files 1; email 100/mo free then 1 per 100; AI assistant 40 messages free then 1 per 50). <b>Pricing is not public</b>; the only dollar figure on file is a prior <b>$50–100K/mo</b> anchor (Oct 2026 teardown). We publish the absence rather than estimate.</p>
+<h2>Where Kruncher is genuinely strong</h2>
+<ul><li>A real interactive application: living company profiles, goal-to-path navigation, always-ready IC memos — a product surface our API-plus-static-demo does not yet match.</li><li>Temporal language done well: Time Machine and replayable Alpha Reports (runId) make "what was true before" a first-class idea.</li><li>A deep agent surface: 44 MCP tools (mcp.kruncher.ai/mcp, plus a dedicated Manus endpoint), confirm-gated writes, async DOCX/PPTX generation, and a published per-action credit table.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>The spine is rented.</b> Client-code source tokens name PitchBook, Affinity, DealCloud, Preqin and Databricks among 20+ premium dependencies (wave-8 teardown; kruncher_v2.json). A margin built on rented APIs is revocable — the vendor can change terms or sunset the feed.</li><li><b>Traceability is a pointer, not a receipt.</b> "Every data point carries a timestamp and the document, filing, or URL behind it" is a link to a source record. It is not a per-field grade, a verification ledger, or a replayable claim against owned bytes. "Every edge resolves to a source" stays a claim until a receipt_id backs it.</li><li><b>Entity resolution is secret.</b> The merge/split adjudication that decides which records are the same company is not exposed — so you cannot audit why two entities became one.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Core asset</td><td>Research app over a rented 20+ API spine</td><td>Owned evidence corpus: 510,677,371 deduped persons / 8,360,945 companies, source-direct SEC/county/bulk bytes</td></tr><tr><td>Provenance</td><td>Timestamp + document/URL pointer per point</td><td>receipt_id + grade + verified_at on every row; D/U never served as fact</td></tr><tr><td>Temporal layer</td><td>Time Machine marketing + Alpha Report replay (runId)</td><td>as_of replay over a verification ledger — what was known when, on what document</td></tr><tr><td>Entity resolution</td><td>Curated merge/split, algorithm not exposed</td><td>Graded identity crosswalk (tiers A/B/C) with a disambiguation note</td></tr><tr><td>Real price</td><td>Not public; prior $50–100K/mo anchor (Oct 2026)</td><td>Per pull: $2.00 dossier / $0.15 contact / $0.50 people; 10 free pulls/mo; no seats</td></tr><tr><td>Agent surface</td><td>44 MCP tools + Manus endpoint</td><td>16-tool MCP + openapi.json + llms.txt + agents.md</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Pick a company Kruncher has scored. Run it through the vault: filed signatories and institutional holders, each with its document and grade — or an honest empty with the denominator. Then compare what each side can <i>show</i>, not what it can assert.</p>
+<p><a class="btn" href="../pricing.html">See per-pull pricing</a> <a class="btn-ghost" href="../docs.html">Read the docs</a></p>
+<p class="sources">Sources: Kruncher teardown receipts, Dec 2026 — ui_decomp/wave6_js/WAVE8_ROGO_KRUNCHER.md (rented-spine source tokens, 134-route IA), wave6_js/_analysis/kruncher_v2.json (PitchBook/Affinity/LinkedIn/Commenda dependencies), compare/refresh_2026-12-25.json + COMPETITOR_REVIEW_MASTER_2026-12.md §8 (44 MCP tools, Time Machine + source-traceability wedge update, kruncher.ai/pricing live 2026-12-25). Moria figures byte-match the 2026-12-25 census.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

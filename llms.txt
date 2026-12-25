@@ -34,6 +34,7 @@
 ## Compare (incumbent comparisons, every price cited)
 - [Compare hub](https://moriavault.com/compare/): real prices from filed contracts + provenance grades + where each incumbent's evidence stops
 - [vs PitchBook](https://moriavault.com/compare/pitchbook.html) · [vs Crunchbase](https://moriavault.com/compare/crunchbase.html) · [vs FactSet](https://moriavault.com/compare/factset.html) · [vs Bloomberg](https://moriavault.com/compare/bloomberg.html) · [vs Caplight](https://moriavault.com/compare/caplight.html) · [vs Boardy](https://moriavault.com/compare/boardy.html)
+- [vs Kruncher](https://moriavault.com/compare/kruncher.html) · [vs Apollo](https://moriavault.com/compare/apollo.html) · [vs Cognism](https://moriavault.com/compare/cognism.html) · [vs LeadOcean](https://moriavault.com/compare/leadocean.html) · [vs Dakota](https://moriavault.com/compare/dakota.html) · [vs Sayari](https://moriavault.com/compare/sayari.html)
 
 ## Machine surfaces
 - [Agent skill / instructions](https://moriavault.com/agentskill): what an AI assistant must do to query the vault for its user (memory trigger, 8-part brief, transports, receipts)

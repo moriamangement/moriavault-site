@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadOcean alternative: a billion records is not a billion receipts — Moria Vault</title>
+<meta name="description" content="LeadOcean's live /coverage counts, its abstracted provenance and headline drift, and how a deduped, receipted evidence corpus compares. Flat-fee tiers cited. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/leadocean.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeadOcean alternative: a billion records is not a billion receipts — Moria Vault">
+<meta property="og:description" content="LeadOcean's live /coverage counts, its abstracted provenance and headline drift, and how a deduped, receipted evidence corpus compares. Flat-fee tiers cited. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/leadocean.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../docs.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does LeadOcean cost?", "acceptedAnswer": {"@type": "Answer", "text": "Flat-fee 'pace' tiers (Dec 2026): Free, Solo $97/mo, Creators $247/mo, Agency $497/mo, Platform $1,997/mo (Platform adds a resell+embed licence), plus AppSumo lifetime deals $49–1,999. Price buys speed and headroom, not data volume; the Solo search pace was cut ~4× at the same $97 between Oct-30 and Dec-08. Moria Vault charges per pull instead."}}, {"@type": "Question", "name": "Is LeadOcean's data verified?", "acceptedAnswer": {"@type": "Answer", "text": "Its 'verified' flag is largely supplier-asserted — a scan of 392.8M status rows found 44.7% of work and 100% of personal 'verified' values were supplier-asserted, never self-tested — and provenance is abstracted to meta.sources=['leadocean']. Pattern-guessed emails are admitted and there is no bounce refund. Moria Vault ships a grade, source and verified_at per value."}}, {"@type": "Question", "name": "LeadOcean vs Moria Vault?", "acceptedAnswer": {"@type": "Answer", "text": "LeadOcean wins on raw record count (1.26B people) and ships an excellent free coverage ruler and agent spec we absorb. The vault wins on evidence-class: deduped, provenanced persons plus a private-capital layer (Form D signatories, 13F holdings) LeadOcean's 0.16% funding coverage does not reach. Record-scale aggregation vs receipted evidence."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:.85rem;color:var(--muted-foreground)}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs LeadOcean</span>
+<h1>LeadOcean alternative: they count records; we receipt evidence</h1>
+<p class="note">LeadOcean is genuinely on-thesis: a free, daily-recomputed <b>/coverage</b> page, an evidence-over-claims "run your own 300-contact test" framing, and a complete agent-readable spec. We absorb all of it. The divergence is provenance. Its live coverage reads <b>1,259,653,297 people / 73,728,115 companies</b> (computed 2026-12-25T02:04Z) — but the headline jumped 693M → 1.26B in eight weeks with no changelog, every record's source is abstracted to <code>meta.sources=['leadocean']</code>, and "verified" is supplier-asserted. A record count is a claim about volume; a receipt is a claim about truth.</p>
+<h2>What they are, at what real price</h2>
+<p>A B2B people/company data API from a solo bootstrapped Toronto vendor (Ashish Rai, 13838269 Canada Inc., founded Mar 2022, product launched ~Oct 2026). Flat-fee "pace" tiers — price buys speed, not data volume: <b>Free / Solo $97 / Creators $247 / Agency $497 / Platform $1,997 per month</b> (Platform adds a resell+embed licence); AppSumo lifetime $49–1,999. The Solo search pace was cut roughly 4× at the same $97 between Oct-30 and Dec-08 (shrinkflation). Agent surface: 16-tool MCP (OAuth 2.1 + PKCE + DCR), OpenAPI 3.1 (29 paths / 42 schemas), public /v1/filters (95 people / 55 company), llms.txt + llms-full.txt.</p>
+<h2>Where LeadOcean is genuinely strong</h2>
+<ul><li>Denominators as marketing: a free public /coverage recomputed daily, with exact counts (totalIsExact) and public facets — the same evidence-over-claims instinct we build on.</li><li>A complete, spec-compliant agent surface: OpenAPI "generated from the running API," llms-full.txt, public filters/enums, and an MCP whose key also works as a bearer.</li><li>Sound metering: counts/facets/coverage are free but return zero rows; signed cursors; a 10K depth cap; no free full-dump door. Philosophically aligned with the evidence lens.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>Provenance is abstracted.</b> "20+ sources" and "X-Source names the dataset" in marketing, but /docs/limits says "X-Source = leadocean … supplier names never leave the API," and every record carries <code>meta.sources=['leadocean']</code>. You cannot see which document asserted a value.</li><li><b>"Verified" is supplier-asserted.</b> A full scan of 392.8M status rows found 44.7% of work "verified" and 100% of personal "verified" were supplier-asserted, never self-tested; pattern-guessed emails are admitted; there is no bounce refund. Free-plan phones are masked (<code>+194****0571</code>).</li><li><b>The headline drifts and the merge is unadjudicated.</b> 693M → 1.26B in eight weeks with no changelog; 434M vs 436M emails on the same page; "15"/"Thirteen" MCP tools vs 16 actual. person_group_id leaves the same human as two records with different employers. And it is consumer-scale, not B2B-curated: US 304.4M (~91% of population), 77% of US companies are 1–10 staff, funding layer just 116,625 companies (0.16%).</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Scale (honest)</td><td>1,259,653,297 people / 73,728,115 companies — record-scale, 77% micro-biz, funding 0.16%</td><td>510,677,371 deduped persons / 8,360,945 companies — evidence-class, with 732,171 Form D signatories and 24,556,066 13F holdings rows</td></tr><tr><td>Provenance</td><td>meta.sources=['leadocean']; supplier names never leave the API</td><td>receipt_id + grade + source document + verified_at on every row</td></tr><tr><td>'Verified'</td><td>Supplier-asserted (44.7% work / 100% personal); pattern-guessed emails</td><td>Graded A–U; D/U never served as fact; MX-verify leg available</td></tr><tr><td>Entity merge</td><td>person_group_id unadjudicated — same human, two records</td><td>Graded identity crosswalk (tiers A/B/C) with disambiguation</td></tr><tr><td>Real price</td><td>Flat-fee pace $97–1,997/mo; Solo shrinkflation ~4×</td><td>Per pull $0.10–$5.00; 10 free pulls/mo; cache hits free</td></tr><tr><td>Free tier</td><td>Phones masked; counts free but zero rows</td><td>Free probe shows real receipts or an honest empty with denominator</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Run your own 300-contact test — their framing, our receipts. Pull the same cohort through the vault and read the grade and source on each value. We win on evidence-class, not on raw count, and we publish the denominator either way.</p>
+<p><a class="btn" href="../pricing.html">See per-pull pricing</a> <a class="btn-ghost" href="../docs.html">Read the docs</a></p>
+<p class="sources">Sources: LeadOcean teardown receipts, Dec 2026 — ui_decomp/leadocean.md (authenticated + free /coverage lane, 1,259,653,297 people / 73,728,115 companies computed 2026-12-25T02:04Z, supplier-asserted verified scan, masked phones, pace tiers + shrinkflation), leadocean_web.md (web census), leadocean_gap_map.md (6/10 layers already held), COMPETITOR_REVIEW_MASTER_2026-12.md §6 + §8. Moria figures byte-match the 2026-12-25 census.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>

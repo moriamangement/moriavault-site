@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo alternative: a 'verified' badge is not a receipt — Moria Vault</title>
+<meta name="description" content="Apollo's published seat tiers, its own docs' credit-opacity admission, the 97%-vs-measured accuracy spread, and how a per-pull receipted API compares. As of December 2026.">
+<link rel="canonical" href="https://moriavault.com/compare/apollo.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apollo alternative: a 'verified' badge is not a receipt — Moria Vault">
+<meta property="og:description" content="Apollo's published seat tiers, its own docs' credit-opacity admission, the 97%-vs-measured accuracy spread, and how a per-pull receipted API compares. As of December 2026.">
+<meta property="og:url" content="https://moriavault.com/compare/apollo.html">
+<meta property="og:site_name" content="Moria Vault">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@moriavault">
+<link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../docs.html" as="document">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Apollo cost?", "acceptedAnswer": {"@type": "Answer", "text": "Published tiers (Dec 2026): Free $0 (900 credits/seat/yr), Basic $49/seat/mo annual ($65 monthly), Professional $79 annual ($99 monthly), and Organization moved to custom pricing on 2026-11-23 (was $119/$149, 3-seat minimum). Credits are pooled and do not roll over. Moria Vault charges per pull instead — $0.15 per verified contact, no seats."}}, {"@type": "Question", "name": "Is Apollo's 97% accuracy claim real?", "acceptedAnswer": {"@type": "Answer", "text": "It is a vendor claim. Independent measurement puts email accuracy at roughly 85–90% in the US, 75–85% in Western Europe and 50–70% in Asia/LatAm/Africa, with ~60% on direct dials (Hackceleration teardown). Apollo's own docs also admit waterfall reveals can cost 20+ credits despite a '1–4' headline."}}, {"@type": "Question", "name": "What is an alternative to Apollo for verified contacts?", "acceptedAnswer": {"@type": "Answer", "text": "A per-pull evidence API that returns a grade, a source document and a verified_at on every contact, with a fixed price and a credits_charged echo — instead of a seat license plus an opaque credit burn. Moria Vault is strongest on filed ownership and deal evidence Apollo does not carry at all."}}]}</script>
+<style>
+:root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:2.5rem 1.25rem;color:var(--foreground)}
+h1{font-size:1.9rem;letter-spacing:.01em;margin:0 0 .4rem}
+h2{font-size:1.05rem;margin:2.2rem 0 .6rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+p,li{color:var(--foreground)}
+a{color:var(--accent)}
+code{font:13px ui-monospace,Consolas,monospace}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;color:var(--muted-foreground);margin-bottom:1rem}
+.note{border-left:3px solid var(--accent);padding:.5rem .9rem;background:var(--card);color:var(--muted-foreground);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--accent);font-weight:600}
+td:first-child{white-space:nowrap}
+ul{padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#0d0f12;font-weight:600;text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem .5rem .4rem 0}
+.btn-ghost{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:6px;padding:.65rem 1.2rem;margin:.4rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:0;font-size:.85rem;color:var(--muted-foreground)}
+.sources{font-size:.8rem;color:var(--muted-foreground);margin-top:1.6rem}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted-foreground)}
+@media(max-width:40rem){th,td{font-size:.85rem;padding:.4rem .5rem}}
+@media(prefers-color-scheme:light){:root{--foreground:#1c1e22;--muted-foreground:#5a5d63;--accent:#8a6414;--border:#d8d4cc;--card:#f0eee9}.btn{color:#faf9f6}}
+</style>
+</head>
+<body>
+<span class="badge">Moria Vault vs Apollo</span>
+<h1>Apollo alternative: the credit math they admit, and the receipt they don't ship</h1>
+<p class="note">Apollo is the seat-play incumbent of GTM data — a 240M-contact database wrapped in sequencing, dialer and CRM, with MCP and API included even on the free plan. Two things in its own documentation are the whole comparison: waterfall enrichment costs "typically 1–4 credits" but "may result in 20+" (phone 8–25, "45+"), and its 97% accuracy claim sits against an independently measured 50–90% spread. A badge is a claim; a receipt is a document.</p>
+<h2>What they are, at what real price</h2>
+<p>All-in-one GTM platform. Published tiers (apollo.io/pricing, Dec 2026 snapshots): <b>Free $0</b> (900 credits/seat/yr), <b>Basic $49/seat/mo annual</b> ($65 monthly, 30K credits/yr), <b>Professional $79 annual</b> ($99 monthly, 48K credits), and <b>Organization → custom pricing since 2026-11-23</b> (was $119 annual / $149 monthly, 3-seat min, 72K credits). Credits are pooled and never roll over. Coverage claim: 240M contacts / 30M companies (thetoolregister, 2026-12-02) — a headline that has drifted 270M → 224M → 230M → 240M across vintages.</p>
+<h2>Where Apollo is genuinely strong</h2>
+<ul><li>Distribution and workflow: search, sequencing, dialer and CRM in one place, with a free tier that made the category accessible.</li><li>Agent-native early: a standalone MCP server (mcp.apollo.io/mcp, ~46 actions), an unauthenticated .well-known OAuth contract, full OpenAPI (80 paths) and llms.txt — MCP+API on every plan including Free.</li><li>A real provider door: "Connect a data source" plus a BYO-key waterfall means external evidence can plug into Apollo's enrichment flow.</li></ul>
+<h2>Where the evidence stops</h2>
+<ul><li><b>Credit opacity is admitted in their own docs.</b> Email waterfall "typically 1–4 … may result in 20+"; phone 8–25 but "45+"; email validation is charged whatever the verdict. The buyer cannot know the price of a reveal before pulling it.</li><li><b>97% claimed vs 50–90% measured.</b> Independent teardowns put accuracy at 85–90% US, 75–85% Western Europe, 50–70% Asia/LatAm/Africa, ~60% direct-dial (Hackceleration). "Verified" is aggregate cross-checking, not a per-field receipt; last_refreshed_at is a timestamp, not provenance.</li><li><b>The supply is a consent network we can't replicate — and a trust record.</b> A 2M+ user contributor network (inboxes/CRMs) plus third-party providers and crawling, with pattern-guessing where no confirmed email exists. A 2018 exposure put 125.9M unique emails in HIBP; an Illinois class action settled for $870K.</li></ul>
+<h2>Head to head</h2>
+<table><tr><th>Dimension</th><th>Them</th><th>Moria Vault</th></tr><tr><td>Real price</td><td>$49–119/seat/mo + non-rolling credits (published tiers)</td><td>Per pull: $0.15 verified contact / $0.50 people; no seats; 10 free pulls/mo</td></tr><tr><td>Cost of a reveal</td><td>1–4 credits, 'may result in 20+' (own docs)</td><td>Fixed per-pull price + credits_charged echo on every response</td></tr><tr><td>Accuracy</td><td>97% claim vs 50–90% measured spread</td><td>Grade A–U per row; D/U never served as fact; honest empty with denominator</td></tr><tr><td>Provenance</td><td>last_refreshed_at timestamp; 'verified' = aggregate cross-check</td><td>receipt_id + source document + verified_at on every value</td></tr><tr><td>Ownership depth</td><td>Contacts, signals, intent — no filed ownership layer</td><td>Form D signatories (732,171), 13F holdings (24,556,066 rows), registry officers, chains</td></tr><tr><td>Agent surface</td><td>~46 MCP actions + OpenAPI 80 paths + llms.txt</td><td>16-tool MCP + openapi.json + llms.txt + agents.md</td></tr></table>
+<h2>Try it on your own target</h2>
+<p>Take a contact list you bought from Apollo. Re-pull the same people through the vault and read the grade on each value — then diff. Where the two disagree, one side can show the document behind its answer.</p>
+<p><a class="btn" href="../pricing.html">See per-pull pricing</a> <a class="btn-ghost" href="../docs.html">Read the docs</a></p>
+<p class="sources">Sources: Apollo teardown receipts, Dec 2026 — ui_decomp/gtm_mega.md §1 (docs.apollo.io api-pricing.md credit math, 97%-vs-measured spread, 2018 HIBP breach + $870K Illinois settlement, OpenAPI 80 paths, ~46 MCP actions), compare/refresh_2026-12-25.json + COMPETITOR_REVIEW_MASTER_2026-12.md §8 (tiers, Organization→custom 2026-11-23, 240M/30M drift). Moria figures byte-match the 2026-12-25 census.</p>
+<footer>© 2026 Moria Vault · hello@moriavault.com · Competitor facts carry as-of dates and sources; corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. · <a href="../index.html">Home</a> · <a href="./">All comparisons</a></footer>
+</body>
+</html>
