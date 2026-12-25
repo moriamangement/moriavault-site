@@ -30,7 +30,7 @@ credits_charged: 0, always. List endpoints are LIMIT-capped and echo the
 enumeration cap; 404 responses carry the search denominator, never a bare miss.
 
 ENDPOINT REFERENCE
-Base: https://api.moriavault.com/v1 (permanent; a live preview host rotates -
+Base: current live edge host is published on the docs page (api.moriavault.com planned as the permanent base; a preview host rotates -
 see docs.html). All keys rate-limited to 60 req/min (429). Auth: bearer key,
 header "Authorization: Bearer <mv_key>".
 
@@ -142,7 +142,7 @@ billed exactly like a REST client. Tool -> REST route -> price per pull:
   private_capital_index   $5.00    bulk $50M+ Form D leaderboard (5,216)
   accredited_search       $1.00    named accredited investors (732,171)
   person_intel            $0.50    dossier for a person id
-  person_contacts         $0.15    contact bundle with grade + as-of
+  person_contacts         $0.10    contact bundle with grade + as-of (+$0.10 SMTP verify)
   walk_ownership          $0.10    connection paths between two entities
   screen_entity           $0.15    sanctions/PEP/adverse-media flags
   judge_claim             free     claim + evidence -> graded verdict

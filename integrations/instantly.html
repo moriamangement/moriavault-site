@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@moriavault">
 <link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="index.html" as="document"><link rel="prefetch" href="clay.html" as="document"><link rel="prefetch" href="apollo.html" as="document">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Moria Vault inside Instantly's Lead Finder?", "acceptedAnswer": {"@type": "Answer", "text": "Instantly's Lead Finder supports BYO-API-key custom waterfall flows with named third-party providers (per our teardown, Dec 2026), and its API exposes an integrations provider-registry endpoint. The vault is not yet a listed provider there; the working path today is bulk-enrich exported leads via POST /v1/people and re-import, or drive both APIs from an agent over MCP."}}, {"@type": "Question", "name": "Does Instantly compete with Moria Vault?", "acceptedAnswer": {"@type": "Answer", "text": "No — they are the exchange side, we are the evidence side. Instantly's contact layer is licensed and aggregated behind credits (their own pricing distinguishes first-party hits at 1 credit from partner-sourced at 2+); the vault returns filed-document receipts per value. The two compose: receipted leads in, campaigns out."}}, {"@type": "Question", "name": "What does enrichment cost through the vault instead?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per row on POST /v1/people (up to 1,000 rows per call), charged only on verified value; misses and cache hits return credits_charged: 0. Instantly's own figures average about 1.5 credits per verified email for waterfall enrichment, with email verification at 0.25 credits per address (per our teardown, Dec 2026)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Moria Vault inside Instantly's Lead Finder?", "acceptedAnswer": {"@type": "Answer", "text": "Instantly's Lead Finder supports BYO-API-key custom waterfall flows with named third-party providers (per our teardown, Dec 2026), and its API exposes an integrations provider-registry endpoint. The vault is not yet a listed provider there; the working path today is bulk-enrich exported leads via GET /v1/people and re-import, or drive both APIs from an agent over MCP."}}, {"@type": "Question", "name": "Does Instantly compete with Moria Vault?", "acceptedAnswer": {"@type": "Answer", "text": "No — they are the exchange side, we are the evidence side. Instantly's contact layer is licensed and aggregated behind credits (their own pricing distinguishes first-party hits at 1 credit from partner-sourced at 2+); the vault returns filed-document receipts per value. The two compose: receipted leads in, campaigns out."}}, {"@type": "Question", "name": "What does enrichment cost through the vault instead?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per row on GET /v1/people (up to 1,000 rows per call), charged only on verified value; misses and cache hits return credits_charged: 0. Instantly's own figures average about 1.5 credits per verified email for waterfall enrichment, with email verification at 0.25 credits per address (per our teardown, Dec 2026)."}}]}</script>
 <style>
 :root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
 body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
@@ -47,25 +47,18 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 
 <h2>The three doors, honestly ranked</h2>
 <table><tr><th>Door</th><th>Status</th><th>What it takes</th></tr>
-<tr><td><b>1. Bulk enrich + re-import</b></td><td>Works today</td><td>Export the campaign's leads (or your own list) → one <code>POST /v1/people</code> per 1,000 rows → re-import with grade / source / receipt_id columns. No vendor cooperation needed.</td></tr>
+<tr><td><b>1. Bulk enrich + re-import</b></td><td>Works today</td><td>Export the campaign's leads (or your own list) → one <code>GET /v1/people?q=</code> per lead → re-import with grade / source / receipt_id columns. No vendor cooperation needed.</td></tr>
 <tr><td><b>2. Agent-driven (MCP + API)</b></td><td>Works today</td><td>Instantly exposes its entire v2 API as MCP tools at <code>mcp.instantly.ai/mcp</code> (per our teardown, Dec 2026); the vault ships its own 16-tool MCP. One assistant can pull a receipted cohort from the vault and load it into a campaign through Instantly's API — bearer keys on both sides.</td></tr>
 <tr><td><b>3. Lead Finder provider registry</b></td><td>The listed-provider path</td><td>Their API carries <code>GET /api/v2/supersearch-enrichment/integrations/providers</code> — a full integration provider registry — and the enrichment enum includes a <code>custom_flow</code> type with BYO keys (per our teardown, Dec 2026). The vault is not yet a named provider there; the registration flow is auth-gated on their side — <b>verify against live docs</b>.</td></tr></table>
 
 <h2>Door 1, step by step — the pattern that works today</h2>
 <h3>1 · Export the leads you're about to send</h3>
 <p>From the Instantly campaign/lead list (CSV export in-app, or the Leads endpoints of API v2 — 273 paths, bearer-key auth, per our teardown, Dec 2026). You need one identity anchor per row: email, or name + company domain, or a LinkedIn URL.</p>
-<h3>2 · Enrich through the vault — one call per 1,000 rows</h3>
-<pre>curl -X POST "https://api.moriavault.com/v1/people" \
-  -H "Authorization: Bearer ***" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "rows": [
-      {"email": "jane@acme-robotics.com"},
-      {"full_name": "Sam Owner", "company_domain": "wehbe-osko.com"}
-    ]
-  }'
+<h3>2 · Enrich through the vault — one GET per lead</h3>
+<pre>curl "https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q=sam%20owner" \
+  -H "Authorization: Bearer $MORIA_KEY"
 
-# per row: match verdict + for each returned value
+# per person: rail-by-rail match verdict + for each returned value
 #   {value, grade, source, evidence_url, verified_at, receipt_id}
 # envelope: credits_charged, cache, as_of — misses cost 0</pre>
 <h3>3 · Re-import with the receipt columns</h3>

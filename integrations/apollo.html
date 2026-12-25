@@ -56,7 +56,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <h2>The reveal price, in each system's own units</h2>
 <p>Apollo publishes its credit math in its developer docs (2026-11-17, per our teardown, Dec 2026). Quoted directly, because the numbers are theirs:</p>
 <table><tr><th>Operation (Apollo docs)</th><th>Published cost</th><th>Vault equivalent</th></tr>
-<tr><td>Email reveal</td><td>1 credit</td><td rowspan="4">One bulk call: <b>$0.50 per row</b> (up to 1,000 rows), charged only on verified value; <code>credits_charged</code> echoed per response; misses and cache hits 0</td></tr>
+<tr><td>Email reveal</td><td>1 credit</td><td rowspan="4">One pull per person: <b>$0.50</b> (<code>GET /v1/people</code>), <code>credits_charged</code> echoed on every response; cache hits 0</td></tr>
 <tr><td>Phone reveal</td><td>8 credits</td></tr>
 <tr><td>Email waterfall</td><td>"typically 1–4" credits, "may result in 20+"</td></tr>
 <tr><td>Phone waterfall</td><td>8–25 credits, "45+" possible</td></tr>
@@ -72,13 +72,11 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <h3>Door 3 — marketplace listing</h3>
 <p>marketplace.apollo.io has a documented listing flow (per our teardown, Dec 2026). The vault is not yet listed; applying is on the integration roadmap. Until then, doors 1–2 need no approval from anyone.</p>
 <h3>Practical pattern today</h3>
-<pre># Apollo export → vault re-pull → diff. One call per 1,000 rows:
-curl -X POST "https://api.moriavault.com/v1/people" \
-  -H "Authorization: Bearer ***" \
-  -H "Content-Type: application/json" \
-  -d '{"rows":[{"email":"jane@acme-robotics.com"},{"email":"bd@fund-llc.com"}]}'
+<pre># Apollo export → vault re-pull → diff. One GET per person:
+curl "https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q=jane%20founder" \
+  -H "Authorization: Bearer $MORIA_KEY"
 
-# For each row: does the vault have a filed-document answer?
+# For each person: does the vault have a filed-document answer?
 # grade A/B + receipt_id  -> proven; keep or upgrade the record
 # grade C/D or no match   -> the badge was aggregate cross-checking
 # credits_charged echoes the exact cost of every answer</pre>

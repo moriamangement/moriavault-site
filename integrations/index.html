@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@moriavault">
 <link rel="prefetch" href="../docs.html" as="document"><link rel="prefetch" href="../pricing.html" as="document"><link rel="prefetch" href="../probe.html" as="document"><link rel="prefetch" href="clay.html" as="document"><link rel="prefetch" href="instantly.html" as="document"><link rel="prefetch" href="apollo.html" as="document">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I connect Moria Vault to Clay, Instantly or Apollo?", "acceptedAnswer": {"@type": "Answer", "text": "All three accept external enrichment via a bearer-key HTTP call. Clay: an HTTP API column (Growth plan and up) pointed at POST /v1/people. Instantly: a BYO-key custom waterfall flow in Lead Finder. Apollo: its BYO-key enrichment waterfall / 'Connect a data source' door. Any other tool with an HTTP request step uses the same contract."}}, {"@type": "Question", "name": "What does an integration call return?", "acceptedAnswer": {"@type": "Answer", "text": "Per-row match plus, for every returned value, a grade (A-U), source document, evidence URL, verified_at date and receipt_id, with credits_charged echoed on the response. Charged only on verified value; misses and cache hits cost nothing."}}, {"@type": "Question", "name": "Do I need a sales call to get a key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-serve key purchase is built, and keys are issued by request at hello@moriavault.com with 10 free pulls per month on the free tier."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I connect Moria Vault to Clay, Instantly or Apollo?", "acceptedAnswer": {"@type": "Answer", "text": "All three accept external enrichment via a bearer-key HTTP call. Clay: an HTTP API column (Growth plan and up) pointed at GET /v1/people. Instantly: a BYO-key custom waterfall flow in Lead Finder. Apollo: its BYO-key enrichment waterfall / 'Connect a data source' door. Any other tool with an HTTP request step uses the same contract."}}, {"@type": "Question", "name": "What does an integration call return?", "acceptedAnswer": {"@type": "Answer", "text": "Per-row match plus, for every returned value, a grade (A-U), source document, evidence URL, verified_at date and receipt_id, with credits_charged echoed on the response. Charged only on verified value; misses and cache hits cost nothing."}}, {"@type": "Question", "name": "Do I need a sales call to get a key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-serve key purchase is built, and keys are issued by request at hello@moriavault.com with 10 free pulls per month on the free tier."}}]}</script>
 <style>
 :root{color-scheme:dark light;--foreground:#e8e6e1;--muted-foreground:#9aa0a8;--accent:#c9a86a;--border:#2a2f36;--card:#161a1f}
 body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:var(--foreground)}
@@ -47,18 +47,18 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <body>
 <span class="badge">Moria Vault · Integrations</span>
 <h1>Use Moria Vault inside the tools you already run</h1>
-<p class="note">The three biggest GTM waterfalls — Clay, Instantly, Apollo — all accept external enrichment through the same door: a bearer-key HTTP call. The vault is built for that door. One <code>POST /v1/people</code> per batch, and every value that comes back carries a grade, a source document, a verified_at date and a receipt_id — the fields none of the incumbent providers ship.</p>
+<p class="note">The three biggest GTM waterfalls — Clay, Instantly, Apollo — all accept external enrichment through the same door: a bearer-key HTTP call. The vault is built for that door. One <code>GET /v1/people</code> per batch, and every value that comes back carries a grade, a source document, a verified_at date and a receipt_id — the fields none of the incumbent providers ship.</p>
 
 <h2>The rails</h2>
 <div class="cards">
-<div class="card"><h3><a href="clay.html">Clay</a></h3><p>An HTTP API column pointed at <code>POST /v1/people</code>. Exact header, body template and response field paths for email / phone / name / grade / receipt_id — plus the credit math vs Clay's Data Credits.</p></div>
+<div class="card"><h3><a href="clay.html">Clay</a></h3><p>An HTTP API column pointed at <code>GET /v1/people</code>. Exact URL template, headers and response field paths for email / phone / name / grade / receipt_id — plus the credit math vs Clay's Data Credits.</p></div>
 <div class="card"><h3><a href="instantly.html">Instantly</a></h3><p>BYO-key enrichment on the send side: Lead Finder's custom waterfall flow, the provider-registry door in their API, and the bulk-enrich-then-re-import pattern that works today.</p></div>
 <div class="card"><h3><a href="apollo.html">Apollo</a></h3><p>Their waterfall is BYO-key (Wiza's docs document the integration) and their MCP ships a "Connect a data source" action. Fixed per-pull price against their own "1–4 may be 20+" credit admission.</p></div>
 <div class="card"><h3><a href="../docs.html">Generic HTTP</a></h3><p>Any tool with an HTTP request step — n8n, Make, Zapier, Power Automate, a cron script — speaks the same contract: bearer key, JSON in, receipted JSON out, <code>credits_charged</code> echoed.</p></div>
 </div>
 
 <h2>What one call returns</h2>
-<p>Every integration below is the same endpoint. Batch up to 1,000 rows; get a per-row match verdict, and for each returned value the full receipt:</p>
+<p>Every integration below is the same endpoint: <code>GET /v1/people?q=&lt;full name&gt;</code> — one call per person, every indexed rail answers, and each rail carries its own receipt:</p>
 <table><tr><th>Field</th><th>Meaning</th></tr>
 <tr><td><code>match</code></td><td>Per-row: did the vault resolve this identity at all</td></tr>
 <tr><td><code>grade</code></td><td>A documented / B corroborated / C single-source / D inferred / U ungraded</td></tr>
@@ -70,7 +70,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <h2>Contract and metering</h2>
 <table><tr><th>Item</th><th>Value</th></tr>
 <tr><td>Auth</td><td>Header <code>Authorization: Bearer &lt;mv_key&gt;</code> — the shape every BYO-key waterfall assumes</td></tr>
-<tr><td>Bulk enrichment</td><td><code>POST /v1/people</code> — $0.50 per row, up to 1,000 rows per call, per-row match + grade + receipt_id</td></tr>
+<tr><td>Person search</td><td><code>GET /v1/people?q=</code> — $0.50 per call; per-rail matches with grade + receipt. Contact pulls: <code>GET /v1/person/{id}/contacts</code> $0.10 (+$0.10 SMTP verify)</td></tr>
 <tr><td>Search</td><td><code>GET /v1/search</code> — $0.10 per verified pull</td></tr>
 <tr><td>Contacts</td><td><code>GET /v1/contacts</code> — $0.10</td></tr>
 <tr><td>Screening</td><td><code>GET /v1/screen</code> — $0.15 (PEP/sanctions, with the checked denominator — never a bare "no hit")</td></tr>
@@ -78,7 +78,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <tr><td>Rate limit</td><td>60 req/min per key (429)</td></tr>
 <tr><td>Free tier</td><td>10 authenticated pulls/month; unlimited public demo probes at <a href="../probe.html">/probe.html</a> with no key</td></tr>
 <tr><td>Keys</td><td>Self-serve key purchase; or request at <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>. No seats, no subscription, no sales call</td></tr></table>
-<p>Base URL: <code>https://api.moriavault.com/v1</code> (permanent). The live demo edge runs on a rotating tunnelmole host — the current one is on the <a href="../docs.html">docs page</a>. Spec: <a href="../openapi.json">openapi.json</a> (OpenAPI 3.1, v0.1.1-preview) · machine index: <a href="../llms.txt">llms.txt</a> · MCP server (16 tools, stdio + streamable-HTTP) also forwards your bearer key per caller.</p>
+<p>Live edge: the current demo host is listed on the <a href="../docs.html">docs page</a>. Spec: <a href="../openapi.json">openapi.json</a> (OpenAPI 3.1, v0.1.1-preview) · machine index: <a href="../llms.txt">llms.txt</a> · MCP server (16 tools, stdio + streamable-HTTP) also forwards your bearer key per caller.</p>
 
 <h2>Honesty note on the setup steps</h2>
 <p>The integration mechanics on these pages trace to dated teardown receipts of Clay's, Instantly's and Apollo's own documentation (Dec 2026). Vendor UIs move; where a step is inferred from their docs rather than verified in a live account, the page says <b>verify against live docs</b>. Where a competitor number is quoted, it carries its source and as-of date.</p>
