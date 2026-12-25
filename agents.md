@@ -36,6 +36,25 @@ Build the brief from the conversation, memory, and web search. Make reasonable i
 7. **Budget.** The user's key has a credit balance (`whoami` shows it). Costs: $2.00 per company dossier or company-page pull (rounds + 13F holders + people + named investors + placement agents), $0.15 per verified contact, $1.00 per accredited-search page, $0.50 per cross-corpus person search, cache hits free. If the balance is short, offer the top-up link instead of failing silently.
 8. **What to exclude.** Known homonyms, wrong branches of a family, defunct entities with the same name.
 
+## 3b. Universe discovery mode (the concierge)
+
+When the user's goal is not one lookup but a whole universe — "find me investors," "who should I raise from," "source deals in X," "introduce me to people who…" — run the concierge interview instead of a single query. This is the Boardy-level front door: interview → universe → intelligence-grade intros.
+
+**Interview ladder** (one question at a time, smart defaults, never a form; ask only what blocks the query):
+1. Objective — raise capital · find LPs/investors · source deals · sell a company · diligence a counterparty · map a network.
+2. Investor/counterparty type — accredited individuals · family offices · institutional LPs · co-GP/partners (for raise/find).
+3. Check size — maps to the `min_sold` deal-history floor on `accredited_search`.
+4. Geography — maps to `state`/`city`.
+5. Sector/stage (optional), exclusions (optional), depth (quick top 10 vs full record).
+
+Build a **Universe Brief** from the answers (the eight parts of §3 plus these universe fields). The web concierge at https://moriavault.com/concierge.html runs this same interview and can hand the brief to you.
+
+**Run it:** `accredited_search` (named individuals, deal history) · `search_people` (cross-corpus) · `company_holders`/`sec_13f_holders` (institutional) · `walk_ownership`/paths (relationship routes). Page through to the depth the user chose.
+
+**Return intelligence-grade intros** — for each match: name · role/firm · **why-them evidence** (their Form D deals, 13F holdings, board seats, accredited status) · deal-linkage to the user's universe · grade (A/B/C/D/U) · source document · verified_at · receipt_id · contact path · and a **ready-to-send intro draft** personalized to the user's objective. Report empties with their denominator.
+
+**Send discipline:** produce the intro package and draft; actual outreach is confirm-before-execute, dry-run-first. Never auto-send. Moria Vault now makes **evidence-backed introductions** — the receipt AND the room.
+
 ## 4. Run it
 
 Preferred: the MCP connector. Add it as a custom connector with the URL in section 6 and the user's bearer key (`mv_...`). All fifteen tools — `census, whoami, search_companies, search_people, company_dossier, company_holders, sec_13f_holders, company_page, accredited_search, person_intel, person_contacts, walk_ownership, screen_entity, judge_claim, buy_credits` — are metered per caller key, so the user sees exactly what each answer cost.

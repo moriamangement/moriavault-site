@@ -59,6 +59,10 @@ pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 
 <li><b>Exclusions</b> — known homonyms, wrong family branches, defunct same-name entities.</li>
 </ol>
 
+<h2>3b · Universe discovery (the concierge)</h2>
+<p>When the goal is a whole universe — &ldquo;find me investors,&rdquo; &ldquo;who should I raise from,&rdquo; &ldquo;introduce me to people who&hellip;&rdquo; — run the concierge interview, not a single query. Ask one question at a time: objective &rarr; investor/counterparty type &rarr; check size (maps to <code>min_sold</code>) &rarr; geography (maps to <code>state</code>/<code>city</code>) &rarr; sector/stage, exclusions, depth. Build a Universe Brief; the web concierge at <a href="../concierge.html">concierge.html</a> runs the same interview and can hand the brief to you.</p>
+<p>Run <code>accredited_search</code> / <code>search_people</code> / <code>company_holders</code> / <code>walk_ownership</code>, then return <b>intelligence-grade intros</b>: name, role, why-them evidence (Form D deals / 13F holdings / board seats), grade, source, verified_at, receipt_id, contact path, and a ready-to-send intro draft. Report empties with their denominator. Sending is confirm-before-execute — never auto-send. Moria Vault makes evidence-backed introductions: the receipt AND the room.</p>
+
 <h2>4 · Run it</h2>
 <p>Preferred transport: the MCP connector — add as a custom connector with the URL below and the user's bearer key (<code>mv_…</code>). Sixteen tools: <code>census, whoami, search_companies, search_people, company_dossier, company_holders, sec_13f_holders, company_page, private_capital_index, accredited_search, person_intel, person_contacts, walk_ownership, screen_entity, judge_claim, buy_credits</code>. Metering and rate limits apply per key.</p>
 <pre># url: https://30rbjy-ip-90-201-48-201.tunnelmole.net/mcp</pre>
