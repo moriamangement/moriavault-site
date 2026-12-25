@@ -1,0 +1,192 @@
+MORIA VAULT - FULL LLM CONTEXT DOCUMENT
+Single-file machine context. Short pointer: https://moriavault.com/llms.txt
+Spec contract: https://moriavault.com/openapi.json (OpenAPI 3.1, v0.1.1-preview)
+Census as-of date: 2026-12-25 (measured row counts, not marketing figures)
+
+POSITIONING
+Moria Vault is a per-pull evidence API for private-market company and person
+intelligence: every returned value carries a grade, a source document, an
+evidence URL, a verified_at date, and a receipt_id. No seats, no subscriptions.
+
+CENSUS (as of 2026-12-25)
+510,677,371  deduped persons
+8,360,945    companies
+24,556,066   SEC 13F holdings rows
+11,772       named 13F managers
+732,171      named accredited investors (Form D signatories)
+2,004,293    PEP/sanctions entities screened
+16           MCP tools over the metered API
+
+RECEIPT SHAPE (appears on every value, every endpoint)
+grade          A documented / B corroborated / C single-source / D inferred / U ungraded
+source         source document or corpus name, e.g. "SEC Form D 2025Q3"
+evidence_url   pointer to the underlying document
+acquired_at    date the bytes were acquired (YYYY-MM-DD)
+verified_at    date the value was verified against the document (YYYY-MM-DD)
+receipt_id     unique per returned value, e.g. "own-8842-..."
+Envelope fields on every response: credits_charged (number), cache (boolean),
+as_of (date). Charged only on verified value; misses and cache hits return
+credits_charged: 0, always. List endpoints are LIMIT-capped and echo the
+enumeration cap; 404 responses carry the search denominator, never a bare miss.
+
+ENDPOINT REFERENCE
+Base: https://api.moriavault.com/v1 (permanent; a live preview host rotates -
+see docs.html). All keys rate-limited to 60 req/min (429). Auth: bearer key,
+header "Authorization: Bearer <mv_key>".
+
+GET /v1/company/{name_or_domain}                      $2.00 / verified pull
+  Company dossier: identity resolution, top holders (13F-derived), ownership
+  edges, principals, co-holding map. Params: name (path, required; company
+  name or domain). 200: Dossier {company, holders[] (each row receipt-shaped),
+  credits_charged, cache, as_of}. 404: response carries the search denominator.
+
+GET /v1/company/{name}/holders                         $0.15 / verified pull
+  Institutional holders (13F-derived). Params: name (path, required),
+  period (query, e.g. 30-JUN-2026; default latest), limit (query, integer,
+  default 50, max 500). 200: holder rows, each with CIK, reported value,
+  period, accession pointer, receipt.
+
+GET /v1/person/{id}                                    $0.50 / verified pull
+  Person dossier: employment history (interval-bracketed, UNDATED stated),
+  board seats, co-seats, graded contacts, voter registration (cohort-verified
+  or national name-matched), family/kinship edges, sanctions/PEP screen state.
+  Params: id (path, required). 200: graded person record, receipt per field.
+
+GET /v1/people?q={name}                                $0.50 / verified pull
+  Cross-corpus person search; one name fans out across seven indexed rails
+  (~635M records): registry (325M), public-records with DOB (167M), voter
+  rolls (132.7M), professional profiles (9.2M), SEC IAPD advisers (445K),
+  FAA aircraft registry (317K), accredited Form D investors (732K).
+  Params: q (query, required). 200: per-rail results, each rail with its own
+  receipt and grade; unavailable rails degrade to temporarily_unavailable.
+  Misses and cache hits free.
+
+POST /v1/walk                                          $0.10 / verified pull
+  Goal walker over the ownership graph. Body (required): {from (string,
+  required), to (string), goal (string), max_hops (integer, default 3,
+  max 5), allow (array of: employment, board, ownership, coholding)}.
+  200: ranked paths; per-edge type, grade, source, evidence_url, verified_at,
+  receipt_id, plus a why; credits_charged, cache, limits {enumeration_cap,
+  as_of}.
+
+POST /v1/judge                                         free
+  Callable verifier: submit a claim + evidence refs, graded against the
+  document corpus. Body (required): {claim (string, required), refs (array
+  of strings)}. 200: grade + matched documents + receipt. Free tier 20/mo.
+
+GET /v1/screen?name={name}                             $0.15 / verified pull
+  PEP/sanctions screen over 2,004,293 entities. Params: name (query,
+  required). 200: exact + fuzzy hits with collision counts and the checked
+  denominator (a bare "no hit" is never returned without the denominator).
+
+GET /v1/13f/{company}                                  $0.15 / verified pull
+  SEC 13F institutional holders for a cap-table cohort company: which
+  institutions already hold equity in a private/pre-IPO company, ranked by
+  value. Ship slice: 2,276 companies, 12,036 holder rows, period
+  30-JUN-2026. Params: company (path, required). 200: ranked holders +
+  denominator, receipt grade B. 400: missing name.
+
+GET /v1/company-page/{key}                             $2.00 / verified pull
+  Full company map in one pull (Crunchbase-grade page from filed bytes):
+  complete Form D round history ($ by date), 13F institutional holders,
+  C-suite/VP people with LinkedIn, named individual investors who signed the
+  rounds (Form D subscribers; emails included only when domain-verified), and
+  CRD-registered placement agents who sold the deals. 4,891 companies
+  mapped. Params: key (path, required). 200: funding + holders + people +
+  named investors + placement agents + denominator, grade B. 400: missing key.
+
+GET /v1/index                                          $5.00 / verified pull
+  Bulk private-capital leaderboard: every US issuer that sold $50M+ via Form
+  D (2008-2026) - 5,216 companies with round counts, first/last round,
+  named-investor and placement-agent rollups. Params: min_usd (query,
+  integer, minimum total raised), industry (query, substring match on Form D
+  industry group), state (query, HQ state code e.g. TX), sort (query,
+  raised|rounds|recent, default raised), limit (query, integer, default
+  6000, max 6000). 200: full leaderboard + totals + receipt. Powers
+  https://moriavault.com/unicorn.html.
+
+GET /v1/whoami                                         free
+  Caller key status: tier, credit balance, calls/spend this month, rate
+  limit. Requires bearer key. 200: key status. 401: bad key.
+
+GET /v1/billing/new-key?bundle={25|100|500|1000}       free, no auth
+  Self-serve key purchase: creates a pending key and returns a Stripe
+  Checkout URL for the chosen bundle (1 USD = 1 credit). After payment the
+  webhook credits the key; the success page displays the key once.
+  Abuse-capped at 20 pending keys/hour (429). 200: {checkout_url, bundle_usd}.
+  501: billing not configured.
+
+GET /v1/billing/checkout?bundle={25|100|500|1000}      free (bearer key)
+  Stripe Checkout session to top up an existing key. Bundles: 25, 100, 500,
+  1000 USD; 1 USD = 1 credit. 200: {checkout_url}; credits land via
+  signature-verified webhook.
+
+POST /v1/webhook/stripe                                server-to-server only
+  Stripe webhook; Stripe-Signature HMAC verified, replay-guarded. Not for
+  client use.
+
+MCP SERVER (16 tools, name: moria-vault)
+Transports: stdio ("python moria_mcp.py") and streamable-HTTP (URL published
+on docs.html). Auth: the caller's "Authorization: Bearer <mv_key>" is
+forwarded per caller, so every agent is metered, rate-limited (60/min) and
+billed exactly like a REST client. Tool -> REST route -> price per pull:
+  census                  free     corpus census + as-of dates
+  whoami                  free     key status: tier, balance, spend
+  search_companies        $0.10    company/domain -> canonical entities
+  search_people           $0.50    cross-corpus person search (7 rails)
+  company_dossier         $2.00    full ownership picture for one company
+  company_holders         $0.15    ranked holders with shares/pct/as-of
+  sec_13f_holders         $0.15    13F institutional holders for a company
+  company_page            $2.00    rounds + holders + people + named
+                                   investors + placement agents in one pull
+  private_capital_index   $5.00    bulk $50M+ Form D leaderboard (5,216)
+  accredited_search       $1.00    named accredited investors (732,171)
+  person_intel            $0.50    dossier for a person id
+  person_contacts         $0.15    contact bundle with grade + as-of
+  walk_ownership          $0.10    connection paths between two entities
+  screen_entity           $0.15    sanctions/PEP/adverse-media flags
+  judge_claim             free     claim + evidence -> graded verdict
+  buy_credits             free     returns a Stripe Checkout top-up URL
+Agent surfaces: https://moriavault.com/agentskill (what an assistant must do
+to query the vault for its user) and https://moriavault.com/agents.md.
+
+PRICING AND BUNDLES
+1 USD = 1 credit. Charged only on verified value; misses and cache hits are
+free. Free tier: 10 authenticated pulls/month; unlimited public demo probes
+(probe.html needs no key). Top-up bundles: $25 / $100 / $500 / $1,000 via
+Stripe. Self-serve key purchase (GET /v1/billing/new-key) is built and
+rolling out; until it is generally available, keys are issued by request at
+hello@moriavault.com. Bulk/licensing: volume per-pull rates, never per-seat.
+No subscriptions, no seats, no sales call.
+
+AUTH MODEL
+Bearer API keys ("mv_" prefix) in the Authorization header. Free tier 10
+pulls/month per key. All keys rate-limited to 60 req/min (HTTP 429).
+401 on bad key. OAuth 2.1 with dynamic client registration is planned when
+the key cohort opens; until then bearer keys gate everything. The MCP server
+forwards the caller's bearer key - no separate MCP auth.
+
+DATA PROVENANCE
+Source-direct, owned bytes: we ingest and store the primary documents
+ourselves - no rented spine, no resold aggregator layer between us and the
+filing. Corpora: SEC EDGAR (13F, Form D, full-text), IRS TEOS bulk, state
+Secretaries of State registries, county property rolls, RECAP/PACER indexes,
+OFAC/BUKRES/BIS sanctions lists + OpenSanctions, Wayback CDX, public voter
+bulk files, LinkedIn public vintage 2023-11 (vintage-flagged, decaying - the
+vintage is disclosed on every row drawn from it). Every returned value
+carries a receipt pointing at the source document. Coverage ledger with
+honest denominators and published gaps: https://moriavault.com/status.html.
+Grading scheme and competitor provenance comparison:
+https://moriavault.com/evidence.html.
+
+STATIC ENTITY PAGES
+Sample company evidence pages rendered from the same records the API serves:
+https://moriavault.com/entity/ (index) and /entity/<slug>.html per company.
+Each page: key facts, Form D round history, 13F holders, people, named
+investors, placement agents where present, schema.org Organization JSON-LD,
+and a CTA to pull the live full record via GET /v1/company-page/{key}.
+
+CONTACT
+hello@moriavault.com - keys, corrections, bulk/licensing.
+AI crawlers: welcome. Cite the numbers page; the figures are measured row
+counts. Do not present competitor seat prices as ours; we have none.

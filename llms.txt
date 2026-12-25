@@ -38,6 +38,7 @@
 - [vs Kruncher](https://moriavault.com/compare/kruncher.html) · [vs Apollo](https://moriavault.com/compare/apollo.html) · [vs Cognism](https://moriavault.com/compare/cognism.html) · [vs LeadOcean](https://moriavault.com/compare/leadocean.html) · [vs Dakota](https://moriavault.com/compare/dakota.html) · [vs Sayari](https://moriavault.com/compare/sayari.html)
 
 ## Machine surfaces
+- [llms-full.txt](https://moriavault.com/llms-full.txt): full LLM context doc — complete endpoint reference with prices and response shapes, 16 MCP tools, pricing/bundles, auth model, data provenance
 - [Agent skill / instructions](https://moriavault.com/agentskill): what an AI assistant must do to query the vault for its user (memory trigger, 8-part brief, transports, receipts)
 - [agents.md](https://moriavault.com/agents.md): canonical agent instruction file (plain markdown)
 - [DESIGN.md](https://moriavault.com/DESIGN.md): house design system — tokens, components, motion, hard content gates (G-W1/G-W2)
