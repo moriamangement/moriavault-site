@@ -14,7 +14,7 @@ House design system, written for humans and coding agents. Spec follows the
 4. **Speed DNA.** Every transition ≤120ms. No spinners, no skeleton loaders, no layout shift.
 5. **G-W1 (PII):** no personal contact data on public pages — institution-level only.
 6. **G-W2 (numbers):** published counts byte-match COVERAGE. Do not invent, round, or reformat:
-   holdings **24,556,066** · 13F filings **77,576** · census **124,620,834** persons / **8,360,945**
+   holdings **24,556,066** · 13F filings **77,576** · census **510,677,371** persons / **8,360,945**
    companies · as-of **2026-12-06**. Vendor numbers quoted in comparisons must carry their source
    and as-of date, or the literal words "not public".
 

@@ -1,6 +1,6 @@
 # Moria Vault
 
-> Per-pull evidence API for company/person intelligence: 124.6M people, 8.36M companies,
+> Per-pull evidence API for company/person intelligence: 510.7M people, 8.36M companies,
 > 24.5M SEC 13F holdings, ownership chains, PEP/sanctions screening. Every returned value
 > carries a grade (A documented / B corroborated / C single-source / D inferred / U ungraded),
 > a source document, evidence URL, verified_at date, and a receipt_id. Charged only on
