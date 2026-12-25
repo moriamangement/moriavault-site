@@ -16,6 +16,7 @@
 - Bulk/licensing: volume per-pull rates, never per-seat
 
 ## Core pages
+- [Concierge](https://moriavault.com/concierge.html): AI interview → your universe → intelligence-grade intros (grade + source + receipt on every match)
 - [Home + live demo](https://moriavault.com/): goal-walker over 600-company public slice
 - [Probe](https://moriavault.com/probe.html): zero-card company lookup, no signup
 - [Private Capital Index](https://moriavault.com/unicorn.html): free leaderboard of the 300 largest US private raises ($1.45T, 2,259 Form D rounds, 2008-2026)
