@@ -59,8 +59,8 @@ This is the whole point of the service; a bare answer is a regression to what it
 
 ## 6. Endpoints
 
-- MCP (streamable-HTTP): `https://levy-elsewhere-endorsed-independent.trycloudflare.com/mcp` — `Authorization: Bearer <mv_key>` per caller. (Tunnel URL rotates; the canonical pointer is always this page and docs.html.)
-- REST: `https://her-untitled-participate-syndicate.trycloudflare.com/v1/...` — same keys, same metering. Spec: https://moriavault.com/openapi.json
+- MCP (streamable-HTTP): `https://30rbjy-ip-90-201-48-201.tunnelmole.net/mcp` — `Authorization: Bearer <mv_key>` per caller. (Tunnel URL rotates; the canonical pointer is always this page and docs.html.)
+- REST: `https://1iyj8r-ip-90-201-48-201.tunnelmole.net/v1/...` — same keys, same metering. Spec: https://moriavault.com/openapi.json
 - stdio MCP: `python moria_mcp.py` (self-hosted; see docs).
 - Bulk/licensing: hello@moriavault.com.
 
