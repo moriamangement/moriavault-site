@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entity resolution: the crown jewel every vendor hides — Moria Vault</title>
+<meta name="description" content="Sayari&rsquo;s SDK exposes curated merge/split identifiers but no published algorithm; Clay auto-merges silently; LeadOcean ships the same human as two records with different employers. Merge/split adjudication is the moat — and everyone hides it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="data-vendor-resale-census.html">
+<link rel="prefetch" href="who-owns-a-private-company.html">
+<script type="speculationrules">{"prefetch":[{"urls":["data-vendor-resale-census.html","who-owns-a-private-company.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Entity resolution / data architecture</span>
+<h1>Entity resolution: the crown jewel every vendor hides</h1>
+<p class="meta">2026-12-25 · ~8 min read · merge/split adjudication, silent canonicalization, receipts on joins</p>
+
+<p>Every contact database, ownership graph, and CRM enrichment product is, underneath, two problems: gathering records and deciding which records are the same entity. The first is increasingly a commodity — you can rent it. The second is the actual product: a wrong merge invents a person or transfers a felony to a namesake; a wrong split fragments an owner into ghosts. And across roughly 190 torn-down firms, the merge/split decision is the one piece of machinery nobody shows. Our review calls it the hidden crown jewel. Here is the evidence that it is hidden, and why hiding it is a sellable gap.</p>
+
+<h2>Sayari: the SDK confesses, the docs stay silent</h2>
+<p>Sayari — the closest commercial comparable to an evidence-grade ownership graph — publishes Python/JS SDKs on GitHub. Inspecting them (October 2026) shows the resolution machinery by name: an identifier enum containing <code>internal_curated_merge_id</code> and <code>internal_curated_split_id</code>, and a workspace-level match API (<code>PATCH .../entities/{id}/matches</code>, <code>DELETE .../matches/{match_id}</code>) with per-match explanations and reviewer case statuses (<code>in_review</code>, <code>approved</code>, <code>rejected</code>). What does not exist publicly: the merge algorithm, a canonical-entity merge/undo endpoint, or any way to see why two graph nodes are one entity. The curation is real — the transparency stops at &ldquo;a human decided.&rdquo; Credit where due: Sayari&rsquo;s resolution returns <i>scored, explained</i> identity candidates, the most explanation-forward surface in the commercial cohort. Explanation of a score is not the same as a reproducible decision — and the backend guarantees (immutable history, how a split propagates through ownership edges) remain, in our own report&rsquo;s words, unknown.</p>
+
+<h2>Clay and Attio: silent canonicalization</h2>
+<p>Clay&rsquo;s dedupe is a table-level auto-dedupe on a chosen identity column plus (per third-party descriptions) an AI Duplicate Resolver that auto-merges high-confidence pairs, with a side-by-side review view behind it. High-confidence auto-merge with no published weights means the canonical record is a verdict without a reasoning trace — and re-running a column overwrites cells, so even the history goes. Attio&rsquo;s reviewers complain about the opposite failure: weak duplicate detection (&ldquo;navigation between objects… 3-4 clicks,&rdquo; dedupe complaints in G2-derived review mining, October 2026). Rowboat, the open-source local-first entrant, resolves entities with an LLM consolidation pass over Markdown notes — and its own Show HN thread carries the honest failure report: a graph of &ldquo;20 entities, NONE of which I had any idea what they were,&rdquo; noise the maintainers acknowledge is &ldquo;actively tuned.&rdquo; Three products, three different ways for resolution to be invisible or unreliable.</p>
+
+<h2>LeadOcean: the live two-records receipt</h2>
+<p>The cleanest public demonstration of unadjudicated resolution came from a live authenticated lane (December 2026). One human, one LinkedIn URL, two records: search returns <code>person_id 25152824</code> with current company Adshare.Io; enrich returns <code>person_id 608575422</code> with current company Kyro Digital; both share <code>person_group_id 25152824</code>. The vendor&rsquo;s own docs describe the group id as &ldquo;compare, never lookup&rdquo; — partial dedup, no adjudication. Which employer is current? The API will not decide, and it will not tell you why it did not. Multiply a 1.26B-record index by an unadjudicated group layer and you get the honest reading of every &ldquo;1B+ contacts&rdquo; headline: record count, not person count.</p>
+<p class="note">The contrast that matters: LeadOcean&rsquo;s numbers are at least public and daily-recomputed. The failure mode is not dishonesty — it is that resolution sits between the counts and the truth, and nobody&rsquo;s pricing page or docs page prices that step or explains it.</p>
+
+<h2>Why hiding it is rational — and sellable</h2>
+<p>Resolution weights are the recipe: publish per-field match weights and competitors tune against them and buyers audit your mistakes. So the commercial cohort hides the algorithm while OSS quietly standardizes it — Splink and GoldenMatch ship per-field comparison weights as first-class, inspectable configuration. That is the market opening: transparency itself is the product. A buyer who can see &ldquo;this merge fired on email-exact + domain-similar, not on name&rdquo; is buying a different thing than a buyer reading &ldquo;AI-powered dedup.&rdquo;</p>
+
+<h2>What we do, including what we don&rsquo;t do yet</h2>
+<p>Moria Vault resolves 510,677,371 deduplicated persons against 8,360,945 companies (census as of 2026-12-25) from owned source-direct bytes, and every cross-source join carries a tier: A (documented — a filed document states the identity link), B (corroborated — independent sources agree), C (single-source), with name-match disambiguation noted on the row and a receipt_id on every value. A merge we cannot evidence stays two rows with an explicit &ldquo;possible-same&rdquo; grade — never a silent canonical winner. Honest gap, stated plainly: a full interactive merge/split review queue is in build, not shipped; today&rsquo;s surface is the graded xref tiers and per-row receipts, not a &ldquo;click to undo the merge&rdquo; UI. We would rather publish that gap than paper over it — the whole thesis is that the empty cell in the market is document-plus-field-plus-ledger, and we grade ourselves inside it.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Sayari SDK inspection (<code>internal_curated_merge_id</code>/<code>split_id</code>, project-entity match API, case statuses; backend unknowns stated) — public GitHub source, sayari-analytics/sayari-python @ pinned commit; Moria Vault teardown receipts, October 2026.</li>
+<li>Clay auto-dedupe + AI Duplicate Resolver + overwrite-on-rerun — university.clay.com docs + third-party descriptions; Moria Vault teardown receipts, October 2026.</li>
+<li>Attio dedupe complaints — G2-derived review mining; Moria Vault teardown receipts, October 2026.</li>
+<li>Rowboat LLM consolidation + HN noise report — GitHub README + Show HN thread 46962641; Moria Vault teardown receipts, October 2026.</li>
+<li>LeadOcean same-human-two-records live receipt + &ldquo;compare, never lookup&rdquo; docs — authenticated API lane; Moria Vault teardown receipts, December 2026.</li>
+<li>Splink/GoldenMatch per-field weights as OSS standard — Moria Vault teardown receipts, 2026 (OSS survey).</li>
+<li>Our census and grading — <a href="../status.html">status.html</a>, <a href="../evidence.html">evidence.html</a>.</li>
+</ul>
+
+<div class="cta">
+<span class="cta-t">Every join graded, every row receipted:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../evidence.html">Evidence model</a>
+<a href="who-owns-a-private-company.html">The evidence ladder</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified means different things: supplier-asserted vs MX-verified — Moria Vault</title>
+<meta name="description" content="A live scan of 392.8M status rows at one vendor found 44.7% of work &ldquo;verified&rdquo; emails supplier-asserted and 100% of personal ones never self-tested. What &ldquo;verified&rdquo; certifies at Apollo, Cognism, Crunchbase — and what ours does.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="price-ladder-2026.html">
+<link rel="prefetch" href="entity-resolution-crown-jewel.html">
+<script type="speculationrules">{"prefetch":[{"urls":["price-ladder-2026.html","entity-resolution-crown-jewel.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Email verification / data quality</span>
+<h1>Verified means different things: supplier-asserted vs MX-verified</h1>
+<p class="meta">2026-12-25 · ~8 min read · what each badge actually certifies</p>
+
+<p>&ldquo;Verified&rdquo; is the most overloaded word in contact data. Four vendors can all print it on the same record and mean four different things: a supplier said so, a human dialed, a pattern matched, or a probe actually ran. The difference only shows up when someone tests deliverability — or when a teardown reads the status field&rsquo;s provenance. We did the latter across the GTM cohort, and one vendor&rsquo;s own data lets us quantify the gap.</p>
+
+<h2>The receipt: 44.7% supplier-asserted, personal never self-tested</h2>
+<p>LeadOcean exposes an <code>email_status</code> enum (verified / catch_all / unknown / untested / invalid / derived) with a per-record <code>verified_batch_date</code> — genuinely more transparency than most of the cohort. A full scan of 392.8M status rows (batch dated 2026-09-21, re-observed with later batches in the December 2026 teardown) found: <b>44.7% of work-email &ldquo;verified&rdquo; labels are supplier-asserted</b> — inherited from an upstream provider&rsquo;s verdict, not re-tested by LeadOcean — and <b>100% of personal-email &ldquo;verified&rdquo; labels are supplier-asserted, never self-tested</b>. The badge is real in the schema; its evidence is a claim relayed from a source the API will not name (their limits doc: supplier names never leave the API). The same authenticated lane found pattern-guessed emails admitted in their own blog (generated first.last@ forms, then verified), and no refund for bounces on &ldquo;verified&rdquo; mail.</p>
+<p class="note">To be fair to LeadOcean: they publish the status enum, the batch dates, and even tell buyers &ldquo;no single accuracy score — run your own 300-contact test.&rdquo; That is the most honest verification posture in the cohort. The finding is that even the honest one relays supplier verdicts it cannot show you the supplier for.</p>
+
+<h2>What each vendor&rsquo;s badge actually certifies</h2>
+<table>
+<tr><th>Vendor</th><th>Badge</th><th>What the teardown found behind it</th></tr>
+<tr><td>LeadOcean</td><td>&ldquo;verified&rdquo; email status</td><td>44.7% of work / 100% of personal are supplier-asserted, never self-tested (392.8M-row scan, batch 2026-09-21; Dec 2026 teardown)</td></tr>
+<tr><td>Apollo</td><td>&ldquo;97% email accuracy, 7-step verification&rdquo;</td><td>Independent measurement: 85–90% US, 75–85% Western Europe, 50–70% Asia/LatAm/Africa/E-Europe (Hackceleration teardown via our Dec 2026 harvest); &ldquo;verified&rdquo; is aggregate cross-checking with no per-field source, no evidence URL, no replay</td></tr>
+<tr><td>Cognism</td><td>&ldquo;Diamond: human phone-verified&rdquo;</td><td>Real phone-bank labor behind the claim — and zero per-number receipts: no call log, no verified_at exposed per field, no replay (docs harvest, Dec 2026)</td></tr>
+<tr><td>Crunchbase</td><td>&ldquo;verified&rdquo; profile data</td><td>Their own verification standard accepts a company&rsquo;s own website as an independent source; the accuracy page contradicts itself on the same page (Dec 2026 teardown)</td></tr>
+<tr><td>ZoomInfo</td><td>&ldquo;verified&rdquo; records</td><td>Stale-role scandal: old titles sold as current — the receipts exhibit the whole category carries (teardown corpus, 2026)</td></tr>
+</table>
+<p>Three distinct things get called &ldquo;verified&rdquo;: <b>supplier-asserted</b> (someone upstream said the address is good, and their name is under NDA), <b>process-attested</b> (a human or a pipeline ran, but the log is not shipped with the record), and <b>probe-proven</b> (the check ran against the mail system itself, with a date). The badges look identical in a CSV. The difference only materializes at send time — as bounces, or in a compliance file.</p>
+
+<h2>What ours certifies, and what it doesn&rsquo;t</h2>
+<p>Moria Vault returns an email only when the domain is MX-verified: the mail exchanger for that domain answers, and that check carries its own <code>verified_at</code> date on the row. We are deliberately precise about what that proves and what it does not: an answering MX record proves the domain receives mail; it does not prove a specific mailbox exists or that a person reads it — catch-all domains make even a successful mailbox probe weaker than it sounds. So the address itself carries a grade (A documented / B corroborated / C single-source / D inferred / U ungraded) and a receipt_id pointing at the source document the address was extracted from, and a value we cannot evidence comes back as an honest empty with a denominator, not a badge. Verification of the pipe, provenance of the claim, and a date on both — that combination is the cell nobody in the ~190-firm census occupies.</p>
+<p>The stakes are concrete. The vendor whose accuracy page self-contradicts had ~559,908 accounts indexed by Have I Been Pwned after the January 2026 ShinyHunters exfiltration (company-confirmed to SecurityWeek, 2026-01-26) — the &ldquo;verified&rdquo; contact layer itself leaked. A badge that can neither prove its check nor protect its store is doing marketing work, not verification work.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>LeadOcean 392.8M-row status scan (44.7% work / 100% personal supplier-asserted), pattern-guessed emails admission, no-bounce-refund, status enum + batch dates — authenticated API lane + public docs; Moria Vault teardown receipts, December 2026 (batch date 2026-09-21).</li>
+<li>Apollo &ldquo;97% / 7-step&rdquo; claim vs 85–90% US / 50–70% rest measured spread — vendor page + independent teardown via Moria Vault teardown receipts, December 2026.</li>
+<li>Cognism Diamond phone-bank claim, no per-number receipts — docs.cognism.com harvest; Moria Vault teardown receipts, December 2026.</li>
+<li>Crunchbase self-website-as-source + accuracy-page contradiction — Moria Vault teardown receipts, December 2026.</li>
+<li>Crunchbase January 2026 breach (SecurityWeek confirmation 2026-01-26; HIBP 559,908 accounts) — Moria Vault teardown receipts, December 2026.</li>
+<li>Our grading scheme and MX/domain-verified email rule — <a href="../evidence.html">evidence.html</a>, <a href="../docs.html">docs.html</a>.</li>
+</ul>
+
+<div class="cta">
+<span class="cta-t">See the grade, the source, and the date on every row:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../evidence.html">Evidence model</a>
+<a href="../status.html">Coverage + gaps</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

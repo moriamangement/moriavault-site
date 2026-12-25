@@ -32,6 +32,12 @@
 - [Who owns a private company](https://moriavault.com/learn/who-owns-a-private-company.html): the evidence ladder — Form D, 13F, ADV, registries, property/kin trails
 - [Verify an accredited investor](https://moriavault.com/learn/verify-accredited-investor.html): 506(b)/506(c), safe-harbor methods, Form D signatory evidence, honest limits
 - [13F vs cap table](https://moriavault.com/learn/13f-vs-cap-table.html): 13F mechanics, blind spots, holder concentration
+- [Form D anatomy](https://moriavault.com/learn/form-d-anatomy.html): $2.29T in Form D raises, 5,216 issuers, the leaderboard nobody publishes
+- [The 190-firm census](https://moriavault.com/learn/data-vendor-resale-census.html): what data vendors actually resell — rented spines, leaked field prefixes, "Secret Provider"
+- [Credit opacity](https://moriavault.com/learn/credit-opacity.html): what a pull actually costs at Apollo, Clay, and LeadOcean — cited to vendor docs + Wayback diffs
+- [Verified means different things](https://moriavault.com/learn/verified-means-different-things.html): supplier-asserted vs MX-verified — the 392.8M-row status scan
+- [The price ladder of deal intelligence, 2026](https://moriavault.com/learn/price-ladder-2026.html): $49 seats to $50–100K/mo, every rung cited to a filed contract or audited filing
+- [Entity resolution: the crown jewel every vendor hides](https://moriavault.com/learn/entity-resolution-crown-jewel.html): merge/split adjudication — Sayari, Clay, LeadOcean receipts vs graded joins
 
 ## Compare (incumbent comparisons, every price cited)
 - [Compare hub](https://moriavault.com/compare/): real prices from filed contracts + provenance grades + where each incumbent's evidence stops

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 190-Firm Census: What Data Vendors Actually Resell — Moria Vault</title>
+<meta name="description" content="We graded ~190 data vendors' machine surfaces and mined their own artifacts. The recurring finding: most &ldquo;proprietary databases&rdquo; are rented spines. Kruncher&rsquo;s 20+ APIs, Crunchbase&rsquo;s field prefixes, LeadOcean&rsquo;s &ldquo;names never leave the API,&rdquo; Apollo&rsquo;s waterfall — all cited.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="credit-opacity.html">
+<link rel="prefetch" href="verified-means-different-things.html">
+<script type="speculationrules">{"prefetch":[{"urls":["credit-opacity.html","verified-means-different-things.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Market structure / provenance</span>
+<h1>The 190-firm census: what data vendors actually resell</h1>
+<p class="meta">2026-12-25 · ~9 min read · rented spines, leaked field names, &ldquo;Secret Provider&rdquo;</p>
+
+<p>Ask a B2B data vendor where its records come from and you will get a marketing sentence: &ldquo;our proprietary database,&rdquo; &ldquo;20+ sources,&rdquo; &ldquo;AI-powered enrichment.&rdquo; Ask the machine and it sometimes tells the truth. Over ten waves of teardowns — roughly 190 firms graded, of which about 35 got a full documented dissection — we mined public artifacts (OpenAPI specs, JS bundles, certificate logs, SDK source, pricing pages, procurement records) instead of press releases. The recurring finding is not that vendors lie. It is that the industry&rsquo;s &ldquo;proprietary&rdquo; layer is, more often than not, a rented spine: someone else&rsquo;s API, rebranded, with the supplier&rsquo;s name removed.</p>
+
+<h2>How the census worked</h2>
+<p>Waves 6–9 fetched each firm&rsquo;s machine surface and graded it: 56 firms exposed a real product-JS surface, 39 were thick marketing, 15 were shells, and 64 came back empty because the fetch was blocked — empty means &ldquo;we could not see,&rdquo; not &ldquo;there is nothing.&rdquo; One structural fact held across all 174 fetchable firms: zero shipped sourcemaps. The business logic lives server-side, so the honest evidence of what a vendor runs on comes from what leaks anyway — field names, environment-variable registries, SDK types, and the vendor&rsquo;s own documentation.</p>
+<p class="note">Rule we derived from the graveyard side of the same corpus: a rented spine is revocable margin. Every dependency you do not own can be repriced, restricted, or switched off by someone else — and when the provider is also your competitor&rsquo;s parent company, it can be withdrawn as a weapon.</p>
+
+<h2>The rented spine, four receipts</h2>
+<h3>Kruncher: 20+ premium APIs behind a deal-graph product</h3>
+<p>Kruncher sells private-market deal intelligence at a reported $50–100K/month anchor and markets &ldquo;20+ premium sources, 600+ signals.&rdquo; The wave-8 bundle mine (October 2026) found a connector registry with 61 leaked environment-variable entries and a source list naming PitchBook, LinkedIn, Databricks, Affinity, DealCloud, and Preqin — the rented spine, visible in the product&rsquo;s own wiring. Their December 2025 pricing page still leads with the 20+ premium-sources claim. To be fair: Kruncher&rsquo;s source-traceability marketing (a timestamp and a document, filing, or URL behind every data point) is the closest any firm in the cohort came to our framing — the gap is that the traceability terminates at a pointer into a rented database, not at a filed document we hold.</p>
+<h3>Crunchbase: the field names confess</h3>
+<p>Crunchbase&rsquo;s Organizations contract carries fields prefixed <code>bombora_</code> (intent), <code>semrush_</code> (traffic), <code>privco_</code> (valuations), <code>aberdeen_</code>, <code>apptopia_</code>, <code>builtwith_</code>, <code>siftery_</code>, <code>ipqwery_</code>. The &ldquo;Insights&rdquo; tier is resold third-party data under Crunchbase branding — leaked by the schema itself, harvested free from their public MCP-skills repo (December 2026). The same teardown found their accuracy page contradicting itself on the same page (14.2% vs 1.6% contributor figures), and their &ldquo;verification&rdquo; accepts a company&rsquo;s own website as an independent source.</p>
+<h3>LeadOcean: &ldquo;supplier names never leave the API&rdquo;</h3>
+<p>A solo bootstrapped vendor marketing &ldquo;X-Source names which dataset answered&rdquo; — while its own limits doc says <code>X-Source = leadocean</code> and supplier names never leave the API. Live API receipts from December 2026: every record&rsquo;s <code>meta.sources</code> array contains exactly one value, <code>['leadocean']</code>. No per-field attribution exists to audit. In fairness: LeadOcean&rsquo;s free daily-recomputed coverage page with exact counts is the best public coverage ledger in the cohort, and their blog tells buyers to &ldquo;run your own 300-contact test&rdquo; — the right instinct, applied to a spine they do not name.</p>
+<h3>Apollo: the waterfall is the product</h3>
+<p>Apollo&rsquo;s own sourcing page describes three streams: a contributor network of 2M+ connected inboxes, third-party data providers, and public web crawling — and its enrichment runs a provider waterfall whose credit docs admit a single contact can cost &ldquo;20+&rdquo; credits against an advertised 1–4 (December 2026 docs harvest). The waterfall pattern is the industry&rsquo;s open secret: Clay orchestrates 150–200 rented providers and states plainly it owns no database — &ldquo;a pipe, not a product&rdquo; is how its own docs get characterized; we would add that a pipe is a legitimate product, just not a proprietary dataset.</p>
+
+<h2>The one vendor that prints the receipt — and redacts it</h2>
+<p>BetterContact, an EU waterfall provider, is the only firm in the census whose API returns per-contact source attribution: a <code>contact_email_address_provider</code> field naming the vendor that found the email. The catch, in their own docs: &ldquo;Vendors under NDA are reported as <code>Secret Provider</code>.&rdquo; That string is the whole industry in two words — the provenance exists, and the commercial layer redacts it. An evidence ledger has no reason to hide behind that NDA, because its answer to &ldquo;where did this come from&rdquo; is a document, not a vendor contract.</p>
+<table>
+<tr><th>Vendor</th><th>What the machine shows</th><th>Receipt type</th></tr>
+<tr><td>Kruncher</td><td>Connector registry naming PitchBook, Preqin, DealCloud, Affinity; &ldquo;20+ premium sources&rdquo;</td><td>Leaked env-var registry + marketing claim</td></tr>
+<tr><td>Crunchbase</td><td><code>bombora_</code>, <code>semrush_</code>, <code>privco_</code> field prefixes in the public schema</td><td>Published API contract</td></tr>
+<tr><td>LeadOcean</td><td><code>meta.sources = ['leadocean']</code>; limits doc: supplier names never leave the API</td><td>Live API response, Dec 2026</td></tr>
+<tr><td>Apollo</td><td>Docs: contributor network + third-party providers + crawling; waterfall credits 1–4 &ldquo;may be 20+&rdquo;</td><td>Vendor&rsquo;s own documentation</td></tr>
+<tr><td>BetterContact</td><td>Per-contact provider field; NDA vendors printed as &ldquo;Secret Provider&rdquo;</td><td>Public OpenAPI + docs</td></tr>
+<tr><td>Krabat</td><td>Privacy policy: &ldquo;third-party data providers&rdquo; (unnamed) behind a 478M-contact claim</td><td>Vendor&rsquo;s own legal text</td></tr>
+</table>
+
+<h2>What we do instead</h2>
+<p>Moria Vault serves from owned bytes: source-direct SEC filings, county records, and public bulk corpora held on disk — 510,677,371 deduplicated persons and 8,360,945 companies as of 2026-12-25, with a grade, a source document, an evidence URL, a verified_at date, and a receipt_id on every returned row. There is no rented dependency in the serving path to hide, so there is no <code>Secret Provider</code> field to redact: the provider column is a filing accession number. That is also why we can price per pull ($0.10–$5.00, cache hits free) instead of per seat — a reseller&rsquo;s unit cost is someone else&rsquo;s contract; ours is our own disk.</p>
+<p class="note">Honesty clause: raw record count is not the claim here. LeadOcean&rsquo;s 1.26B people is a bigger number than ours and mostly a different class of record — consumer-scale aggregation, 77% of its US companies one-to-ten staff. The census finding is about provenance depth, not row counts: who can answer &ldquo;show me the document&rdquo; without a vendor call.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Wave-7 census grading (174 firms: 56 PRODUCT-JS / 39 THICK-MARKETING / 15 SHELL / 64 fetch-blocked) and the zero-sourcemap finding — Moria Vault teardown receipts, October 2026.</li>
+<li>Kruncher connector-registry leak (61 env vars) and source list — Moria Vault teardown receipts, October 2026; &ldquo;20+ premium sources&rdquo; and source-traceability claims from kruncher.ai/pricing, checked December 2026.</li>
+<li>Crunchbase field prefixes and accuracy-page contradiction — Moria Vault teardown receipts, December 2026.</li>
+<li>LeadOcean <code>meta.sources</code>, limits doc, and live coverage figures — Moria Vault teardown receipts, December 2026.</li>
+<li>Apollo sourcing streams and credit docs — Moria Vault teardown receipts, December 2026.</li>
+<li>BetterContact <code>contact_email_address_provider</code> / &ldquo;Secret Provider&rdquo; — Moria Vault teardown receipts, December 2026.</li>
+<li>Krabat 478M claim and privacy-policy sourcing — Moria Vault teardown receipts, November 2026.</li>
+<li>Our census (510,677,371 persons / 8,360,945 companies, as of 2026-12-25) — <a href="../status.html">status.html</a>.</li>
+</ul>
+
+<div class="cta">
+<span class="cta-t">See the document behind every number:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../evidence.html">Evidence model</a>
+<a href="../pricing.html">Per-pull pricing</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>

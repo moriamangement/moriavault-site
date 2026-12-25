@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit opacity: what a pull actually costs at Apollo, Clay, and LeadOcean — Moria Vault</title>
+<meta name="description" content="Credit systems hide unit prices. Apollo&rsquo;s own docs admit a 1–4 credit waterfall &ldquo;may result in 20+&rdquo;; 42% of Clay&rsquo;s negative reviews cite credit burn; LeadOcean cut its Solo plan pace ~4× at the same $97. Every number dated and cited.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0d10'/><rect x='1' y='1' width='30' height='30' fill='none' stroke='%23d9a441' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23d9a441' text-anchor='middle'>M</text></svg>">
+<link rel="prefetch" href="verified-means-different-things.html">
+<link rel="prefetch" href="price-ladder-2026.html">
+<script type="speculationrules">{"prefetch":[{"urls":["verified-means-different-things.html","price-ladder-2026.html"],"eagerness":"moderate"}]}</script>
+<style>
+:root{color-scheme:dark light}
+body{font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem;color:#e8e6e1;background:#0d0f12}
+h1{font-size:1.6rem;letter-spacing:.01em;margin:0 0 .25rem;line-height:1.3}
+h2{font-size:1.05rem;margin:2rem 0 .5rem;color:#c9a86a;text-transform:uppercase;letter-spacing:.08em}
+h3{font-size:1rem;margin:1.3rem 0 .35rem}
+p,li{color:#d5d3ce}
+p{margin:.6rem 0}
+ul,ol{margin:.6rem 0;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:#c9a86a}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#161a1f;border:1px solid #2a2f36;border-radius:6px;padding:.9rem 1rem;overflow-x:auto}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2f36;border-radius:99px;padding:.15rem .6rem;color:#9aa0a8;margin-bottom:1rem}
+.crumb{font-size:.85rem;color:#9aa0a8;margin-bottom:1.2rem}
+.crumb a{color:#9aa0a8}
+.crumb a:hover{color:#c9a86a}
+.meta{color:#9aa0a8;font-size:.85rem;margin:.2rem 0 1.6rem}
+.note{border-left:3px solid #c9a86a;padding:.4rem .9rem;background:#161a1f;color:#b9b6ae;font-size:.9rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #2a2f36;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{color:#c9a86a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:2.5rem 0 1rem;padding:1.1rem 1.2rem;border:1px solid #2a2f36;border-radius:8px;background:#161a1f}
+.cta .cta-t{font-size:.9rem;color:#b9b6ae;margin-right:.4rem}
+.cta a{border:1px solid #c9a86a;border-radius:6px;padding:.45rem .9rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.cta a.primary{background:#c9a86a;color:#14161a;font-weight:600}
+.cta a:hover{filter:brightness(1.1)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #2a2f36;color:#9aa0a8;font-size:.85rem}
+footer a{color:#9aa0a8}
+@media(prefers-color-scheme:light){body{background:#faf9f6;color:#1c1e22}p,li{color:#33363c}pre,.note,.cta{background:#f0eee9;border-color:#d8d4cc}.note{color:#5a5d63}.cta .cta-t{color:#5a5d63}th{color:#8a6d3b}td,th{border-color:#d8d4cc}.meta,.crumb,.badge,footer{color:#5a5d63}.crumb a,footer a{color:#5a5d63}.cta a.primary{color:#14161a}}
+</style>
+</head>
+<body>
+<nav class="crumb"><a href="../index.html">Moria Vault</a> / <a href="index.html">Learn</a></nav>
+<span class="badge">Pricing mechanics / GTM data</span>
+<h1>Credit opacity: what a pull actually costs at Apollo, Clay, and LeadOcean</h1>
+<p class="meta">2026-12-25 · ~8 min read · waterfall math, shrinkflation, pay-for-wrong-data</p>
+
+<p>Credits are a pricing unit that hides unit prices. A seat plan tells you what you pay; a credit plan tells you what you pay <em>per action</em> — and the action is where the surprises live. We harvested the machine-readable surfaces of the GTM data cohort (vendor docs, live API responses, Wayback snapshots of pricing pages) and the arithmetic that came back is worth publishing, because every number below is dated, cited, and in most cases taken from the vendor&rsquo;s own documentation.</p>
+
+<h2>Apollo: the admission is in their own docs</h2>
+<p>Apollo&rsquo;s API pricing doc (harvested 2026-11-17) states the unit economics plainly: 1 email reveal = 1 credit, 1 phone = 8 credits, people enrichment 1–9 credits. Then the waterfall clause: an email waterfall &ldquo;typically&rdquo; costs 1–4 credits but &ldquo;may result in 20+&rdquo;; a phone waterfall 8–25, &ldquo;45+ possible.&rdquo; Two more mechanics from the same harvest: email validation charges up to 1 credit <em>whatever the verdict</em> — you pay for the &ldquo;invalid&rdquo; — and a repeat check on the same contact within 30 days is still charged. Credits never roll over. The vendor&rsquo;s own documentation admitting that an advertised 1–4 can land as 20+ is the cleanest definition of credit opacity we found in the cohort: the price of a pull is not knowable before the pull.</p>
+<p class="note">For scale: Apollo&rsquo;s Basic seat is $49/month billed annually (30,000 credits/yr). If waterfalls run 20+ instead of 1–4, the same subscription buys a fifth to a quarter of the expected contacts — with no line item that says so.</p>
+
+<h2>Clay: pay-for-wrong-data, quantified by the reviewers</h2>
+<p>Clay runs two meters — Actions (orchestration, 1 per enrichment run) and Data Credits (provider calls, from $0.05) — and a fully enriched record lands around 6–20 Data Credits (docs harvest). Clay&rsquo;s pricing page states the good rule: &ldquo;If an enrichment returns no result, you&rsquo;re not charged.&rdquo; The gap is between <em>no result</em> and <em>wrong result</em>: a value that returns but fails validation still bills before you discover it. The consequence shows up in review mining — 42% of Clay&rsquo;s negative reviews cite credit burn (third-party review aggregation, teardown harvest). Plans run Free $0 / Launch $185 / Growth $495 monthly, with top-ups at roughly a 30% premium over plan rates.</p>
+<p>What Clay does well, said plainly: the run modal shows a cost estimate before you fire (rows remaining × estimated credits), the waterfall column makes per-provider hit/miss visible per row, and the no-charge-on-miss rule is the right default. Those three affordances are the parts of credit pricing worth keeping — the opacity is what happens in the gap between estimate and actual, which no echo column resolves.</p>
+
+<h2>LeadOcean: flat fees, and the shrinkflation receipt</h2>
+<p>LeadOcean sells no credits — it sells &ldquo;pace.&rdquo; Same data and features on every plan; the price buys speed: Free $0 / Solo $97 / Creators $247 / Agency $497 / Platform $1,997 per month (pricing page, December 2026). That looks like the honest end of the spectrum until you diff the plan pages across time. Wayback snapshots (teardown, December 2026) show the Solo plan&rsquo;s search pace cut roughly 4× — from 100K/5h and 500K/week to 25K/5h and 150K/week — between October 30 and December 8, at the same $97. No changelog entry, no announcement: the same price now buys a quarter of the throughput. A second live receipt from the authenticated lane: free-plan phone numbers come back masked (<code>+194****0571</code>) with no documentation saying so, while emails reveal fully.</p>
+<p>LeadOcean&rsquo;s metering core is genuinely sound — every returned row costs exactly 1 record, counts and coverage pages are free, not-found costs nothing, and there is no bulk-dump door. The finding here is not &ldquo;hidden credits&rdquo; but &ldquo;hidden pace cuts&rdquo;: with a flat fee, the vendor can shrink what the fee buys without ever touching the number on the pricing page.</p>
+
+<h2>The rest of the lane, in one table</h2>
+<table>
+<tr><th>Vendor</th><th>Opacity mechanic</th><th>Receipt</th></tr>
+<tr><td>Apollo</td><td>Waterfall 1–4 credits &ldquo;may be 20+&rdquo;; pay-per-validation-regardless-of-verdict; repeat checks within 30 days re-charged</td><td>docs.apollo.io api-pricing, Nov 2026</td></tr>
+<tr><td>Clay</td><td>Wrong-but-returned values bill before rejection; top-ups ~30% premium; 42% of negative reviews cite credit burn</td><td>clay.com/pricing + review mining, 2026</td></tr>
+<tr><td>LeadOcean</td><td>Solo pace cut ≈4× at same $97 (Oct 30 → Dec 8); free-plan phones masked, undocumented</td><td>Wayback diff + live API, Dec 2026</td></tr>
+<tr><td>ContactOut</td><td>1 search credit charged even on a miss; &ldquo;unlimited&rdquo; = 2,000 emails + 1,000 phones/mo caps buried in ToS clause 10</td><td>pricing/ToS harvest, Dec 2026</td></tr>
+<tr><td>Ocean.io</td><td>Marketing price ≠ in-app checkout: advertised $79 tier vs minimum 48K credits ($0.046/credit), default basket $8,280/yr</td><td>Live checkout probe, Dec 2026</td></tr>
+<tr><td>Coresignal</td><td>email_enrich billed 20 credits live vs 10 documented in README + docs page</td><td>Docs-vs-server diff, Dec 2026</td></tr>
+</table>
+<p>And the counter-examples, because the teardowns record them: <b>Cognism</b> bills revealed-once-free-thereafter (dedupe-aware, better than Apollo&rsquo;s repeat charge); <b>BetterContact</b> charges only on valid results and rolls credits over; <b>Crunchbase</b> publishes the cohort&rsquo;s cleanest metering spec — 10 data tokens per non-empty field, deterministic before the call. Opacity is a choice, not an inevitability of metering.</p>
+
+<h2>What we ship instead</h2>
+<p>Moria Vault prices per pull in dollars, fixed and published: $0.10 a search, $0.15 a verified contact, $0.50 a people pull, $1.00 an accredited-investor page, $2.00 a full company page, $5.00 a bulk index pull — cache hits free, charged only when a verified value comes back, and every response echoes <code>credits_charged</code> so the bill is visible in the same payload as the data. No waterfall can surprise you because there is no waterfall: the answer either carries a receipt or it comes back an honest empty with a denominator. Keys are self-serve; there is no seat, no pace window to shrink, and no top-up premium.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Apollo credit table (1–4 &ldquo;may result in 20+,&rdquo; 8–25 &ldquo;45+ possible,&rdquo; validation-charge, 30-day re-charge) — docs.apollo.io/docs/api-pricing.md, harvested November 2026; Moria Vault teardown receipts, December 2026.</li>
+<li>Clay two-meter economy, 6–20 credits/record, no-charge-on-miss, ~30% top-up premium, 42% credit-burn share of negative reviews — clay.com/pricing + university.clay.com + third-party review aggregation; Moria Vault teardown receipts, October 2026.</li>
+<li>LeadOcean plan ladder, Solo pace diff (100K/5h,500K/wk → 25K/5h,150K/wk at same $97, Oct 30 → Dec 8), masked free-plan phones — Wayback snapshots + authenticated API lane; Moria Vault teardown receipts, December 2026.</li>
+<li>ContactOut miss-billing and ToS clause 10 caps; Ocean.io checkout probe; Coresignal 10-vs-20 credit drift — Moria Vault teardown receipts, December 2026.</li>
+<li>Cognism dedupe-aware billing, BetterContact pay-on-valid + rollover, Crunchbase 10-tokens-per-field spec — Moria Vault teardown receipts, December 2026.</li>
+<li>Our per-pull rates and metering echo — <a href="../pricing.html">pricing.html</a>, <a href="../docs.html">docs.html</a>.</li>
+</ul>
+
+<div class="cta">
+<span class="cta-t">Fixed per-pull prices, echoed in every response:</span>
+<a class="primary" href="../probe.html">Free probe — no card</a>
+<a href="../pricing.html">Pricing</a>
+<a href="../docs.html">API contract</a>
+</div>
+
+<footer>© 2026 Moria Vault · <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></footer>
+</body>
+</html>
