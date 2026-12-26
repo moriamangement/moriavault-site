@@ -3,7 +3,7 @@
   "info": {
     "title": "Moria Vault Evidence API",
     "version": "0.1.1-preview",
-    "description": "Per-pull evidence API. Every value returns with grade, source, evidence_url, verified_at, receipt_id. Charged only on verified value; cache hits free; credits_charged echoed on every response. Preview endpoint live \u2014 keys by request (hello@moriavault.com). This spec is the contract. All keys are rate-limited to 60 req/min (429). Charged only on verified value; cache hits free. Agent interface: MCP server available (stdio + streamable-HTTP) \u2014 see docs page 'For agents'.",
+    "description": "Per-pull evidence API. Every value returns with grade, source, evidence_url, verified_at, receipt_id. Charged only on verified value; cache hits free; credits_charged echoed on every response. Preview endpoint live \u2014 keys by request (hello@moriavault.com). This spec is the contract. All keys are rate-limited to 60 req/min (429). Charged only on verified value; cache hits free. Agent interface: MCP server available (stdio + streamable-HTTP) \u2014 see docs page 'For agents'. Bitemporal as_of replay live on people/person/dossier/holders/judge/contacts.",
     "contact": {
       "email": "hello@moriavault.com"
     },
@@ -24,7 +24,7 @@
       "description": "permanent (pending DNS)"
     },
     {
-      "url": "https://brfwgc-ip-90-201-48-201.tunnelmole.net/v1",
+      "url": "https://zealand-postings-excited-hotels.trycloudflare.com/v1",
       "description": "live preview \u2014 ephemeral host"
     }
   ],
@@ -46,6 +46,16 @@
               "type": "string"
             },
             "description": "Company name or domain"
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           }
         ],
         "responses": {
@@ -93,6 +103,16 @@
               "default": 50,
               "maximum": 500
             }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           }
         ],
         "responses": {
@@ -113,6 +133,16 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
             }
           }
         ],
@@ -136,6 +166,16 @@
               "type": "string"
             },
             "description": "Person name, e.g. 'joshua kushner'"
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           }
         ],
         "description": "One name fans out across seven indexed rails: registry (325M), public-records with DOB (167M), voter rolls (132.7M, name-matched), professional profiles (9.2M), SEC IAPD advisers (445K), FAA aircraft registry (317K), accredited Form D investors (732K). Per-rail receipts and grades; unavailable rails degrade to temporarily_unavailable. 0.50 credits per verified pull; misses and cache hits are free.",
@@ -198,7 +238,19 @@
           "200": {
             "description": "Grade + matched documents + receipt"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ]
       }
     },
     "/screen": {
@@ -428,6 +480,49 @@
         "responses": {
           "200": {
             "description": "Full leaderboard + totals + receipt"
+          }
+        }
+      }
+    },
+    "/person/{id}/contacts": {
+      "get": {
+        "summary": "Contact bundle (emails/phones) for a person id, graded + as-of dated",
+        "description": "Graded contacts with source + verified_at per value. verify=1 runs live SMTP/MX verification (+$0.10). as_of replays the contact set to a past knowledge date.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "verify",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "description": "Bitemporal replay: return only rows whose knowledge date (as_of/acquired_at) is <= this ISO date. Response gains as_of_view + as_of_receipt. Routes without history columns answer 400 when as_of is requested.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contact rows, each receipt-shaped"
           }
         }
       }

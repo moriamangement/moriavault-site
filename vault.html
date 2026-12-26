@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moria Vault — Sovereign Evidence Intelligence</title>
+<meta name="description" content="Moria Vault is a sovereign evidence-intelligence platform: a graded, replayable ledger over 510,677,371 people and 8,360,945 companies. Every claim names its document; every absence carries its denominator. Owned bytes, not a rented API.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:title" content="Moria Vault — Proof, not claims.">
+<meta property="og:description" content="A trusted gate to identity. Per-pull forensic evidence API + MCP over an owned 375GB corpus. Every claim names its document.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090b'/%3E%3Cpolygon points='16,3 18.8,13.2 29,16 18.8,18.8 16,29 13.2,18.8 3,16 13.2,13.2' fill='%23d9a441'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Moria Vault","slogan":"A trusted gate to identity","email":"hello@moriavault.com","description":"Sovereign evidence-intelligence platform: a graded, replayable ledger over people and companies."}
+</script>
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  --bg:#08090b;
+  --bg-raise:#0c0d10;
+  --ink:#e8e8e6;
+  --mut:#9a9a96;
+  --faint:#6f6f6b;
+  --gold:#d9a441;
+  --gold-dim:rgba(217,164,65,.5);
+  --line:rgba(232,232,230,.09);
+  --line-2:rgba(232,232,230,.16);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bar:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(217,164,65,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em}
+p{margin:0}
+.num,.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.eyebrow{
+  font:500 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;
+  color:var(--mut);
+}
+.gold{color:var(--gold)}
+section{scroll-margin-top:calc(var(--bar) + 18px)}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--bg-raise);color:var(--ink);padding:10px 16px;z-index:200;border:1px solid var(--line-2)}
+.skip:focus{left:12px;top:12px}
+
+/* ============================ MASTHEAD ============================ */
+.masthead{
+  position:sticky;top:0;z-index:100;height:var(--bar);
+  display:flex;align-items:center;
+  background:rgba(8,9,11,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.masthead .wrap{display:flex;align-items:center;gap:28px;width:min(1240px,94vw)}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand svg{width:21px;height:26px;color:var(--ink);display:block}
+.brand .star-sm{color:var(--gold);fill:rgba(217,164,65,.22)}
+.wordmark{font:700 14px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font:400 13px/1 var(--sans);letter-spacing:.04em;color:var(--mut);transition:color .12s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.cta-quiet{
+  font:500 12.5px/1 var(--sans);letter-spacing:.06em;color:var(--ink);
+  padding:9px 16px;border:1px solid var(--gold-dim);border-radius:2px;
+  transition:border-color .12s var(--ease),background-color .12s var(--ease);white-space:nowrap;
+}
+.cta-quiet:hover{border-color:var(--gold);background:rgba(217,164,65,.07)}
+@media(max-width:760px){.nav{display:none}.masthead .wrap{gap:16px}}
+
+/* ============================ HERO ============================ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:calc(var(--bar) + 40px) 20px 96px}
+.hero-mark{position:relative;width:min(300px,64vw);margin-bottom:38px}
+.hero-glow{
+  position:absolute;left:50%;top:52.7%;width:150%;aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(217,164,65,.16) 0%,rgba(217,164,65,.05) 34%,transparent 62%);
+  opacity:.8;transition:opacity .42s var(--ease),transform .42s var(--ease);
+  animation:breathe 7.5s ease-in-out infinite;
+}
+.gate{position:relative;width:100%;height:auto;display:block;color:#d3d7d3;overflow:visible}
+.gate .leaf{transition:transform .42s var(--ease),opacity .42s var(--ease)}
+.gate .star{color:#f5cd75;fill:#f5cd75;filter:drop-shadow(0 0 3px rgba(245,205,117,.95)) drop-shadow(0 0 16px rgba(217,164,65,.55));transform-box:view-box;transform-origin:150px 196px;transition:transform .42s var(--ease)}
+.hero.is-open .leaf-l{transform:translateX(-48px);opacity:0}
+.hero.is-open .leaf-r{transform:translateX(48px);opacity:0}
+.hero.is-open .star{transform:scale(1.06)}
+.hero.is-open .hero-glow{opacity:1;transform:translate(-50%,-50%) scale(1.14);animation:none}
+.hero .eyebrow{margin-bottom:22px}
+.hero h1{
+  font-size:clamp(2.9rem,7.4vw,5.6rem);font-weight:500;line-height:1.04;
+  letter-spacing:-.035em;max-width:16ch;
+}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.hero-sub{margin:26px auto 0;max-width:46ch;color:var(--mut);font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.65}
+.hero-sub b{color:var(--ink);font-weight:450}
+.hero-cta{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.btn-primary{
+  font:500 14px/1 var(--sans);letter-spacing:.04em;color:#0b0c07;
+  background:var(--gold);padding:15px 28px;border-radius:2px;border:1px solid var(--gold);
+  transition:transform .12s var(--ease),background-color .12s var(--ease),box-shadow .12s var(--ease);cursor:pointer;
+}
+.btn-primary:hover{background:#e9b453;transform:translateY(-1px);box-shadow:0 0 18px rgba(217,164,65,.25)}
+.btn-primary:active{transform:translateY(0);box-shadow:none}
+.btn-ghost{
+  font:400 14px/1 var(--sans);letter-spacing:.03em;color:var(--mut);
+  padding:15px 6px;border-bottom:1px solid transparent;transition:color .12s var(--ease),border-color .12s var(--ease);
+}
+.btn-ghost:hover{color:var(--ink);border-color:var(--gold-dim)}
+.hero-count{
+  margin-top:52px;font:400 13px/1.5 var(--mono);color:var(--faint);
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+.hero-count b{font-weight:400;color:var(--mut)}
+.hero-count .sep{color:var(--line-2);padding:0 10px}
+@media(max-width:560px){.hero-count{font-size:11.5px}.hero-count .sep{padding:0 6px}}
+
+/* ============================ SECTION HEADERS ============================ */
+.sec{padding:118px 0}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head .eyebrow{display:block;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:300;line-height:1.1;letter-spacing:-.025em}
+.sec-head p{margin-top:18px;color:var(--mut);font-size:1.05rem;line-height:1.65;max-width:56ch}
+.hairline{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============================ ONTOLOGY GRAPH ============================ */
+.graph-grid{display:grid;grid-template-columns:1fr 340px;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg-raise)}
+.graph-stage,.readout{min-width:0}
+.graph-stage{position:relative;aspect-ratio:1000/600;background:radial-gradient(120% 120% at 50% 40%,#0b0c0f 0%,#08090b 70%)}
+.graph-svg{width:100%;height:100%;display:block}
+.graph-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center}
+.graph-fallback p{max-width:46ch;color:var(--mut);font-size:.98rem;line-height:1.7}
+.stage.is-rendered .graph-fallback{display:none}
+.dust-silver{fill:rgba(232,232,230,.10)}
+.dust-gold{fill:rgba(217,164,65,.16)}
+.dust{animation:breathe 9s ease-in-out infinite}
+.edge{fill:none;stroke-width:1.2;transition:opacity .12s var(--ease),stroke-width .12s var(--ease)}
+.edge-filed{stroke:var(--gold-dim)}
+.edge-inferred{stroke:rgba(232,232,230,.5);stroke-dasharray:6 4;stroke-width:1.4}
+.has-sel .edge{opacity:.45}
+.has-sel .edge.on{opacity:1;stroke-width:1.7}
+.node{cursor:pointer;transition:opacity .12s var(--ease)}
+.node:focus{outline:none}
+.has-sel .node{opacity:.62}
+.has-sel .node.sel,.has-sel .node.nb{opacity:1}
+.ring{fill:var(--bg);stroke:rgba(232,232,230,.7);stroke-width:1.4;transition:stroke .12s var(--ease),stroke-width .12s var(--ease)}
+.node-manager .ring{stroke:rgba(232,232,230,.5)}
+.ring-center{stroke:var(--gold);stroke-width:1.6}
+.node.sel .ring,.node:focus-visible .ring{stroke:var(--gold);stroke-width:2}
+.dot{fill:rgba(232,232,230,.85)}
+.halo{fill:rgba(217,164,65,.07);animation:pulse 7s ease-in-out infinite}
+.label{font:500 12px/1 var(--sans);fill:var(--mut);letter-spacing:.02em;pointer-events:none}
+.label-company{fill:var(--ink);font-weight:600}
+.node.sel .label{fill:var(--ink)}
+.stage:not(.is-live) .halo,.stage:not(.is-live) .dust{animation-play-state:paused}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
+/* readout */
+.readout{border-left:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;background:var(--bg)}
+.readout .eyebrow{margin-bottom:20px}
+.ro-name{font:500 1.15rem/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+.ro-type{color:var(--mut);font-size:.82rem;margin-bottom:24px}
+.ro-rows{display:flex;flex-direction:column;gap:0;margin-top:auto}
+.ro-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.ro-row dt{font:500 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.ro-row dd{margin:0;font:400 13px/1.4 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.ro-row dd.grade{color:var(--gold)}
+.ro-note{margin-top:20px;font-size:.74rem;color:var(--faint);line-height:1.5}
+.legend{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--mut)}
+.legend i{width:26px;height:0;display:inline-block;border-top:1.6px solid var(--gold-dim)}
+.legend i.dash{border-top:1.6px dashed rgba(232,232,230,.4)}
+@media(max-width:860px){
+  .graph-grid{grid-template-columns:1fr}
+  .readout{border-left:0;border-top:1px solid var(--line)}
+  .ro-rows{margin-top:20px}
+}
+
+/* ============================ SYSTEMS ============================ */
+.systems{border-top:1px solid var(--line)}
+.sys-row{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:46px 0;border-bottom:1px solid var(--line);align-items:start}
+.sys-num{font:300 2.6rem/1 var(--sans);letter-spacing:-.02em;color:var(--faint);font-variant-numeric:tabular-nums}
+.sys-num b{font-weight:300;color:var(--gold)}
+.sys-body{display:flex;gap:22px;align-items:flex-start}
+.sys-icon{flex:0 0 auto;width:30px;height:30px;color:var(--mut);margin-top:3px}
+.sys-icon svg{width:100%;height:100%;display:block}
+.sys-text h3{font:500 1.22rem/1.2 var(--sans);letter-spacing:.02em;text-transform:uppercase;margin-bottom:10px}
+.sys-text p{color:var(--mut);font-size:1rem;line-height:1.6;max-width:60ch}
+@media(max-width:680px){.sys-row{grid-template-columns:1fr;gap:14px}.sys-num{font-size:2rem}}
+
+/* ============================ RECEIPT ============================ */
+.receipt-sec{background:var(--bg-raise);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.receipt{border:1px solid var(--line-2);border-radius:3px;background:var(--bg);padding:44px 46px;max-width:820px}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.rc-id{font:400 12px/1 var(--mono);color:var(--mut);letter-spacing:.04em}
+.rc-tag{font:500 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);padding:6px 10px;border-radius:2px}
+.rc-claim{font:400 1.32rem/1.5 var(--sans);letter-spacing:-.01em;max-width:60ch;margin-bottom:34px}
+.rc-claim b{font-weight:500;color:var(--ink)}
+.rc-grid{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:start}
+.rc-fields{display:flex;flex-direction:column}
+.rc-field{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.rc-field dt{font:500 10px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.rc-field dd{margin:0;font:400 12.5px/1.6 var(--mono);color:var(--ink);word-break:break-word}
+.rc-field dd.hash{color:var(--mut);font-size:11.5px}
+.hallmark{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.hm-diamond{width:58px;height:58px;border:1.4px solid var(--gold);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;border-radius:2px;box-shadow:0 0 22px rgba(217,164,65,.12)}
+.hm-diamond span{transform:rotate(-45deg);font:500 1.05rem/1 var(--mono);color:var(--gold);letter-spacing:.02em}
+.hm-cap{font:500 9px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:center}
+.hm-mean{font-size:.72rem;color:var(--mut);text-align:center;max-width:15ch;line-height:1.45}
+.rc-replay{margin-top:36px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.rc-replay .eyebrow{display:block;margin-bottom:12px;font-size:9.5px}
+.rc-replay pre{margin:0;font:400 11.5px/1.7 var(--mono);color:var(--mut);white-space:pre-wrap;word-break:break-word;background:var(--bg-raise);border:1px solid var(--line);border-radius:2px;padding:14px 16px}
+.rc-replay pre .k{color:var(--ink)}
+.rc-foot{margin-top:26px;font-size:.76rem;color:var(--faint);line-height:1.55}
+@media(max-width:680px){.receipt{padding:30px 24px}.rc-grid{grid-template-columns:1fr}.hallmark{flex-direction:row;justify-content:flex-start;padding-top:20px}.rc-replay{grid-template-columns:1fr}.rc-field{grid-template-columns:1fr;gap:4px}}
+
+/* ============================ ACCESS / PRICING ============================ */
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.price-list{display:flex;flex-direction:column}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.price-row:first-child{border-top:1px solid var(--line)}
+.price-row .pl-name{font-size:.98rem;color:var(--ink)}
+.price-row .pl-name small{display:block;color:var(--faint);font-size:.76rem;margin-top:2px}
+.price-row .pl-val{font:400 1.02rem/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-row.free .pl-val{color:var(--gold)}
+.access-note{margin-top:26px;color:var(--mut);font-size:.92rem;line-height:1.6}
+.mcp-card{border:1px solid var(--line);border-radius:3px;background:var(--bg-raise);padding:28px}
+.mcp-card .eyebrow{display:block;margin-bottom:16px}
+.mcp-card pre{margin:0;font:400 11.5px/1.75 var(--mono);color:var(--mut);white-space:pre-wrap;word-break:break-word}
+.mcp-card pre .k{color:var(--ink)}
+.mcp-meta{display:flex;gap:10px;align-items:center;margin-top:20px;font-size:.82rem;color:var(--mut)}
+.mcp-meta .pill{font:500 11px/1 var(--mono);color:var(--gold);border:1px solid var(--gold-dim);padding:5px 9px;border-radius:2px}
+.access-links{margin-top:26px;display:flex;gap:24px;flex-wrap:wrap}
+.access-links a{font-size:.9rem;color:var(--mut);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .12s var(--ease),border-color .12s var(--ease)}
+.access-links a:hover{color:var(--ink);border-color:var(--gold)}
+@media(max-width:820px){.access-grid{grid-template-columns:1fr;gap:44px}}
+
+/* ============================ FOOTER ============================ */
+.footer{border-top:1px solid var(--line);padding:72px 0 56px}
+.ft-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.ft-brand{display:flex;gap:16px;align-items:flex-start;max-width:340px}
+.ft-brand svg{width:38px;height:47px;color:var(--ink);flex:0 0 auto}
+.ft-brand .star-sm{color:var(--gold);fill:rgba(217,164,65,.2)}
+.ft-word{font:700 15px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.ft-tag{font:400 10px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.ft-cols{display:flex;gap:64px;flex-wrap:wrap}
+.ft-col h4{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 16px}
+.ft-col a,.ft-col span{display:block;font-size:.88rem;color:var(--mut);margin-bottom:11px;transition:color .12s var(--ease)}
+.ft-col a:hover{color:var(--ink)}
+.ft-census{font:400 11.5px/1.8 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:26px;margin-bottom:22px}
+.ft-legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;color:var(--faint)}
+
+/* ============================ MOTION SAFETY ============================ */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ontology">Skip to the ontology</a>
+
+<!-- shared emblem geometry (referenced by masthead, hero, footer) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="gm" fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-linecap="butt">
+      <path d="M40 150 A110 110 0 0 1 260 150 L236 150 A86 86 0 0 0 64 150 Z"/>
+      <line x1="225.9" y1="109.6" x2="247.1" y2="98.4"/>
+      <line x1="198.1" y1="78.7" x2="211.5" y2="58.8"/>
+      <line x1="101.9" y1="78.7" x2="88.5" y2="58.8"/>
+      <line x1="74.1" y1="109.6" x2="52.9" y2="98.4"/>
+      <path d="M124 30 L176 30 L162 64 L138 64 Z"/>
+      <rect x="32" y="150" width="46" height="18"/>
+      <line x1="40" y1="168" x2="40" y2="330"/>
+      <line x1="70" y1="168" x2="70" y2="330"/>
+      <line x1="55" y1="172" x2="55" y2="326"/>
+      <rect x="32" y="330" width="46" height="20"/>
+      <line x1="28" y1="344" x2="82" y2="344"/>
+      <rect x="222" y="150" width="46" height="18"/>
+      <line x1="230" y1="168" x2="230" y2="330"/>
+      <line x1="260" y1="168" x2="260" y2="330"/>
+      <line x1="245" y1="172" x2="245" y2="326"/>
+      <rect x="222" y="330" width="46" height="20"/>
+      <line x1="218" y1="344" x2="272" y2="344"/>
+      <path d="M70 168 Q72 112 150 92 Q228 112 230 168"/>
+      <line x1="95" y1="158" x2="95" y2="276"/>
+      <line x1="205" y1="158" x2="205" y2="276"/>
+      <path d="M95 276 L205 276 L230 330 L70 330 Z"/>
+      <line x1="70" y1="330" x2="205" y2="276"/>
+      <line x1="230" y1="330" x2="95" y2="276"/>
+    </g>
+    <polygon id="gs" points="150.0,148.0 158.4,175.7 172.6,173.4 170.3,187.6 198.0,196.0 170.3,204.4 172.6,218.6 158.4,216.3 150.0,244.0 141.6,216.3 127.4,218.6 129.7,204.4 102.0,196.0 129.7,187.6 127.4,173.4 141.6,175.7"/>
+    <clipPath id="cl"><rect x="0" y="0" width="150" height="372"/></clipPath>
+    <clipPath id="cr"><rect x="150" y="0" width="150" height="372"/></clipPath>
+  </defs>
+</svg>
+
+<!-- ============================ MASTHEAD ============================ -->
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Moria Vault home">
+      <svg viewBox="0 0 300 372" stroke-width="13" aria-hidden="true"><use href="#gm"/><use href="#gs" class="star-sm"/></svg>
+      <span class="wordmark">Moria Vault</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#systems">Systems</a>
+      <a href="#receipt">Evidence</a>
+      <a href="#access">Access</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="cta-quiet" href="#ontology" data-open-gate>Open the vault</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-mark">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <svg class="gate" viewBox="0 0 300 372" stroke-width="3" role="img" aria-label="The Moria Vault gate and guiding star">
+      <use class="leaf leaf-l" href="#gm" clip-path="url(#cl)"/>
+      <use class="leaf leaf-r" href="#gm" clip-path="url(#cr)"/>
+      <use class="star" href="#gs"/>
+    </svg>
+  </div>
+  <p class="eyebrow">Sovereign Evidence Intelligence</p>
+  <h1>Proof, <em>not claims.</em></h1>
+  <p class="hero-sub">A graded, replayable evidence ledger over <b>people and companies</b> — owned bytes, not a rented API. Select any node in the ontology to read its evidence.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" type="button" data-open-gate>Enter the vault</button>
+    <a class="btn-ghost" href="#receipt">See a receipt</a>
+  </div>
+  <p class="hero-count tnum">
+    <b><span class="num" data-num="persons">510,677,371</span> persons</b><span class="sep">·</span><b><span class="num" data-num="companies">8,360,945</span> companies</b><span class="sep">·</span><b><span class="num" data-num="holdings_13f">24,556,066</span> filed holdings</b>
+  </p>
+</section>
+
+<!-- ============================ ONTOLOGY ============================ -->
+<section class="sec" id="ontology" aria-label="The ontology">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The Ontology</span>
+      <h2>A living graph of who owns what.</h2>
+      <p>A curated slice of the corpus: X-Energy, Inc. at the center, ringed by its institutional holders, with cross-issuer edges between them. Solid gold is filed; dashed silver is inferred. Select any node to read its evidence.</p>
+    </div>
+    <div class="graph-grid">
+      <div class="graph-stage stage" id="graph-stage">
+        <div class="graph-fallback">
+          <p>The ontology renders as an interactive constellation with JavaScript enabled. In this slice, X-Energy, Inc. sits at the center, ringed by institutional holders — Amazon Com Inc, Segra Capital Management, Llc, Ontario Teachers Pension Plan Board, Van Eck Associates Corp and others — with solid gold edges for filed 13F positions and dashed silver for inferred cross-issuer links. The receipt below shows the evidence format for a single claim.</p>
+        </div>
+      </div>
+      <aside class="readout" aria-live="polite" aria-label="Selected entity evidence">
+        <span class="eyebrow">Evidence Readout</span>
+        <div class="ro-name" id="ro-name">X-Energy, Inc.</div>
+        <div class="ro-type" id="ro-type">Issuer · public equity</div>
+        <dl class="ro-rows">
+          <div class="ro-row"><dt>Filed value</dt><dd id="ro-value">$2,914,871,214</dd></div>
+          <div class="ro-row"><dt>Period</dt><dd id="ro-period">30-JUN-2026</dd></div>
+          <div class="ro-row"><dt>Grade</dt><dd class="grade" id="ro-grade">A1</dd></div>
+          <div class="ro-row"><dt>Source</dt><dd id="ro-source">SEC 13F-HR · filed positions</dd></div>
+          <div class="ro-row"><dt>Links</dt><dd id="ro-links">10 holders · this slice</dd></div>
+        </dl>
+        <p class="ro-note">Grade A1: source completely reliable · information credible, confirmed by the filing. Filed value = reported 13F position value (USD) for the period shown. Inferred links are labeled, never asserted as fact.</p>
+      </aside>
+    </div>
+    <div class="legend">
+      <span><i></i> Filed · SEC 13F-HR</span>
+      <span><i class="dash"></i> Inferred · cross-issuer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SYSTEMS ============================ -->
+<section class="sec systems" id="systems" aria-label="Systems">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Systems</span>
+      <h2>Four systems.<br>One sovereign spine.</h2>
+    </div>
+
+    <div class="sys-row">
+      <div class="sys-num"><b>/</b>0.1</div>
+      <div class="sys-body">
+        <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 24 V13 A9 9 0 0 1 23 13 V24"/><line x1="3" y1="24" x2="25" y2="24"/><line x1="10" y1="24" x2="10" y2="15"/><line x1="18" y1="24" x2="18" y2="15"/></svg></span>
+        <div class="sys-text">
+          <h3>The Vault</h3>
+          <p>375GB of owned corpus on disk — people, companies and filed holdings — not a rented spine that can be revoked, rate-limited or repriced beneath you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-row">
+      <div class="sys-num"><b>/</b>0.2</div>
+      <div class="sys-body">
+        <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="7" y1="4" x2="7" y2="24"/><line x1="21" y1="4" x2="21" y2="24"/><polygon points="14,9 15.6,12.4 19,14 15.6,15.6 14,19 12.4,15.6 9,14 12.4,12.4"/></svg></span>
+        <div class="sys-text">
+          <h3>The Gate</h3>
+          <p>Agent-native access over MCP — sixteen tools behind one gate, per-caller keys, metered pulls. Speak friend and enter; the vault answers with evidence, not a session.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-row">
+      <div class="sys-num"><b>/</b>0.3</div>
+      <div class="sys-body">
+        <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="18" height="22"/><line x1="9" y1="9" x2="19" y2="9"/><line x1="9" y1="13" x2="19" y2="13"/><polygon points="14,16 16.4,18.5 14,21 11.6,18.5"/></svg></span>
+        <div class="sys-text">
+          <h3>The Ledger</h3>
+          <p>Graded evidence with Admiralty hallmarks A through D. Every claim names its document, every grade is justified, and every pull returns a replayable receipt.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-row">
+      <div class="sys-num"><b>/</b>0.4</div>
+      <div class="sys-body">
+        <span class="sys-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="20" r="2.4"/><circle cx="14" cy="8" r="2.4"/><circle cx="23" cy="20" r="2.4"/><line x1="6.8" y1="18.4" x2="12.2" y2="9.8"/><line x1="15.8" y1="9.8" x2="21.2" y2="18.4" stroke-dasharray="2 2.5"/></svg></span>
+        <div class="sys-text">
+          <h3>The Walk</h3>
+          <p>Ownership paths resolved at population scale — verified edges separated from inferred ones, so you can walk from a person to a holding and know which steps are filed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RECEIPT ============================ -->
+<section class="sec receipt-sec" id="receipt" aria-label="A receipt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Evidence</span>
+      <h2>One claim. One document.<br>One hallmark.</h2>
+      <p>The thesis in a single artifact: a claim, the filing it stands on, its grade, its hash, and the exact call that replays it.</p>
+    </div>
+    <article class="receipt">
+      <div class="rc-top">
+        <span class="rc-id">RECEIPT Nº 000123 · <span data-asof>2026-12-25</span></span>
+        <span class="rc-tag">Real filing data · specimen presentation</span>
+      </div>
+      <p class="rc-claim" data-bind="claim">Amazon Com Inc reported a filed 13F position in X-Energy Inc with a filed value of <b>$1,208,766,365</b> for the reporting period ended <b>30-JUN-2026</b>.</p>
+      <div class="rc-grid">
+        <dl class="rc-fields">
+          <div class="rc-field"><dt>Source</dt><dd data-bind="source">SEC Form 13F-HR / filer CIK 0000102909 / accession 0001086364-26-000123</dd></div>
+          <div class="rc-field"><dt>Period</dt><dd data-bind="period">2026-09-30</dd></div>
+          <div class="rc-field"><dt>SHA-256</dt><dd class="hash" data-bind="hash">0b5a0cbbc74eefea066929f380b20d202dc6b41ecbb25c488dca37d0df05be56</dd></div>
+        </dl>
+        <div class="hallmark">
+          <div class="hm-diamond"><span data-bind="grade">A1</span></div>
+          <div class="hm-cap">Admiralty</div>
+          <div class="hm-mean">Source completely reliable · confirmed by filing</div>
+        </div>
+      </div>
+      <div class="rc-replay">
+        <div>
+          <span class="eyebrow">Replay · HTTP</span>
+          <pre data-bind="curl"><span class="k">curl</span> -s https://api.moriavault.com/v1/company-page/X-Energy \
+  -H <span class="k">"Authorization: Bearer $MORIA_KEY"</span></pre>
+        </div>
+        <div>
+          <span class="eyebrow">Replay · MCP</span>
+          <pre data-bind="mcp">{ <span class="k">"method"</span>: "tools/call",
+  <span class="k">"params"</span>: { "name": "company_page",
+    "arguments": { "company": "X-Energy, Inc." } } }</pre>
+        </div>
+      </div>
+      <p class="rc-foot">Specimen shown for format over institution-only data; live pulls return filed figures with a signed receipt. No personal contacts are served on this surface.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ ACCESS / PRICING ============================ -->
+<section class="sec" id="access" aria-label="Access and pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Access</span>
+      <h2>Per pull. No seats.</h2>
+      <p>Every call is metered, every cache hit is free, every receipt is replayable. Agent-native over MCP — sixteen tools behind one gate, billed to your own key.</p>
+    </div>
+    <div class="access-grid">
+      <div id="pricing">
+        <div class="price-list">
+          <div class="price-row"><span class="pl-name">Search<small>companies &amp; people resolve</small></span><span class="pl-val tnum">$0.10</span></div>
+          <div class="price-row"><span class="pl-name">Contact<small>graded, institution-safe</small></span><span class="pl-val tnum">$0.15</span></div>
+          <div class="price-row"><span class="pl-name">People<small>seven-rail person dossier</small></span><span class="pl-val tnum">$0.50</span></div>
+          <div class="price-row"><span class="pl-name">Company page<small>rounds · holders · C-suite</small></span><span class="pl-val tnum">$2.00</span></div>
+          <div class="price-row"><span class="pl-name">Accredited<small>named investor universe</small></span><span class="pl-val tnum">$1.00</span></div>
+          <div class="price-row"><span class="pl-name">Bulk index<small>private-capital leaderboard</small></span><span class="pl-val tnum">$5.00</span></div>
+          <div class="price-row free"><span class="pl-name">Cache hit<small>replayed receipt</small></span><span class="pl-val tnum">$0.00</span></div>
+        </div>
+        <p class="access-note">No subscriptions, no seat minimums, no coverage theater. You pay for evidence you can replay — and nothing for evidence you already hold.</p>
+      </div>
+      <div>
+        <div class="mcp-card">
+          <span class="eyebrow">Connect an agent</span>
+          <pre>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"moria-vault"</span>: {
+      "url": "https://mcp.moriavault.com/mcp",
+      "headers": {
+        "Authorization": "Bearer mv_…"
+      }
+    }
+  }
+}</pre>
+          <div class="mcp-meta"><span class="pill">16 tools</span> per-caller keys · metered receipts</div>
+        </div>
+        <div class="access-links">
+          <a href="mailto:hello@moriavault.com?subject=Vault%20access">Request a key</a>
+          <a href="/compare">Full comparison</a>
+          <a href="/docs.html">API &amp; MCP docs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <svg viewBox="0 0 300 372" stroke-width="9" aria-hidden="true"><use href="#gm"/><use href="#gs" class="star-sm"/></svg>
+        <div>
+          <div class="ft-word">Moria Vault</div>
+          <div class="ft-tag">A trusted gate to identity</div>
+        </div>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h4>Product</h4>
+          <a href="#systems">Systems</a>
+          <a href="#receipt">Evidence</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/compare">Compare</a>
+        </div>
+        <div class="ft-col">
+          <h4>Developers</h4>
+          <a href="/docs.html">API docs</a>
+          <a href="/openapi.json">OpenAPI</a>
+          <a href="/agents.md">Agents</a>
+        </div>
+        <div class="ft-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@moriavault.com">hello@moriavault.com</a>
+          <span>Corrections welcome</span>
+          <span>As of <span data-asof>2026-12-25</span></span>
+        </div>
+      </div>
+    </div>
+    <p class="ft-census tnum">Census <span data-asof>2026-12-25</span> · <span data-num="persons">510,677,371</span> persons · <span data-num="companies">8,360,945</span> companies · <span data-num="holdings_13f">24,556,066</span> filed holdings across <span data-num="filings_13f">77,576</span> 13F filings · <span data-num="named_managers">11,772</span> named managers · <span data-num="cos_with_holders">2,276</span> companies with resolved holders.</p>
+    <div class="ft-legal">
+      <span>© 2026 Moria Vault. Owned bytes, sovereign evidence.</span>
+      <span>Institution-only public surface · no personal contacts served.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ DATA ISLAND ============================ -->
+<script type="application/json" id="vault-data">{"numbers":{"persons":510677371,"companies":8360945,"holdings_13f":24556066,"filings_13f":77576,"named_managers":11772,"pep_entities":2004293,"sanctions_flags":331393,"slice_companies":600,"slice_holders":874,"cos_with_holders":2276,"as_of":"2026-12-25","latest_13f_period":"30-JUN-2026"},"graph":{"nodes":[{"id":"xe","label":"X-Energy Inc","type":"company","value":2914871214,"x":500,"y":300,"r":26},{"id":"h1018724","label":"Amazon Com Inc","type":"manager","value":1208766365,"x":500.0,"y":115.0,"r":18},{"id":"h1607512","label":"Segra Capital Management, Llc","type":"manager","value":265774476,"x":608.7,"y":150.3,"r":13},{"id":"h937567","label":"Ontario Teachers Pension Plan Board","type":"manager","value":155407173,"x":675.9,"y":242.8,"r":12},{"id":"h869178","label":"Van Eck Associates Corp","type":"manager","value":130757992,"x":675.9,"y":357.2,"r":12},{"id":"h1603466","label":"Point72 Asset Management, L.P.","type":"manager","value":104451619,"x":608.7,"y":449.7,"r":12},{"id":"h2012383","label":"BlackRock, Inc.","type":"manager","value":80781559,"x":500.0,"y":485.0,"r":12},{"id":"h1595888","label":"Jane Street Group, Llc","type":"manager","value":76680687,"x":391.3,"y":449.7,"r":12},{"id":"h29915","label":"Dow Chemical Co /De/","type":"manager","value":69630282,"x":324.1,"y":357.2,"r":11},{"id":"h1009207","label":"D. E. Shaw & Co., Inc.","type":"manager","value":69331050,"x":324.1,"y":242.8,"r":11},{"id":"h1423053","label":"Citadel Advisors Llc","type":"manager","value":51088077,"x":391.3,"y":150.3,"r":11},{"id":"c0","label":"Nvidia Corporation","type":"company","value":1629366416345,"x":754.6,"y":87.9,"r":18},{"id":"c1","label":"Meta Platforms Inc","type":"company","value":538654377770,"x":754.6,"y":512.1,"r":18},{"id":"c2","label":"Netflix Inc.","type":"company","value":262825546610,"x":245.4,"y":512.1,"r":18},{"id":"c3","label":"Micron Technology Inc","type":"company","value":205516465274,"x":245.4,"y":87.9,"r":18}],"edges":[{"a":"xe","b":"h1018724","kind":"filed"},{"a":"xe","b":"h1607512","kind":"filed"},{"a":"xe","b":"h937567","kind":"filed"},{"a":"xe","b":"h869178","kind":"filed"},{"a":"xe","b":"h1603466","kind":"filed"},{"a":"xe","b":"h2012383","kind":"filed"},{"a":"xe","b":"h1595888","kind":"filed"},{"a":"xe","b":"h29915","kind":"filed"},{"a":"xe","b":"h1009207","kind":"filed"},{"a":"xe","b":"h1423053","kind":"filed"},{"a":"c0","b":"h2012383","kind":"filed"},{"a":"c0","b":"h1595888","kind":"filed"},{"a":"c1","b":"h2012383","kind":"filed"},{"a":"c1","b":"h1595888","kind":"filed"},{"a":"c2","b":"h2012383","kind":"filed"},{"a":"c2","b":"h1423053","kind":"filed"},{"a":"c3","b":"h2012383","kind":"filed"},{"a":"c3","b":"h1595888","kind":"filed"},{"a":"c0","b":"c1","kind":"inferred"}]},"receipt":{"claim":"Amazon Com Inc reports a filed 13F position in X-Energy Inc — filed value $1,208,766,365 for period 30-JUN-2026.","source":"SEC Form 13F-HR · filer CIK 1018724 · reporting period 30-JUN-2026","period":"30-JUN-2026","hash":"73f220a15bca22d2029407273f74d101b8419a5ebb6b53bcad88814656b8c78a","grade":"A1","grade_mean":"Completely reliable · confirmed by filing","curl":"curl -s https://api.moriavault.com/v1/company-page/X-Energy -H \"Authorization: Bearer $MORIA_KEY\"","mcp":"{ \"method\": \"tools/call\",\n  \"params\": { \"name\": \"company_page\",\n    \"arguments\": { \"company\": \"X-Energy Inc\" } } }","credits_charged":0.15}}</script>
+
+<!-- ============================ APPLICATION ============================ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- data island (tolerates an un-injected placeholder) ---- */
+  var DATA = null;
+  try {
+    var island = document.getElementById('vault-data');
+    if (island) DATA = JSON.parse(island.textContent);
+  } catch (e) { DATA = null; }
+
+  function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+  function fmtUSD(n) { return '$' + Number(n).toLocaleString('en-US'); }
+
+  /* ---- census numbers + as-of (byte-exact, data-driven) ---- */
+  if (DATA && DATA.numbers) {
+    var N = DATA.numbers;
+    var map = {
+      persons: N.persons, companies: N.companies, holdings_13f: N.holdings_13f,
+      filings_13f: N.filings_13f, named_managers: N.named_managers, cos_with_holders: N.cos_with_holders
+    };
+    document.querySelectorAll('[data-num]').forEach(function (s) {
+      var k = s.getAttribute('data-num');
+      if (map[k] != null) s.textContent = fmtInt(map[k]);
+    });
+    if (N.as_of) document.querySelectorAll('[data-asof]').forEach(function (s) { s.textContent = N.as_of; });
+  }
+
+  /* ---- receipt binds (static specimen remains if island absent) ---- */
+  if (DATA && DATA.receipt) {
+    var R = DATA.receipt;
+    document.querySelectorAll('[data-bind]').forEach(function (s) {
+      var k = s.getAttribute('data-bind');
+      if (R[k] != null && R[k] !== '') s.textContent = R[k];
+    });
+  }
+
+  /* ---- the gate: "speak friend and enter" parts the leaves ---- */
+  var hero = document.getElementById('hero');
+  var ontology = document.getElementById('ontology');
+  function openGate() {
+    if (hero) hero.classList.add('is-open');
+    var go = function () {
+      if (ontology) ontology.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    if (reduce) go(); else window.setTimeout(go, 440);
+  }
+  document.querySelectorAll('[data-open-gate]').forEach(function (b) {
+    b.addEventListener('click', function (ev) { ev.preventDefault(); openGate(); });
+  });
+
+  /* ---- the signature living graph ---- */
+  var stage = document.getElementById('graph-stage');
+  if (stage && DATA && DATA.graph && DATA.graph.nodes && DATA.graph.nodes.length) {
+    renderGraph(stage, DATA.graph);
+  }
+
+  function renderGraph(stage, G) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var nodes = G.nodes, edges = G.edges || [];
+    var byId = {};
+    nodes.forEach(function (n) { byId[n.id] = n; });
+
+    var center = null;
+    nodes.forEach(function (n) {
+      var deg = 0;
+      edges.forEach(function (e) { if (e.a === n.id || e.b === n.id) deg++; });
+      /* anchor = most-connected company node, ties broken by value */
+      var score = deg * 1e15 + (n.value || 0);
+      if (n.type === 'company' && (!center || score > center._score)) { center = n; center._score = score; }
+    });
+    if (!center) center = nodes[0];
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1000 600');
+    svg.setAttribute('class', 'graph-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Ownership constellation centered on ' + center.label);
+
+    /* seeded background dust — deterministic, no per-render randomness */
+    var seed = 20261225;
+    function rnd() {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+    var dust = document.createElementNS(NS, 'g');
+    dust.setAttribute('class', 'dust');
+    for (var i = 0; i < 70; i++) {
+      var dc = document.createElementNS(NS, 'circle');
+      dc.setAttribute('cx', (rnd() * 1000).toFixed(1));
+      dc.setAttribute('cy', (rnd() * 600).toFixed(1));
+      dc.setAttribute('r', (0.6 + rnd() * 1.1).toFixed(2));
+      dc.setAttribute('class', i % 9 === 0 ? 'dust-gold' : 'dust-silver');
+      dust.appendChild(dc);
+    }
+    svg.appendChild(dust);
+
+    /* edges: solid gold = filed, dashed silver = inferred */
+    var edgeLayer = document.createElementNS(NS, 'g');
+    edgeLayer.setAttribute('class', 'edges');
+    var edgeEls = [];
+    edges.forEach(function (e, i) {
+      var a = byId[e.a], b = byId[e.b];
+      if (!a || !b) return;
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var off = len * 0.07 * (i % 2 ? 1 : -1);
+      var cx = mx - dy / len * off, cy = my + dx / len * off;
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + a.x + ' ' + a.y + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b.x + ' ' + b.y);
+      p.setAttribute('class', 'edge ' + (e.kind === 'filed' ? 'edge-filed' : 'edge-inferred'));
+      p.setAttribute('data-a', e.a);
+      p.setAttribute('data-b', e.b);
+      edgeLayer.appendChild(p);
+      edgeEls.push(p);
+    });
+    svg.appendChild(edgeLayer);
+
+    /* nodes + halos + crisp labels */
+    var nodeLayer = document.createElementNS(NS, 'g');
+    nodeLayer.setAttribute('class', 'nodes');
+    var nodeEls = {};
+    nodes.forEach(function (n, i) {
+      var g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'node ' + (n.type === 'company' ? 'node-company' : 'node-manager'));
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', n.label + ', ' + n.type);
+      g.setAttribute('data-id', n.id);
+      var isCenter = center && n.id === center.id;
+      var r = n.type === 'company' ? (isCenter ? 15 : 11) : 5.5;
+
+      if (n.type === 'company') {
+        var halo = document.createElementNS(NS, 'circle');
+        halo.setAttribute('cx', n.x); halo.setAttribute('cy', n.y);
+        halo.setAttribute('r', r + 9);
+        halo.setAttribute('class', 'halo');
+        halo.style.animationDelay = ((i * 0.9) % 7).toFixed(2) + 's';
+        g.appendChild(halo);
+      }
+      var ring = document.createElementNS(NS, 'circle');
+      ring.setAttribute('cx', n.x); ring.setAttribute('cy', n.y); ring.setAttribute('r', r);
+      ring.setAttribute('class', 'ring' + (isCenter ? ' ring-center' : ''));
+      g.appendChild(ring);
+      if (n.type === 'manager') {
+        var dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', n.x); dot.setAttribute('cy', n.y); dot.setAttribute('r', 2);
+        dot.setAttribute('class', 'dot');
+        g.appendChild(dot);
+      }
+      var t = document.createElementNS(NS, 'text');
+      var anchor = 'middle', tx = n.x;
+      if (n.x < 90) { anchor = 'start'; tx = n.x - r; }
+      else if (n.x > 910) { anchor = 'end'; tx = n.x + r; }
+      t.setAttribute('x', tx); t.setAttribute('y', n.y + r + 16);
+      t.setAttribute('text-anchor', anchor);
+      t.setAttribute('class', 'label' + (n.type === 'company' ? ' label-company' : ''));
+      t.textContent = n.label;
+      g.appendChild(t);
+
+      nodeLayer.appendChild(g);
+      nodeEls[n.id] = g;
+      g.addEventListener('mouseenter', function () { select(n.id); });
+      g.addEventListener('focus', function () { select(n.id); });
+      g.addEventListener('click', function () { select(n.id); });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); }
+      });
+    });
+    svg.appendChild(nodeLayer);
+    stage.appendChild(svg);
+    stage.classList.add('is-rendered');
+
+    /* adjacency for highlight + readout */
+    var adj = {};
+    nodes.forEach(function (n) { adj[n.id] = []; });
+    edges.forEach(function (e) {
+      if (adj[e.a]) adj[e.a].push(e.b);
+      if (adj[e.b]) adj[e.b].push(e.a);
+    });
+
+    var roName = document.getElementById('ro-name'),
+        roType = document.getElementById('ro-type'),
+        roValue = document.getElementById('ro-value'),
+        roPeriod = document.getElementById('ro-period'),
+        roGrade = document.getElementById('ro-grade'),
+        roSource = document.getElementById('ro-source'),
+        roLinks = document.getElementById('ro-links');
+
+    function select(id) {
+      var n = byId[id];
+      if (!n) return;
+      stage.classList.add('has-sel');
+      var nb = {};
+      (adj[id] || []).forEach(function (x) { nb[x] = true; });
+      nodes.forEach(function (m) {
+        var el = nodeEls[m.id];
+        if (!el) return;
+        el.classList.toggle('sel', m.id === id);
+        el.classList.toggle('nb', !!nb[m.id]);
+      });
+      edgeEls.forEach(function (p) {
+        var on = p.getAttribute('data-a') === id || p.getAttribute('data-b') === id;
+        p.classList.toggle('on', on);
+      });
+      var deg = (adj[id] || []).length;
+      if (roName) roName.textContent = n.label;
+      if (roType) roType.textContent = n.type === 'company' ? 'Issuer · public equity' : 'Institutional manager · 13F filer';
+      if (roValue) roValue.textContent = n.value != null ? fmtUSD(n.value) : '—';
+      if (roPeriod) roPeriod.textContent = (DATA && DATA.receipt && DATA.receipt.period) || '—';
+      if (roGrade) roGrade.textContent = 'A1';
+      if (roSource) roSource.textContent = n.type === 'company' ? 'SEC 13F-HR · aggregate' : 'SEC Form 13F-HR · filed position';
+      if (roLinks) roLinks.textContent = deg + ' linked ' + (deg === 1 ? 'entity' : 'entities') + ' · this slice';
+    }
+    select(center.id);
+
+    /* pause motion offscreen */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { stage.classList.toggle('is-live', en.isIntersecting); });
+      }, { threshold: 0.05 });
+      io.observe(stage);
+    } else {
+      stage.classList.add('is-live');
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+[
+  {
+    "firm": "PitchBook",
+    "price": "Not published. Federal POs 2024-26: $7,500-10,500/seat/yr (DOE renewal Sep 2026 raised $7,500->$8,000); single-seat 2025 gov order $24,300; 2026 data-feed licence $21,000/yr; Vendr median ~$31,750-32,000. Premium MCP connector free for subscribers today; Direct Data ~10% of Q3'26 revenue, non-seat.",
+    "price_source": "getleadwave.io/dossier/pitchbook-pricing + fsome.com/compare/pitchbook-pricing (Crustdata 5 federal POs, LPbacked/Vendr 101 deals); Morningstar IR Q&A 2026-11-25 (s25.q4cdn.com/634000362/files/doc_downloads/2026/11/EXTERNAL-2026-YTD-INVESTOR-QUESTIONS.pdf)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "Premium Connector (Claude/ChatGPT/Perplexity) included for subscribers; Essential Connector licensed to LLM platforms (no platform licence needed); PitchBook Data MCP launched 2026-10-14; direct consumption-based MCP 'similar to an API' in test; first public MCP skills (investment screening/comparison). Tool count not published. Proprietary IP (VC Exit Predictor, Manager Scores, Valuation Estimates) platform-only, NOT in connectors.",
+    "coverage_claim": "12.7M+ companies, 634K+ investors (pitchbook.com/data, live); Jul 2026 PR: 12.75M companies, 3M deals, 600K investors, 170K funds, 64K LPs, 128K service providers; daily valuation estimates 15,000+ VC-backed companies. Drift: 10.1M->12.3M->12.7M across vintages; 600K vs 634K investors same year.",
+    "claim_vs_evidence": "Morningstar IR: organic growth 8.5% (2025) -> 4.8/4.9/4.0% (Q1/Q2/Q3'26), VC+corporate churn up; ~20% of accounts touched Premium connector by mid-Jul, 55% MAU of those; valuations modeled on ~41% of rounds (prior teardown), premium layer receipt-less by design; ToS bans ML while selling AI connectors (prior).",
+    "verdict": "COUNTER + watch the pricing pivot: Morningstar is explicitly testing consumption-based MCP pricing (IR Q&A Aug 25 + Nov 25 2026) - the incumbent direction validates per-pull; differentiation stays receipts-only. COPY the MCP front + public skills; ABSORB filings-derived layer.",
+    "ui_borrow": [
+      "Navigator natural-language research + public MCP skills for screening/comparison workflows",
+      "Data-page coverage counters with explicit denominators (12.7M+ companies / 634K+ investors)",
+      "Three-channel agent distribution: essential (LLM-paid) / premium (subscriber) / direct consumption MCP"
+    ],
+    "ui_reject": [
+      "Quote-only sales theater, annual seat minimums",
+      "Modeled valuations rendered identically to filed numbers (no grade label)",
+      "Proprietary IP withheld from the agent surface while marketing 'AI access'"
+    ]
+  },
+  {
+    "firm": "Crunchbase",
+    "price": "Pro $49/mo billed annually first year (list $79, 'Save 38%'), $99/mo monthly; Business from $199/mo annual (2+ seats, 5,000 export rows); Free ~11 profile views/mo; Custom Data Solutions quote-only (API ~$50K+ per Vendr, prior teardown). MCP included Free->Enterprise, metered in Data Tokens.",
+    "price_source": "crunchbase.com/buy/select-product (live extract 2026-12-25); scienceofapps.com Nov 2026 pricing-page snapshot; crustdata.com/reviews/crunchbase-pricing",
+    "as_of": "2026-12-25",
+    "mcp_tools": "mcp.crunchbase.com, OAuth 2.1+PKCE, ~13 cb_* tools (Dec-6 teardown); 10 data tokens per non-empty field value (cleanest published metering spec); 10 ChatGPT skills (5 sales + 5 research added 2026-11-12 changelog); docs name Hermes Agent as supported client; REST v4 api.crunchbase.com X-cb-user-key 200 req/min.",
+    "coverage_claim": "7M+ companies (Nov 2026 product update; 4.1M Jan -> 4.3M Mar -> 5M Jun -> 6M Aug -> 6.6M Nov 5 -> 7M Nov, ~70% growth in 11 months); current valuation estimates 230K+ companies (2026-11-05 ACCESS Newswire); 20M forecasts/week; '80M Users and Counting' (pricing page) vs '32 million users' (Nov 5 PR) - same-site drift; Oct 28 pricing-page read still said 4M private companies.",
+    "claim_vs_evidence": "ShinyHunters breach Jan 2026: company confirmed corporate-network document exfiltration to SecurityWeek 2026-01-26; ~400MB leaked after ransom refusal; HIBP indexed 559,908 accounts (leads/business contacts: names, emails, phones, addresses, employers, job titles, LinkedIn); attacker claim 2M+ != verified 560K. 'Verified' badge counts company's own website; accuracy page 14.2% vs 1.6% contradiction (prior); rented spine leaked in field prefixes (bombora_/semrush_/privco_).",
+    "verdict": "COUNTER hard. Breach = trust exhibit for receipts-based positioning (the 'verified' vendor's own contact layer leaked). $49 seat remains cheapest diff oracle vs Form D receipts. Forecasts/valuations are modeled claims now sold directly to agents - grade them or reject them.",
+    "ui_borrow": [
+      "Published per-field token metering (10 tokens/non-empty field) - copied into credits_charged echo",
+      "Headless positioning: 'private market data, now headless - for your agents, workflows, apps'",
+      "Free-tier MCP inclusion as acquisition funnel; dated product-update changelog with coverage milestones"
+    ],
+    "ui_reject": [
+      "'Verified' badge that counts self-report as verification",
+      "Coverage/user headlines that drift on the same site without reconciliation (80M vs 32M users)",
+      "Modeled valuations + forecasts presented as intelligence without grade labels"
+    ]
+  },
+  {
+    "firm": "FactSet",
+    "price": "Not published. ~$12K-30K/seat/yr observable range; Vendr median $25,160 (tracked $4,200-28,179); audited Treasury federal award $23,646/premium seat (prior); enterprise seats cluster ~$18K + 20-40% content add-ons. MCP has no separate price - rides existing data licence, entitlement-tiered.",
+    "price_source": "marketintelligencetools.com/reviews/factset-mcp (Vendr buyer data); orbitfin.ai/news/financial-data-providers-mcp-integrations; USAspending awards (prior teardown factset.md)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "24 tools, v1.22 (developer.factset.com/mcp/factset-ai-ready-data-mcp, live 2026-12-25); mcp.factset.com/content/v1; 14 named clients (ChatGPT, Claude, Claude Code, Copilot, Copilot Studio, Gemini, Perplexity, Databricks, Snowflake, Glean, Amazon Quick, Antigravity, Codex CLI, proprietary). v1.22 added SharkRepellent governance tool + transcripts/EDGAR history to 2016; v1.21 Supply Chain V2 with audit links. FPE MCP (Jupyter/Python/Bash exec) + Portfolio Analytics MCP shipped Jun 2026. SSO+email-code auth, 90-day audit logs.",
+    "coverage_claim": "116 countries, 86,000+ companies (MCP overview); EntityReference 16M+ entities; ownership depth over public data ~30pp almost entirely 13F (prior); People coverage drift 3.9M vs 2.2M across vintages (prior).",
+    "claim_vs_evidence": "Ownership = adjudicated consolidation + Best Fit & Carry Forward blend (stale holdings marked current); 'audit links' = pointers not receipts; PrivateCompany tool moved to Premium package (v1.15) - entitlement gating, tool visibility varies by firm type + data tier. Acquired BCC Group International GmbH (cloud-native market-data distribution, ONE Platform) - announced Sep 3, closed Sep 22, 2026 (investor.factset.com press).",
+    "verdict": "COUNTER. Deepest MCP tool taxonomy in cohort (24 tools, one per content API) - copy the IA and async batch pattern, not the trust model. BCC acquisition = R8 consolidation continues in real-time distribution. 13F depth is our own source-direct lane.",
+    "ui_borrow": [
+      "One tool per content API (24-tool taxonomy) + versioned public changelog",
+      "Audit-link pattern on supply-chain/ownership edges (upgrade to full receipts)",
+      "Marketplace distribution: Databricks/Snowflake listings ('Free' listing, licence-gated data)",
+      "Async batch pattern (202->status->result) for bulk agent pulls"
+    ],
+    "ui_reject": [
+      "Entitlement-tiered tool visibility (agent sees different product per licence)",
+      "Carry-forward blending that keeps stale holdings marked current",
+      "Seat-based AI access: another agent user = another $12K+ seat"
+    ]
+  },
+  {
+    "firm": "Bloomberg",
+    "price": "$31,980/yr single seat / $28,320 multi (2025-26 term); from 2027-01-01: $33,840 / $30,000 (+$155/+$140 per month, two-year lock, avg 2.97%/yr). B-PIPE $2-3K/mo, Data License $10-50K/yr for pipelines (prior). No published rate card - client letters + filed contracts only.",
+    "price_source": "Bloomberg client email reported by ZeroHedge 2026-09-15 + NeuGroup; corroborated marketterminal.com/blog/bloomberg-terminal-cost, macroplane.com, koyfin.com, privateequitylist.com (checked Nov-Dec 2026); USDA contract Sep 2025 (prior teardown bloomberg.md)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "Enterprise MCP for Data License+ (100M+ securities / 50K fields, prior teardown); ASKB terminal agentic AI emits BQL with answers; Skills-over-MCP SEP-2640 co-authored (variants pattern). Tool count not public. Canoe integration into PORT Enterprise live for joint clients.",
+    "coverage_claim": "3M private companies / 50K funds / 16K direct loans (prior; independent graders rate private coverage 'moderate'); Canoe: 1.5M docs/mo, 44K funds, $11T AAS (prior).",
+    "claim_vs_evidence": "PORT 'validated' = schema-checked GP attestation, receipt remains the fund's claim. Canoe Intelligence acquisition CLOSED 2026-10-01 (bloomberg.com/company/press, announced Jul 29) - 'translation layer' for unstructured private-fund docs into PORT Enterprise 'Total Portfolio View'; ASKB part of planned integration. 2027 hike +5.8% single-seat while seat model persists.",
+    "verdict": "COUNTER deal-evidence lane; COPY ASKB's code-with-answer trust mechanic (answer ships with the BQL that produced it); IGNORE trading. R8 confirmed: Canoe closes the doc-ingestion arms race via acquisition, not receipts.",
+    "ui_borrow": [
+      "ASKB: every answer carries the exact query (BQL) that produced it - replayable trust mechanic",
+      "Total Portfolio View framing: public+private in one ledger (we do it with filed evidence)",
+      "Skills-over-MCP variants pattern: one tool, per-context shapes"
+    ],
+    "ui_reject": [
+      "Attestation-as-validation ('validated' = schema checks on self-report)",
+      "Unpublished rate card + biennial price hikes locked two years",
+      "Terminal-only access; piping content to pipelines breaches ToS"
+    ]
+  },
+  {
+    "firm": "Caplight",
+    "price": "Not public (demo-gated enterprise data licensing + Markets). No published rate as of 2026-12-25; any quoted Caplight price is an estimate.",
+    "price_source": "caplight.com (no pricing page, live changelog checked 2026-12-25); prior teardown 2026-12-04 (references/caplight-notice-teardown-2026-12.md)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "MCP server + REST + streaming confirmed in official changelog (MarketPrice estimates 'available via the Caplight API and MCP server', Oct 5 2026); Comps API (Jul 2026); mutual-fund marks via API+MCP (Aug 26). Tool count not public.",
+    "coverage_claim": "MarketPrice daily estimates 615 companies (2026-10-05 changelog; 551 on Sep 1); Q3'26 closed secondary volume $1.024B (Q2 $1.016B, Q3'25 $1.448B), SPV ~70%, avg SPV trade $6M vs direct $3.6M (FNEX Dec 3 2026); Series A PR: 100K company/investor profiles, $4T funding-round data, $300B+ proprietary secondary data, $5B+ daily live transaction flow; news 25K+ companies (+1K/week); mutual-fund marks +18K points (Aug 26).",
+    "claim_vs_evidence": "$16M Series A closed 2026-06-24 led by BlackRock + Fin Capital, LEAP Global Partners co-lead, UBS Investment Bank strategic, DB1 Ventures (Deutsche Borze) existing - PR establishes collaboration framework with BlackRock's Aladdin AND Preqin ecosystem (PRNewswire 302808600). MarketPrice = multi-step MODEL (filters opportunistic bids, adjusts SPV fees, smooths inputs) - modeled price points, not filed trades; top-15 names = 90% of Q1'26 volume (prior); person-level holder data bought, not held (prior).",
+    "verdict": "COUNTER on ownership receipts; COMPLEMENT on price discovery. BlackRock strategic investment = R8 consolidation reaches secondaries (BlackRock now owns Preqin AND backs Caplight) + R4 acquisition-path signal. Their liquid-head market view leaves the long tail (our 8.36M companies) open.",
+    "ui_borrow": [
+      "Public dated changelog as marketing: every data update with exact counts (615 companies, +18K marks)",
+      "Quarterly volume reports with denominators (closed $, SPV share, avg trade size)",
+      "MarketPrice input-transparency list: executed trades / live bids-asks / fund marks / round pricing / public comps - name the inputs even when the output is modeled"
+    ],
+    "ui_reject": [
+      "Demo-gated pricing (publish the absence, never an estimate)",
+      "Modeled price points without per-field receipts or grade labels",
+      "Liquid-head-only coverage presented as the market"
+    ]
+  },
+  {
+    "firm": "Boardy",
+    "price": "Core intros free (~3/day reported); Boardy Pro $100/mo (launched 2026-06-15; first 5,000 signups free-for-life, filled ~2 hours; price stated by Boardy on LinkedIn Aug 2026, NOT on any website page); $10K/mo growth-partner retainer (Series A deck).",
+    "price_source": "blastra.io/blog/boardy-ai-networking-guide + salesforge.ai/blog/boardy-ai-review + textambient.com/traction/boardy-ai-review (Boardy LinkedIn Aug 2026); omnitwine.com/boardy-ai/pricing (Terms 2026-09-28: no Pro price on site); getleadwave.io/pitch-decks/boardy-pitch-deck",
+    "as_of": "2026-12-25",
+    "mcp_tools": "ChatGPT-app MCP at chatgpt.boardy.ai/mcp: 26 tools, OAuth AS + DCR, iMessage handoff (Dec-21 teardown, store rank #3,827/25,329); agents.md + agentskill memory-injection distribution (originator of the pattern Moria adopted).",
+    "coverage_claim": "273,206 people talked to (Nov 2026, textambient) vs 225K+ (huntseed) vs 400K+ (prior compare page); 180K+ intros mid-2026 (standout.work) vs 438K (prior); ~20% of intros become useful meetings (D'Souza, EO interview Sep 28 2026); $4.4M ARR added in last 4 weeks of 2025 (deck sprint number); goal 10,000 customers x $10K/mo by end-2026; Boardy 2.0 launch party 2026-09-24; Series A deck posted Jan 2026, no close announced.",
+    "claim_vs_evidence": "Every scale number self-reported with vintage drift; deck slide 9 admits zero retention data; '930 employees' (standout.work) implausible vs ~30 in deck photo - LI-derived junk, do not repeat; $100/mo Pro price exists only in LinkedIn posts + third-party coverage, no pricing page; fund claims ($200M/$300M LP interest) unconfirmed by any filing (prior).",
+    "verdict": "COPY distribution (agents.md memory-injection, per-prospect pages, 50%-carry scouts, launch-cohort scarcity); NOT a data rival - no diligence layer, consent-graph tier-3 never available. Pro $100/mo = new consumer agent-tier price anchor (below Dakota $1K/yr, above Krabat $0.09/outcome).",
+    "ui_borrow": [
+      "agents.md/agentskill memory-injection intake (zero-CAC AI-to-AI distribution)",
+      "Per-prospect personalized landing pages (pages.boardy.ai pattern)",
+      "Double-opt-in intro flow protecting sender reputation",
+      "Launch-cohort scarcity: 5,000 free-for-life slots filled in 2 hours"
+    ],
+    "ui_reject": [
+      "Self-reported traction counters without denominators or retention",
+      "No pricing page - price lives only in LinkedIn posts",
+      "Mascot/persona marketing over evidence; 'the AI raised its round' theater"
+    ]
+  },
+  {
+    "firm": "LeadOcean",
+    "price": "Flat-fee 'pace' tiers: Free / Solo $97 / Creators $247 / Agency $497 / Platform $1,997 per month (Platform = resell+embed licence); AppSumo lifetime $49-1,999; Solo shrinkflation ~4x at same $97 (Oct 30 -> Dec 08). Price buys speed, not data volume.",
+    "price_source": "leadocean.io pricing + authenticated lane (12-25 teardown: ~/ui_decomp/leadocean.md, leadocean_web.md, leadocean_gap_map.md)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "16 tools, OAuth 2.1+PKCE S256+DCR, API key works as bearer; OpenAPI 3.1 (29 paths/42 schemas); public /v1/filters (95 people/55 company); llms.txt + llms-full.txt; free /coverage + count/facet doors.",
+    "coverage_claim": "1,259,653,297 people / 73,728,115 companies (free /coverage computed 2026-12-25T02:04Z); anyEmail 434.1M, work 355.5M, personal 96.7M, phone 190.9M; US 304.4M (~91% of population); entry-level largest bucket; 77% of US companies 1-10 staff; funding layer 116,625 companies = 0.16% (PE 9,303).",
+    "claim_vs_evidence": "Headline 693M -> 1.26B in 8 weeks, no changelog; same page 434M vs 436M emails; docs say '15'/'Thirteen' MCP tools vs actual 16; filters 50/34 vs live 95/55; provenance abstracted (meta.sources=['leadocean'], 'supplier names never leave the API') despite '20+ sources' marketing; free-plan phones MASKED (+194****0571); person_group_id unadjudicated (same human, two records, different employers); 'verified' = supplier-asserted (44.7% work / 100% personal).",
+    "verdict": "ABSORB free count/facet/coverage as $0 validation ruler + 'run your own 300-contact test' framing; COMPETE on receipts-vs-abstracted-provenance, owned-vs-rented, adjudicated merge; $97 oracle for accuracy benchmarks; R1: never depend on their rented API. Nothing exclusive - 6/10 layers already in our owned bytes.",
+    "ui_borrow": [
+      "Free public /coverage page recomputed daily - denominators as marketing",
+      "'Run your own 300-contact test' evidence-over-claims CTA",
+      "llms-full.txt + public filters/enums = complete agent-readable spec",
+      "Flat-fee pace pricing with resell+embed licence at top tier"
+    ],
+    "ui_reject": [
+      "Headline drift without changelog (693M->1.26B/8wk)",
+      "Supplier-asserted 'verified' badges; abstracted source names",
+      "Masked free-tier values (phones) - free probe must show real receipts",
+      "Shrinkflation at constant price"
+    ]
+  },
+  {
+    "firm": "Clay",
+    "price": "Free $0 (100 Data Credits + 500 Actions/mo); Flex $50/mo (monthly only, 500 DC); Launch $185/mo ($167 annual; 2,500 DC + 15K Actions); Growth $495/mo ($446 annual; 6K DC + 40K Actions); Enterprise custom. Legacy Starter $149-229 / Explorer $349-699 / Pro $800-2,000 retired 2026-03-11. Credit top-ups +30% premium; no-result enrichments not charged (since spring 2026).",
+    "price_source": "clay.com/pricing (live); hotleadsmcp.com/blog/clay-pricing (read 2026-12-10); riveterhq.com/blog/clay-pricing (2026-11-23); floqer.com/guides/clay-pricing; becheetah.com (2026-08-27 re-fetch)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "Clay Agent Plugin (API/CLI/MCP) included on ALL plans incl Free; hosted OAuth 2.1 server + local stdio + Claygent-as-client; no MCP surcharge (credits/actions meter identically across table/CLI/Claude); people+company search via MCP free; per-rep credit caps; api.clay.com/public/v0 OpenAPI 3.1 (all plans); HTTP-API column + SKILL.md marketplace = zero-gate provider doors.",
+    "coverage_claim": "No owned corpus - 150-200 rented providers (R1). $200M ARR (Sacra estimate Sep 2026; Clay said 'on track' for the quarter ending Sep 2026 - forecast, not confirmed); $100M ARR crossed Dec 2025; 17,000+ customers; enterprise NRR >200% (company).",
+    "claim_vs_evidence": "Series D $115M at $7.1B valuation 2026-09-09 led by Wellington (Sequoia, StepStone, a16z Perennial, Meritech, DST, CapitalG, Bloomberg Beta et al.); Jan 2026 tender $55M at $5B; ~$319M primary raised. Two-meter split (Data Credits + Actions) 2026-03-11; no-result enrichments free addresses the 42% pay-for-wrong-data complaint share; provenance still only is_stale flag - receipts must flow as user-mapped sibling columns (Truelist precedent).",
+    "verdict": "BECOME A COLUMN (R5). $7.1B valuation = distribution premium on a rented spine - the margin is revocable (R1) while the column rail is open to us. HTTP-API column + Skill marketplace = zero-gate doors; per-row receipt JSON (value+source+evidence_url+confidence+verified_at+receipt_id) is the wedge payload.",
+    "ui_borrow": [
+      "Waterfall column: per-provider hit/miss visible per field, per row - Moria version = verification-trail column with credits_charged echo",
+      "Column = function call mental model (input mapping -> enrichment -> output column)",
+      "Usage dashboard with per-rep spend caps; free MCP people/company search",
+      "No-charge-on-miss enrichment billing (adopt for contacts)"
+    ],
+    "ui_reject": [
+      "Legacy credit-burn opacity (42% of complaints); 30% top-up premium",
+      "Spreadsheet-shaped routing over rented data as the product itself",
+      "Provenance that stops at is_stale flag"
+    ]
+  },
+  {
+    "firm": "Cognism",
+    "price": "Not public. Standard / Pro packages (rebranded from Grow/Platinum and Elevate/Diamond), 5 seats included, quote-only; 1 credit = 1 revealed contact (Diamond contact = 2 credits); re-view free all contract, reuse charged only on job change. Third-party estimates: platform $15K-25K/yr + $1,500-2,500/user/yr; Vendr median $33K (prior). No free plan, no self-serve trial (Free Data Sample sales-gated).",
+    "price_source": "cognism.com/pricing via gtmfolio.com/software/cognism (updated 2026-12-19) + bravabase.ai/compare/cognism-pricing (Dec 2026) + coldiq.com/blog/cognism-pricing + bizzy.ai/blog/cognism-pricing",
+    "as_of": "2026-12-25",
+    "mcp_tools": "19 tools confirmed in live docs (docs.cognism.com/docs/mcp-server.md, 2026-12-25): 6 data tools (people/company x search/count/match) + 8 free dictionary tools + 5 free account tools (incl account_billing_settings balance, account_opt_outs). mcp.cognism.com/mcp, Streamable HTTP + OAuth 2.0/SSO; same search-token/credit metering as API; confirm-before-reveal; webhooks beta; opt-outs API (90-day rolling). Sept-2026 '15 tools' figure (LeadOcean blog) was stale.",
+    "coverage_claim": "440M profiles (prior claim, un-repeated in 2026); Diamond Data connect rate 87% (coldiq) vs 98% accuracy (landbase) - claim drift; technographics 20,000+ technologies; Bombora intent 11,000+ topics (12 selected).",
+    "claim_vs_evidence": "Diamond Data = phone-bank labor claim, zero per-number receipts; people_match returns match status+score = closest-to-receipts rendering in GTM cohort; founder's unfair-prejudice suit vs investors live in High Court (2026-05, prior teardown); MCP docs explicitly warn about prompt-injection spending credits (confirm-before-reveal as security control).",
+    "verdict": "COUNTER. Best docs portal of the GTM cohort + cleanest dual-meter spec (search tokens vs credits, revealed-once-free-thereafter). Skip the $33K seat; borrow the trust gates. 19-tool MCP 1:1 with API = R7 table stakes executed well.",
+    "ui_borrow": [
+      "Confirm-before-reveal trust gate (agent must ask before spending credits)",
+      "Free in-agent balance tool (account_billing_settings) + free dictionary/schema discovery",
+      "Match status + score rendered on every match response",
+      "Revealed-once-free-thereafter billing (pay for new information, not re-reads)"
+    ],
+    "ui_reject": [
+      "Quote-only 5-seat bundles, no self-serve entry",
+      "Diamond 'verified' without per-number receipts (phone-bank claim)",
+      "Connect-rate/accuracy marketing drift (87% vs 98%)"
+    ]
+  },
+  {
+    "firm": "Apollo",
+    "price": "Free $0 (900 credits/seat/yr granted monthly); Basic $49/seat/mo annual ($65 monthly; 30K credits/yr upfront); Professional $79 annual ($99 monthly; 48K credits); Organization -> CUSTOM PRICING since 2026-11-23 (was $119 annual/$149 monthly, min 3 seats, 72K credits). Add-ons: Advanced Dialer $119/team/mo, Inbound Essentials $119 / Max $639. All seats same plan; credits pooled.",
+    "price_source": "apollo.io/pricing via adstackwatch.com/pricing/apollo (2026-12-24 snapshot, Nov 23 change logged) + costkite.com/tools/apollo-io (2026-10-17) + thetoolregister.com (2026-12-02) + bravabase.ai (Nov 2026)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "mcp.apollo.io/mcp standalone server (~46 actions incl 'Connect a data source' provider door + mailbox/domain purchasing, prior teardown); .well-known/oauth-authorization-server answers unauthenticated; full OpenAPI 3.1 (80 paths/15 tags) at docs.apollo.io + llms.txt; MCP+API included even on Free plan.",
+    "coverage_claim": "240M contacts / 30M companies (thetoolregister, 2026-12-02); drift 270M -> 224M -> 230M -> 240M across vintages (prior); ~$200M ARR (2026-02 company figure, prior); $1.6B last valuation.",
+    "claim_vs_evidence": "Credit opacity admitted in own docs: waterfall email 1-4 credits ('can be 20+'), phone 8-25 (45+); email validation charged whatever the verdict; independent accuracy 50-90% vs 97% claim (Hackceleration, prior); 2018 breach 200M+ records / 125.9M emails (HIBP); Illinois settlement $870K; Apollo-v-ZoomInfo antitrust counterclaims survived 2026-05; Organization tier going custom = upmarket drift away from self-serve.",
+    "verdict": "DISTRIBUTION DOOR ('Connect a data source' + Instantly BYO-key are the two waterfall doors) + $49 Basic seat = cheapest validation oracle (quarantine-DB, ToS bans resell). Credit opacity is the counter-position: our credits_charged echo + fixed per-pull prices. R4 precedent: Pocus->Apollo.",
+    "ui_borrow": [
+      "Free-tier MCP+API inclusion (agent access as acquisition channel)",
+      "Waterfall enrichment UI with pooled team credits",
+      "Standalone MCP URL copy-paste onboarding ('paste into your AI tool')"
+    ],
+    "ui_reject": [
+      "Variable credit burn per reveal (1-4 'may result in 20+')",
+      "97% accuracy claim vs 50-90% measured; charging validation on any verdict",
+      "Uniform seat plan + custom-pricing retreat at the top tier"
+    ]
+  },
+  {
+    "firm": "Kruncher",
+    "price": "Not public - 'Sold as infrastructure, not seats': modules (Origination/Diligence/Monitoring/API) x volume credits, annual licence, quote after a 2-company scoping call ('Two companies, forty-five minutes, a number'). Published credit table: company analysis 1 credit (15-20 min), +Excel 1, +3 files 1, email 100/mo free then 1/100, AI assistant 40 msgs free then 1/50. Prior anchor $50-100K/mo (Oct teardown) remains the only dollar figure.",
+    "price_source": "kruncher.ai/pricing (live extract 2026-12-25); aifintechindex.com/vendors/kruncher/pricing (updated 2026-11-10); prior teardown wave6_js/WAVE8_ROGO_KRUNCHER.md",
+    "as_of": "2026-12-25",
+    "mcp_tools": "44 tools at mcp.kruncher.ai/mcp (+ dedicated Manus endpoint /manus/mcp); OAuth connector auth; confirm-gated writes; full analysis 1 credit, bookmarks free; Alpha Reports replayable from past runs (runId); screenshot_report_section (PNG of charts); async document generation (DOCX/PPTX) with status polling; every tool accepts userQuestion for relevance/telemetry.",
+    "coverage_claim": "20+ premium sources, 600+ configurable signals, knowledge graph across millions of companies; 'full historical lineage on every data point'; Time Machine: 'every value stored as a time series - what changed, when, what was true before'; source traceability: 'every data point carries a timestamp and the document, filing, or URL behind it' (pricing page, live); up to 500 deal-score parameters with per-contribution reasoning; multilingual European registry coverage.",
+    "claim_vs_evidence": "WEDGE UPDATE: the master index's 'forward-only, no bitemporal' claim is STALE - Kruncher now markets Time Machine + source traceability on every engagement. But: rented 20-API spine unchanged (R1), traceability = timestamp+pointer, NOT graded replayable receipts with a verification ledger (R2 cell still ours), entity resolution still secret (R3). 'Every edge resolves to a source' is a claim until a receipt_id backs it.",
+    "verdict": "COUNTER - category anchor moved into our temporal lane. Differentiate on GRADE + replayable verification ledger + owned bytes vs their rented spine + pointer-traceability. COPY 'infrastructure not seats' pricing language, the one-table module x volume layout, and the 2-company scoping ritual (our free probe is the zero-call version).",
+    "ui_borrow": [
+      "Time Machine time-series UI language ('what was true before') - pair with our as_of replay",
+      "'Every edge resolves to a source' graph rendering (upgrade pointers to receipts)",
+      "'One table, everything we sell' module x volume pricing layout",
+      "Published per-action credit table + confirm-gated write tools",
+      "2-company scoping ritual as sales motion (free probe = our version)"
+    ],
+    "ui_reject": [
+      "Rented 20-API spine (revocable margin, R1)",
+      "Quote-only theater after 'infrastructure not seats' positioning",
+      "Traceability-as-marketing without graded, replayable receipts"
+    ]
+  },
+  {
+    "firm": "People Data Labs",
+    "price": "Free: 100 credits/mo per dataset (contacts obfuscated). Person Pro from $98/mo (350 credits, $0.28/credit) or $940/yr ($78.33/mo); Company from $100/mo (1,000 credits, $0.10/credit); Enterprise custom annual bulk licences. Annual -20%, credits upfront; rollover capped at 100% of next cycle. Per-action: enrichment 1/match (404 free), search 1/record, Identify 1/call EVEN ON 404, bulk 1/200 matches.",
+    "price_source": "peopledatalabs.com/pricing/person (live); bridgly.app/compare/people-data-labs-pricing (2026-12-21); leadocean.io/blog/people-data-labs-pricing (Sept 2026); enrich.chat (2026-10-15); onegtmlab.dev (2026-10-25)",
+    "as_of": "2026-12-25",
+    "mcp_tools": "NO official data MCP. docs.peopledatalabs.com/mcp is a 3-tool DOCUMENTATION-search MCP (Mintlify: search_people_data_labs_documentation, query_docs_filesystem, submit_feedback); /docs/mcp 404 as of 2026-12-14 (apiforagents.dev check). Third-party only: Composio toolkit (30 tools, BYO key, updated 2026-12-08), phxdev1/peopledatalabs-mcp GitHub wrapper. REST + SDKs (Python/JS/Ruby/Go/Rust) + Elasticsearch DSL/SQL + Clay/Salesforce/Make/Zapier integrations.",
+    "coverage_claim": "1.5B unique person profiles (homepage) / ~2.47B person records (stats page, Sept 2026) / 74M+ companies (ZoomInfo Aug 2026) / 70M+ companies (databar Feb 2026) / Datarade listings 700M AND 900M / saasworthy 2.5B - a 700M->3B spread for the same dataset, none independently verified (talika.ai 2026-11-07). 300M+ job updates tracked, 17M job changes/quarter (ZoomInfo summary).",
+    "claim_vs_evidence": "Colorado privacy settlement $6.36M across 908,881 people (~$7 each before fees), final approval scheduled 2026-11-17 (talika.ai); marketed as 'AI & ML Training Data' on Datarade + 'grounding source for AI agents' in own docs; Identify API bills on miss; coverage headlines irreconcilable across own listings. R7 EXCEPTION: no data MCP while every GTM peer shipped one.",
+    "verdict": "COUNTER on provenance + legal cleanliness: public-records-only corpus with receipts vs broker data with a privacy settlement. Their agent-surface gap (no data MCP) is an opening for our 16-tool MCP. Bulk-licence competitor for our owned bytes; per-match pricing is the closest published per-record comparable ($0.28 person / $0.10 company vs our $0.15 contact / $0.50 people).",
+    "ui_borrow": [
+      "Per-dataset credit pools with published per-action cost table (404-free enrichment)",
+      "Sandbox zero-cost testing + dual query syntax (Elasticsearch DSL + SQL)",
+      "Bulk delivery into customer's own cloud (S3/Snowflake/GCP/Azure) - data goes to their warehouse, not ours"
+    ],
+    "ui_reject": [
+      "Obfuscated free tier (contacts hidden) - free probe must show real receipts",
+      "700M->3B headline spread on the same dataset",
+      "'AI training data' broker positioning (privacy-settlement exhibit)",
+      "Identify API charging a credit on a 404"
+    ]
+  },
+  {
+    "firm": "Coresignal",
+    "price": "PUBLISHED self-serve ladder: Mini $49/mo (2,500 credits) / Starter $199 (12K) / Pro $499 (35K) / Growth $1,000 (150K) / Premium $1,500 (1M) / Scale $3,000 (4M) / Elite $5,000 (10M); annual -10% from Starter; 7-day free trial 2,000 credits. Full employee/company record = 20 credits (core bundle 10) -> Mini = 125 full records ($0.39/record), Elite = $0.01/record. Jobs 1 credit, headcount 10, contact enrichment 10-20, real-time employee 12. Datasets from $1,000.",
+    "price_source": "coresignal.com/pricing (live) + docs.coresignal.com/pricing/pricing; crustdata.com/reviews/coresignal; gtmfolio.com/software/coresignal (2026-12-22); leadocean.io/blog/coresignal-pricing",
+    "as_of": "2026-12-25",
+    "mcp_tools": "MCP v2 at mcp.coresignal.com/mcp/v2, OAuth (no API key exposure), 5 tools: entity_search (20 credits flat, natural language, returns exact-match count + <=20 preview rows + 1h cache_id), entity_fields (FREE, ~300 fields), entity_fetch (20/employee-company record, 1/job; up to 1,000 records via cache_id), email_enrich (10/email FOUND per GitHub README, misses free - live server + pricing page say 20: billing drift), artifact_read (free). Agent Skills packaged; confirm-before-large-pull; official GitHub Coresignal-com/coresignal-mcp.",
+    "coverage_claim": "923M+ employees / 72M+ companies / 655M+ job postings (GitHub README) vs 907M+ employee profiles (pricing page) - drift; history since 2016; ~300 fields per entity; multi-source vs base/clean record tiers.",
+    "claim_vs_evidence": "Search+Collect two-step metering: 20-credit search returns IDs/preview only, full record costs another 20 - the $49 tier yields 125 full records (~$392/1K), a multiplier buried in docs; email_enrich docs (10) vs live billing (20) contradiction; monthly credit reset (use-it-or-lose-it) except 3-month rollover at Growth+; 'verified' emails = supplier process, no per-email receipt.",
+    "verdict": "CLOSEST PRICING COMPARABLE: published self-serve credit ladder + MCP-native + per-record metering - the shape Moria shares, minus receipts and owned bytes. COUNTER on evidence grade; their free entity_fields + exact-count preview is the same $0 coverage-ruler pattern as LeadOcean (mirror it as validation). Watch the docs-vs-live billing drift as a claim-vs-evidence exhibit.",
+    "ui_borrow": [
+      "Cost-per-tool table published in MCP docs (agent knows the price before calling)",
+      "Free field discovery (entity_fields) + exact-match count + preview BEFORE paying for fetch",
+      "cache_id bulk handle (1,000 records/call) + artifact_read paging",
+      "Confirm-before-large-pull gate; published 8-tier self-serve ladder with annual discount",
+      "OAuth MCP without API-key exposure"
+    ],
+    "ui_reject": [
+      "20-credit Collect multiplier buried in docs ($0.39/record at entry tier)",
+      "Docs-vs-live billing drift (email_enrich 10 vs 20)",
+      "Monthly credit reset / use-it-or-lose-it allowances"
+    ]
+  }
+]

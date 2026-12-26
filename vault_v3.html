@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moria Vault — Proof, not claims</title>
+<meta name="description" content="Sovereign evidence-intelligence platform. 510,677,371 persons, 8,360,945 companies, 24,556,066 filed 13F holdings. Every pull returns a replayable receipt with SHA-256 and an Admiralty grade.">
+<meta name="theme-color" content="#121110">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Moria Vault — Proof, not claims">
+<meta property="og:description" content="A sovereign evidence-intelligence platform. Owned corpus, per-pull API, replayable receipts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 372' fill='none' stroke='%23eceae7' stroke-width='10'%3E%3Cpath d='M40 150 A110 110 0 0 1 260 150'/%3E%3Cpath d='M150 148 L158 176 L172 173 L170 188 L198 196 L170 204 L172 219 L158 216 L150 244 L142 216 L130 188 L127 173 L142 176 Z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ── tokens ─────────────────────────────────────────────────────────────── */
+:root{
+  --ground:#121110;
+  --raised:#171614;
+  --ink:#eceae7;
+  --silver:#a9adb2;
+  --dim:#82868b;
+  --line:#2b2a27;
+  --line-strong:#4a4844;
+  --live:#7aa2ff;
+  --font-display:"Futura","Avenir Next","Century Gothic","Segoe UI",sans-serif;
+  --font-body:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,monospace;
+  --ease-micro:cubic-bezier(.33,1,.68,1);
+  --ease-enter:cubic-bezier(.25,1,.5,1);
+  --ease-reveal:cubic-bezier(.16,1,.3,1);
+  --ease-exit:cubic-bezier(.32,0,.67,0);
+  --ease-move:cubic-bezier(.76,0,.24,1);
+  --ease-take:cubic-bezier(.87,0,.13,1);
+  --ease-ambient:cubic-bezier(.37,0,.63,1);
+  --pad-section:clamp(5em,21vh,12em);
+  --gutter:clamp(20px,4.5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ground)}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--ink);color:var(--ground)}
+:focus-visible{outline:2px solid var(--live);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:600}
+h1{
+  font-size:clamp(64px,9.5vw,164px);
+  line-height:.95;
+  letter-spacing:-.03em;
+}
+h2{
+  font-size:clamp(34px,5.2vw,84px);
+  line-height:.98;
+  letter-spacing:-.022em;
+}
+h3{font-size:clamp(20px,2.1vw,28px);line-height:1.15;letter-spacing:-.012em}
+p{max-width:62ch}
+.mono{font-family:var(--font-mono);font-size:13px;letter-spacing:.01em}
+.tnum{font-variant-numeric:tabular-nums}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip{
+  position:absolute;left:12px;top:-64px;z-index:90;
+  background:var(--ink);color:var(--ground);padding:10px 16px;
+  font-size:14px;transition:top .18s var(--ease-micro);
+}
+.skip:focus{top:12px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+
+/* ── masthead ───────────────────────────────────────────────────────────── */
+.masthead{
+  position:sticky;top:0;z-index:60;
+  border-bottom:1px solid var(--line);
+  background:rgba(18,17,16,.78);
+  /* avoid-ai-design-ignore: K3 — blur is justified: the nav floats over scrolling content */
+  backdrop-filter:blur(7px) saturate(1.05);
+}
+.masthead-in{
+  display:flex;align-items:center;gap:clamp(18px,3vw,44px);
+  height:64px;max-width:1280px;margin-inline:auto;padding-inline:var(--gutter);
+}
+.lockup{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.lockup svg{height:26px;width:auto;color:var(--ink)}
+.wordmark{
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  letter-spacing:.14em;color:var(--ink);white-space:nowrap;
+}
+.mast-nav{display:flex;gap:clamp(14px,2.4vw,34px);margin-left:auto;font-size:14.5px;color:var(--silver)}
+.mast-nav a{position:relative;padding-block:6px;transition:color .2s var(--ease-micro)}
+.mast-nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform .3s var(--ease-move);
+}
+.mast-nav a:hover{color:var(--ink)}
+.mast-nav a:hover::after{transform:scaleX(1)}
+.mast-cta{
+  flex:0 0 auto;margin-left:auto;font-family:var(--font-display);
+  font-size:13.5px;letter-spacing:.02em;color:var(--ink);
+  border:1px solid var(--line-strong);padding:9px 16px;
+  transition:border-color .2s var(--ease-micro),background-color .2s var(--ease-micro);
+}
+.mast-cta:hover{border-color:var(--ink);background:var(--raised)}
+.mast-nav + .mast-cta{margin-left:clamp(14px,2.4vw,34px)}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+.hero{position:relative;overflow:clip;padding-block:clamp(72px,14vh,168px) clamp(56px,10vh,120px)}
+.hero-mark{
+  position:absolute;top:41%;right:-2vw;transform:translateY(-50%);
+  height:min(72%,640px);width:auto;color:var(--line-strong);
+  pointer-events:none;
+}
+.hero-census{position:relative;z-index:2;background:var(--ground)}
+.hero-census::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:linear-gradient(to bottom,transparent,var(--ground) 92%);pointer-events:none}
+.hero-mark svg{height:100%;width:auto;display:block;color:#55524c}
+.hero-in{position:relative;z-index:1;max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+.hero h1{max-width:11ch}
+.hero-support{margin-top:clamp(24px,3.4vh,40px);color:var(--silver);font-size:clamp(16px,1.35vw,19px);max-width:56ch}
+.hero-support strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;align-items:center;gap:clamp(20px,3vw,44px);margin-top:clamp(30px,4.4vh,52px);flex-wrap:wrap}
+.cta{
+  position:relative;display:inline-block;overflow:hidden;
+  font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:.01em;
+  color:var(--ground);background:var(--ink);
+  padding:15px 30px;border:1px solid var(--ink);
+  transition:color .3s var(--ease-micro),background-color .3s var(--ease-micro) .2s;
+}
+.cta::before{
+  content:"";position:absolute;inset:0;background:var(--ground);
+  transform:translate3d(0,100%,0);transform-origin:bottom;
+  transition:transform .7s var(--ease-reveal);
+}
+.cta:hover{background:transparent;color:var(--ink)}
+.cta:hover::before{transform:translateZ(0)}
+.cta span{position:relative;z-index:1}
+.cta-ghost{
+  position:relative;font-size:15.5px;color:var(--silver);padding-bottom:3px;
+  transition:color .2s var(--ease-micro);
+}
+.cta-ghost::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--silver);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .35s var(--ease-move),background-color .2s var(--ease-micro);
+}
+.cta-ghost:hover{color:var(--ink)}
+.cta-ghost:hover::after{transform:scaleX(1);background:var(--ink)}
+.census{
+  display:flex;flex-wrap:wrap;margin-top:clamp(44px,7vh,96px);
+  border-top:1px solid var(--line);
+}
+.census-cell{padding:18px clamp(20px,3vw,44px) 18px 0;margin-right:clamp(20px,3vw,44px);border-right:1px solid var(--line)}
+.census-cell:last-child{border-right:0;margin-right:0}
+.census-num{font-family:var(--font-display);font-size:clamp(20px,2.2vw,30px);font-weight:600;letter-spacing:-.01em}
+.census-cap{font-size:13.5px;color:var(--dim);margin-top:2px}
+.asof-mark{display:inline-block;width:7px;height:7px;background:var(--live);margin-right:8px;transform:rotate(45deg);animation:flare 3.2s var(--ease-ambient) infinite}
+
+/* ── the gate ───────────────────────────────────────────────────────────── */
+.vault{position:relative}
+.vault-stage{
+  position:relative;height:100svh;min-height:620px;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(120% 90% at 50% 42%,#18171500 55%,#0c0b0a 100%);
+}
+.vault-interior{position:absolute;inset:0;display:grid;place-items:center}
+.vault-interior .graph-svg{width:min(1180px,124vw);height:auto}
+.gate{
+  position:relative;z-index:2;height:min(94svh,860px);width:auto;
+  color:var(--silver);pointer-events:none;
+}
+.gate .door{fill:var(--raised);stroke:var(--line);stroke-width:1}
+.gate .door-flute{stroke:#211f1c;stroke-width:1.4}
+.gate .door-seam{stroke:var(--line-strong);stroke-width:1.2}
+.gate .keystone{fill:none;stroke:currentColor;stroke-width:3}
+.gate .door-star{fill:none;stroke:var(--ink);stroke-width:2.4}
+html.motion .door-l{transform:translateX(0)}
+html.motion .door-r{transform:translateX(0)}
+.door-l{transform:translateX(-118px)}
+.door-r{transform:translateX(118px)}
+.inscription{
+  position:absolute;z-index:3;left:50%;top:38%;transform:translate(-50%,-50%);
+  font-family:var(--font-display);font-size:clamp(18px,2.4vw,34px);letter-spacing:.06em;
+  color:var(--ink);opacity:0;pointer-events:none;white-space:nowrap;font-style:italic;
+}
+.vault-hint{
+  position:absolute;z-index:4;bottom:clamp(20px,4vh,44px);left:0;right:0;text-align:center;
+  font-size:13.5px;color:var(--dim);letter-spacing:.02em;pointer-events:none;
+}
+.vault-title{
+  position:absolute;z-index:4;top:clamp(20px,5vh,56px);left:0;right:0;text-align:center;
+}
+.vault-title h2{font-size:clamp(22px,2.6vw,40px);letter-spacing:-.015em;color:var(--ink)}
+
+/* graph */
+.graph-svg{display:block}
+.gedge{stroke:#5c5a55;stroke-width:1.3;fill:none;transition:opacity .25s var(--ease-micro),stroke .25s var(--ease-micro)}
+.gedge--inf{stroke:#46443f;stroke-dasharray:5 5}
+.gnode{cursor:pointer;outline:none}
+.gdrift{animation:drift var(--dur,6s) var(--ease-ambient) var(--del,0s) infinite alternate}
+.gedge{animation:shimmer var(--dur,7s) var(--ease-ambient) var(--del,0s) infinite alternate}
+.graph-svg.is-paused .gdrift,.graph-svg.is-paused .gedge{animation-play-state:paused}
+.gnode circle{fill:var(--ground);stroke:var(--silver);stroke-width:1.6;transition:stroke .2s var(--ease-micro),fill .2s var(--ease-micro)}
+.gnode--issuer circle{fill:#1d1c19;stroke:var(--ink)}
+.gnode .gring{fill:none;stroke:var(--live);stroke-width:1.4;opacity:0;transition:opacity .2s var(--ease-micro)}
+.gnode text{font-family:var(--font-body);font-size:13px;fill:var(--silver);transition:fill .2s var(--ease-micro)}
+.gnode--issuer text{fill:var(--ink);font-weight:600}
+.gnode:focus-visible circle,.gnode.is-active circle{stroke:var(--live)}
+.gnode:focus-visible .gring,.gnode.is-active .gring{opacity:1}
+.gnode:focus-visible text,.gnode.is-active text{fill:var(--ink)}
+.graph-svg.has-active .gnode:not(.is-active){opacity:.38}
+.graph-svg.has-active .gedge:not(.lit){opacity:.22}
+.graph-svg.has-active .gedge.lit{stroke:var(--live);opacity:1}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(var(--dx,2px),var(--dy,-2px))}}
+@keyframes shimmer{from{stroke-opacity:.55}to{stroke-opacity:1}}
+@keyframes flare{from{opacity:.55}to{opacity:1}}
+
+/* readout bay */
+.bay{padding-block:clamp(48px,8vh,110px) var(--pad-section)}
+.bay-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.readout{border:1px solid var(--line);background:var(--raised);padding:clamp(22px,2.6vw,34px);min-width:0}
+.readout h3{font-size:16px;letter-spacing:.01em;color:var(--dim);font-weight:500;font-family:var(--font-body)}
+.readout dl{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:14.5px}
+.readout dt{color:var(--dim)}
+.readout dd{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.readout .grade{color:var(--live);font-weight:600}
+.bay-note{color:var(--silver);font-size:15.5px}
+.bay-legend{margin-top:22px;display:flex;gap:26px;font-size:13.5px;color:var(--dim)}
+.bay-legend span{display:flex;align-items:center;gap:9px}
+.lg-solid,.lg-dash{display:inline-block;width:26px;height:0;border-top:1.6px solid var(--silver)}
+.lg-dash{border-top-style:dashed;border-top-color:#5c5a55}
+
+/* ── systems ────────────────────────────────────────────────────────────── */
+.systems{padding-block:var(--pad-section)}
+.systems h2{max-width:16ch}
+.system-list{list-style:none;margin-top:clamp(40px,6vh,84px);border-top:1px solid var(--line)}
+.system-row{
+  display:grid;grid-template-columns:110px minmax(0,300px) minmax(0,1fr);
+  gap:clamp(16px,3vw,48px);align-items:baseline;
+  padding:clamp(26px,3.4vh,44px) 0;border-bottom:1px solid var(--line);
+  transition:border-color .25s var(--ease-micro);
+}
+.system-row:hover{border-bottom-color:var(--line-strong)}
+.sys-idx{
+  font-family:var(--font-mono);font-size:13px;color:var(--dim);
+  transition:transform .35s var(--ease-move),color .25s var(--ease-micro);
+}
+.system-row:hover .sys-idx{transform:translateX(6px);color:var(--live)}
+.sys-name{font-family:var(--font-display);font-weight:600;font-size:clamp(21px,2.2vw,30px);letter-spacing:-.012em}
+.sys-say{color:var(--silver);font-size:15.5px;max-width:58ch}
+.sys-say b{color:var(--ink);font-weight:600}
+
+/* ── specimen ───────────────────────────────────────────────────────────── */
+.specimen-wrap{padding-block:var(--pad-section)}
+.specimen-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.specimen-head h2{max-width:14ch}
+.specimen-kicker{color:var(--dim);font-size:14.5px;max-width:34ch}
+.specimen{
+  margin-top:clamp(34px,5vh,64px);border:1px solid var(--line-strong);
+  background:linear-gradient(180deg,var(--raised),#141312);
+  padding:clamp(26px,4vw,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(26px,4vw,60px);
+}
+html.motion .specimen{clip-path:inset(14% 10%)}
+.spec-claim{font-family:var(--font-display);font-size:clamp(21px,2.3vw,31px);line-height:1.22;letter-spacing:-.014em;font-weight:600}
+.spec-claim .money{font-variant-numeric:tabular-nums}
+.spec-fields{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:8px 26px;font-size:14.5px}
+.spec-fields dt{color:var(--dim)}
+.spec-fields dd{text-align:right;overflow-wrap:anywhere}
+.spec-hash{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.spec-hash .lbl{color:var(--dim);font-size:13.5px}
+.spec-hash .hash{font-family:var(--font-mono);font-size:13px;color:var(--ink);word-break:break-all;line-height:1.7}
+.hallmark{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid var(--live);
+  color:var(--live);padding:8px 14px;font-family:var(--font-display);font-weight:600;font-size:15px;
+}
+.hallmark small{font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--silver)}
+.spec-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.spec-side .hallmark{align-self:flex-start}
+.spec-replay h4{font-size:13.5px;color:var(--dim);font-weight:500;margin-bottom:8px}
+.spec-replay pre{
+  font-family:var(--font-mono);font-size:13px;line-height:1.55;color:var(--silver);
+  background:#0e0d0c;border:1px solid var(--line);padding:14px 16px;
+  overflow-x:auto;white-space:pre;
+}
+.spec-replay pre b{color:var(--ink);font-weight:500}
+
+/* ── access ─────────────────────────────────────────────────────────────── */
+.access{padding-block:var(--pad-section)}
+.access-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,80px);align-items:end}
+.access-head p{color:var(--silver);font-size:15.5px}
+.price-list{list-style:none;margin-top:clamp(36px,5.5vh,72px);border-top:1px solid var(--line)}
+.price-row{
+  display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;
+  gap:clamp(14px,3vw,40px);align-items:baseline;
+  padding:17px 0;border-bottom:1px solid var(--line);
+  transition:background-color .2s var(--ease-micro);
+}
+.price-row:hover{background:#161513}
+.price-name{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.005em}
+.price-say{color:var(--dim);font-size:14px}
+.price-val{font-family:var(--font-mono);font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--silver);transition:color .2s var(--ease-micro)}
+.price-row:hover .price-val{color:var(--ink)}
+.price-val.free{color:var(--live)}
+.access-foot{margin-top:clamp(28px,4vh,48px);display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;align-items:baseline}
+.access-foot p{color:var(--silver);font-size:14.5px}
+.link-draw{position:relative;color:var(--ink);font-size:14.5px;padding-bottom:2px}
+.link-draw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease-move)}
+.link-draw:hover::after{transform:scaleX(1)}
+
+/* ── colophon ───────────────────────────────────────────────────────────── */
+.colophon{border-top:1px solid var(--line);padding-block:clamp(56px,9vh,120px) clamp(34px,5vh,60px)}
+.colo-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.colo-mark{display:flex;flex-direction:column;gap:14px}
+.colo-mark svg{height:56px;width:auto;color:var(--line-strong)}
+.colo-tag{font-family:var(--font-display);font-size:12.5px;letter-spacing:.24em;color:var(--dim);white-space:nowrap}
+.colo-meta{display:grid;gap:10px;font-size:14px;color:var(--silver)}
+.colo-meta a{border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:border-color .2s var(--ease-micro),color .2s var(--ease-micro)}
+.colo-meta a:hover{color:var(--ink);border-color:var(--ink)}
+.colo-bottom{
+  margin-top:clamp(40px,7vh,90px);padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:13px;color:var(--dim);
+}
+.motion-toggle{
+  background:none;border:1px solid var(--line);color:var(--dim);
+  font-family:var(--font-body);font-size:12.5px;padding:6px 12px;cursor:pointer;
+  transition:color .2s var(--ease-micro),border-color .2s var(--ease-micro);
+}
+.motion-toggle:hover{color:var(--ink);border-color:var(--line-strong)}
+
+/* ── entrance arming (only when motion is on) ───────────────────────────── */
+.line{display:block;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
+.line>span{display:block}
+html.motion .line>span{transform:translateY(110%)}
+html.motion .specimen{transform:scale(1.06)}
+
+/* ── narrow ─────────────────────────────────────────────────────────────── */
+@media (max-width:900px){
+  .mast-nav{display:none}
+  .hero-mark{right:-24vw;opacity:.7}
+  .bay-grid{grid-template-columns:minmax(0,1fr)}
+  .system-row{grid-template-columns:74px minmax(0,1fr)}
+  .sys-say{grid-column:2}
+  .specimen{grid-template-columns:minmax(0,1fr)}
+  .access-head{grid-template-columns:minmax(0,1fr)}
+  .price-row{grid-template-columns:minmax(0,1fr) auto}
+  .price-say{grid-column:1/-1;grid-row:2}
+  .colo-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .hero-mark{display:none}
+  .census-cell{border-right:0;padding-right:0;margin-right:0;flex:0 0 50%}
+}
+
+/* ── reduced motion: designed state ─────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  html.motion .line>span{transform:none}
+  html.motion .specimen{clip-path:none;transform:none}
+  .door-l,.door-r{transform:translateX(0) !important}
+  .gdrift,.gedge,.asof-mark{animation:none}
+  .cta::before,.mast-nav a::after,.cta-ghost::after,.link-draw::after,.sys-idx{transition-duration:.01ms}
+  .inscription{transition:opacity .2s linear}
+}
+html.motion-off .door-l,html.motion-off .door-r{transform:translateX(0)}
+html.motion-off .gdrift,html.motion-off .gedge,html.motion-off .asof-mark{animation:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#access">Skip to access</a>
+
+<!-- masthead -->
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="lockup" href="#top" aria-label="Moria Vault, home">
+      <svg viewBox="0 0 300 372" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M40 150 A110 110 0 0 1 260 150 L236 150 A86 86 0 0 0 64 150 Z"/><line x1="225.9" y1="109.6" x2="247.1" y2="98.4"/><line x1="198.1" y1="78.7" x2="211.5" y2="58.8"/><line x1="101.9" y1="78.7" x2="88.5" y2="58.8"/><line x1="74.1" y1="109.6" x2="52.9" y2="98.4"/><path d="M124 30 L176 30 L162 64 L138 64 Z"/><rect x="32" y="150" width="46" height="18"/><line x1="40" y1="168" x2="40" y2="330"/><line x1="70" y1="168" x2="70" y2="330"/><line x1="55" y1="172" x2="55" y2="326"/><rect x="32" y="330" width="46" height="20"/><line x1="28" y1="344" x2="82" y2="344"/><rect x="222" y="150" width="46" height="18"/><line x1="230" y1="168" x2="230" y2="330"/><line x1="260" y1="168" x2="260" y2="330"/><line x1="245" y1="172" x2="245" y2="326"/><rect x="222" y="330" width="46" height="20"/><line x1="218" y1="344" x2="272" y2="344"/><path d="M70 168 Q72 112 150 92 Q228 112 230 168"/><line x1="95" y1="158" x2="95" y2="276"/><line x1="205" y1="158" x2="205" y2="276"/><path d="M95 276 L205 276 L230 330 L70 330 Z"/><line x1="70" y1="330" x2="205" y2="276"/><line x1="230" y1="330" x2="95" y2="276"/><polygon points="150.0,148.0 158.4,175.7 172.6,173.4 170.3,187.6 198.0,196.0 170.3,204.4 172.6,218.6 158.4,216.3 150.0,244.0 141.6,216.3 129.7,187.6 127.4,173.4 141.6,175.7"/></svg>
+      <span class="wordmark">MORIA VAULT</span>
+    </a>
+    <nav class="mast-nav" aria-label="Sections">
+      <a href="#vault">The vault</a>
+      <a href="#systems">Systems</a>
+      <a href="#receipt">Receipt</a>
+      <a href="#access">Access</a>
+    </nav>
+    <a class="mast-cta" href="#vault">Enter the vault</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- threshold -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 300 372" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt"><path d="M40 150 A110 110 0 0 1 260 150 L236 150 A86 86 0 0 0 64 150 Z"/><line x1="225.9" y1="109.6" x2="247.1" y2="98.4"/><line x1="198.1" y1="78.7" x2="211.5" y2="58.8"/><line x1="101.9" y1="78.7" x2="88.5" y2="58.8"/><line x1="74.1" y1="109.6" x2="52.9" y2="98.4"/><path d="M124 30 L176 30 L162 64 L138 64 Z"/><rect x="32" y="150" width="46" height="18"/><line x1="40" y1="168" x2="40" y2="330"/><line x1="70" y1="168" x2="70" y2="330"/><line x1="55" y1="172" x2="55" y2="326"/><rect x="32" y="330" width="46" height="20"/><line x1="28" y1="344" x2="82" y2="344"/><rect x="222" y="150" width="46" height="18"/><line x1="230" y1="168" x2="230" y2="330"/><line x1="260" y1="168" x2="260" y2="330"/><line x1="245" y1="172" x2="245" y2="326"/><rect x="222" y="330" width="46" height="20"/><line x1="218" y1="344" x2="272" y2="344"/><path d="M70 168 Q72 112 150 92 Q228 112 230 168"/><line x1="95" y1="158" x2="95" y2="276"/><line x1="205" y1="158" x2="205" y2="276"/><path d="M95 276 L205 276 L230 330 L70 330 Z"/><line x1="70" y1="330" x2="205" y2="276"/><line x1="230" y1="330" x2="95" y2="276"/><polygon points="150.0,148.0 158.4,175.7 172.6,173.4 170.3,187.6 198.0,196.0 170.3,204.4 172.6,218.6 158.4,216.3 150.0,244.0 141.6,216.3 129.7,187.6 127.4,173.4 141.6,175.7"/></svg>
+    </div>
+    <div class="hero-in">
+      <h1 id="hero-h">Proof, not claims.</h1>
+      <p class="hero-support">Moria Vault is a <strong>sovereign evidence-intelligence platform</strong>: a 375&nbsp;GB owned corpus of filings, holdings, and ownership records. Every claim names its document. Every pull returns a replayable receipt with its SHA-256 and its Admiralty grade.</p>
+      <div class="cta-row">
+        <a class="cta" href="#vault"><span>Enter the vault</span></a>
+        <a class="cta-ghost" href="#receipt">See a receipt</a>
+      </div>
+      <div class="census tnum" aria-label="Corpus census as of 2026-12-25">
+        <div class="census-cell"><div class="census-num">510,677,371</div><div class="census-cap">persons</div></div>
+        <div class="census-cell"><div class="census-num">8,360,945</div><div class="census-cap">companies</div></div>
+        <div class="census-cell"><div class="census-num">24,556,066</div><div class="census-cap">filed 13F holdings</div></div>
+        <div class="census-cell"><div class="census-num"><span class="asof-mark" aria-hidden="true"></span>2026-12-25</div><div class="census-cap">census as of</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the door -->
+  <section class="vault" id="vault" aria-labelledby="vault-h">
+    <div class="vault-stage">
+      <div class="vault-interior">
+        <svg id="graph" class="graph-svg" viewBox="0 0 1000 640" role="group"
+     aria-label="Curated evidence constellation: X-Energy Inc, twelve named 13F filers from the slice, and two cross-held issuers">
+      <g>
+      <line class="gedge" data-a="m1018724" data-b="xe" x1="500.0" y1="110.0" x2="500" y2="320" style="--dur:4.5s;--del:-0.0s"/>
+      <line class="gedge" data-a="m1607512" data-b="xe" x1="650.0" y1="138.1" x2="500" y2="320" style="--dur:5.3s;--del:-1.4s"/>
+      <line class="gedge" data-a="m1697748" data-b="xe" x1="650.0" y1="501.9" x2="500" y2="320" style="--dur:6.2s;--del:-2.7s"/>
+      <line class="gedge" data-a="m937567" data-b="xe" x1="759.8" y1="215.0" x2="500" y2="320" style="--dur:7.0s;--del:-4.1s"/>
+      <line class="gedge" data-a="m869178" data-b="xe" x1="800.0" y1="320.0" x2="500" y2="320" style="--dur:7.8s;--del:-0.5s"/>
+      <line class="gedge" data-a="m1603466" data-b="xe" x1="759.8" y1="425.0" x2="500" y2="320" style="--dur:4.6s;--del:-1.9s"/>
+      <line class="gedge" data-a="m29915" data-b="xe" x1="240.2" y1="425.0" x2="500" y2="320" style="--dur:5.5s;--del:-3.2s"/>
+      <line class="gedge" data-a="m1423053" data-b="xe" x1="200.0" y1="320.0" x2="500" y2="320" style="--dur:6.3s;--del:-4.6s"/>
+      <line class="gedge" data-a="m2012383" data-b="xe" x1="500.0" y1="530.0" x2="500" y2="320" style="--dur:7.1s;--del:-1.0s"/>
+      <line class="gedge" data-a="m1595888" data-b="xe" x1="350.0" y1="501.9" x2="500" y2="320" style="--dur:8.0s;--del:-2.3s"/>
+      <line class="gedge" data-a="m1166588" data-b="xe" x1="240.2" y1="215.0" x2="500" y2="320" style="--dur:4.8s;--del:-3.7s"/>
+      <line class="gedge" data-a="m1007280" data-b="xe" x1="350.0" y1="138.1" x2="500" y2="320" style="--dur:5.6s;--del:-0.1s"/>
+      <line class="gedge" data-a="m2012383" data-b="meta" x1="500.0" y1="530.0" x2="357.1" y2="584" style="--dur:6.5s;--del:-1.4s"/>
+      <line class="gedge" data-a="m1595888" data-b="meta" x1="350.0" y1="501.9" x2="357.1" y2="584" style="--dur:7.3s;--del:-2.8s"/>
+      <line class="gedge" data-a="m1166588" data-b="nvda" x1="240.2" y1="215.0" x2="139.4" y2="67.6" style="--dur:8.1s;--del:-4.2s"/>
+      <line class="gedge" data-a="m1007280" data-b="nvda" x1="350.0" y1="138.1" x2="139.4" y2="67.6" style="--dur:4.9s;--del:-0.6s"/>
+      <line class="gedge gedge--inf" data-a="m1166588" data-b="m1007280" x1="240.2" y1="215.0" x2="350.0" y2="138.1" style="--dur:5.8s;--del:-1.9s"/>
+      </g>
+      <g class="gnode gnode--issuer" data-id="xe" data-deg="12" data-entity="X-Energy Inc" data-type="Issuer" data-value="2914871214" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, 143 filers" tabindex="0" role="button" aria-label="X-Energy Inc, issuer, filed value $2,914,871,214, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:4.8s;--del:-0.0s;--dx:2px;--dy:-2px">
+          <circle class="gring" cx="500" cy="320" r="33"/>
+          <circle cx="500" cy="320" r="26"/>
+          <text x="500" y="365" text-anchor="middle">X-Energy Inc</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1018724" data-deg="1" data-entity="Amazon Com Inc" data-type="Manager, 13F filer" data-value="1208766365" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1018724" tabindex="0" role="button" aria-label="Amazon Com Inc, manager, 13f filer, filed value $1,208,766,365, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:5.7s;--del:-1.7s;--dx:-2px;--dy:2px">
+          <circle class="gring" cx="500.0" cy="110.0" r="17"/>
+          <circle cx="500.0" cy="110.0" r="10"/>
+          <text x="500.0" y="139.0" text-anchor="middle">Amazon Com Inc</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1607512" data-deg="1" data-entity="Segra Capital Management, Llc" data-type="Manager, 13F filer" data-value="265774476" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1607512" tabindex="0" role="button" aria-label="Segra Capital Management, Llc, manager, 13f filer, filed value $265,774,476, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:6.6s;--del:-3.4s;--dx:2px;--dy:2px">
+          <circle class="gring" cx="650.0" cy="138.1" r="17"/>
+          <circle cx="650.0" cy="138.1" r="10"/>
+          <text x="650.0" y="167.1" text-anchor="middle">Segra Capital</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1697748" data-deg="1" data-entity="ARK Investment Management LLC" data-type="Manager, 13F filer" data-value="99361493" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1697748" tabindex="0" role="button" aria-label="ARK Investment Management LLC, manager, 13f filer, filed value $99,361,493, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:7.5s;--del:-1.1s;--dx:-2px;--dy:-2px">
+          <circle class="gring" cx="650.0" cy="501.9" r="17"/>
+          <circle cx="650.0" cy="501.9" r="10"/>
+          <text x="650.0" y="479.9" text-anchor="middle">ARK Investment</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m937567" data-deg="1" data-entity="Ontario Teachers Pension Plan Board" data-type="Manager, 13F filer" data-value="155407173" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 937567" tabindex="0" role="button" aria-label="Ontario Teachers Pension Plan Board, manager, 13f filer, filed value $155,407,173, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:4.8s;--del:-2.8s;--dx:2px;--dy:2px">
+          <circle class="gring" cx="759.8" cy="215.0" r="17"/>
+          <circle cx="759.8" cy="215.0" r="10"/>
+          <text x="759.8" y="244.0" text-anchor="middle">Ontario Teachers</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m869178" data-deg="1" data-entity="Van Eck Associates Corp" data-type="Manager, 13F filer" data-value="130757992" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 869178" tabindex="0" role="button" aria-label="Van Eck Associates Corp, manager, 13f filer, filed value $130,757,992, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:5.8s;--del:-0.5s;--dx:-2px;--dy:2px">
+          <circle class="gring" cx="800.0" cy="320.0" r="17"/>
+          <circle cx="800.0" cy="320.0" r="10"/>
+          <text x="800.0" y="349.0" text-anchor="middle">Van Eck</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1603466" data-deg="1" data-entity="Point72 Asset Management, L.P." data-type="Manager, 13F filer" data-value="104451619" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1603466" tabindex="0" role="button" aria-label="Point72 Asset Management, L.P., manager, 13f filer, filed value $104,451,619, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:6.7s;--del:-2.2s;--dx:2px;--dy:-2px">
+          <circle class="gring" cx="759.8" cy="425.0" r="17"/>
+          <circle cx="759.8" cy="425.0" r="10"/>
+          <text x="759.8" y="454.0" text-anchor="middle">Point72</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m29915" data-deg="1" data-entity="Dow Chemical Co /De/" data-type="Manager, 13F filer" data-value="69630282" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 29915" tabindex="0" role="button" aria-label="Dow Chemical Co /De/, manager, 13f filer, filed value $69,630,282, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:7.6s;--del:-3.9s;--dx:-2px;--dy:2px">
+          <circle class="gring" cx="240.2" cy="425.0" r="17"/>
+          <circle cx="240.2" cy="425.0" r="10"/>
+          <text x="240.2" y="454.0" text-anchor="middle">Dow Chemical</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1423053" data-deg="1" data-entity="Citadel Advisors Llc" data-type="Manager, 13F filer" data-value="51088077" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1423053" tabindex="0" role="button" aria-label="Citadel Advisors Llc, manager, 13f filer, filed value $51,088,077, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:4.9s;--del:-1.6s;--dx:2px;--dy:2px">
+          <circle class="gring" cx="200.0" cy="320.0" r="17"/>
+          <circle cx="200.0" cy="320.0" r="10"/>
+          <text x="200.0" y="349.0" text-anchor="middle">Citadel Advisors</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m2012383" data-deg="2" data-entity="BlackRock, Inc." data-type="Manager, 13F filer" data-value="80781559" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 2012383" tabindex="0" role="button" aria-label="BlackRock, Inc., manager, 13f filer, filed value $80,781,559, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:5.8s;--del:-3.3s;--dx:-2px;--dy:-2px">
+          <circle class="gring" cx="500.0" cy="530.0" r="21"/>
+          <circle cx="500.0" cy="530.0" r="14"/>
+          <text x="500.0" y="504.0" text-anchor="middle">BlackRock</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1595888" data-deg="2" data-entity="Jane Street Group, Llc" data-type="Manager, 13F filer" data-value="76680687" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1595888" tabindex="0" role="button" aria-label="Jane Street Group, Llc, manager, 13f filer, filed value $76,680,687, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:6.7s;--del:-1.0s;--dx:2px;--dy:2px">
+          <circle class="gring" cx="350.0" cy="501.9" r="21"/>
+          <circle cx="350.0" cy="501.9" r="14"/>
+          <text x="350.0" y="475.9" text-anchor="middle">Jane Street</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1166588" data-deg="3" data-entity="Bnp Paribas Financial Markets" data-type="Manager, 13F filer" data-value="4975340" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1166588" tabindex="0" role="button" aria-label="Bnp Paribas Financial Markets, manager, 13f filer, filed value $4,975,340, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:7.6s;--del:-2.7s;--dx:-2px;--dy:2px">
+          <circle class="gring" cx="240.2" cy="215.0" r="21"/>
+          <circle cx="240.2" cy="215.0" r="14"/>
+          <text x="240.2" y="248.0" text-anchor="middle">BNP Paribas FM</text>
+        </g>
+      </g>
+      <g class="gnode" data-id="m1007280" data-deg="3" data-entity="Public Employees Retirement System Of Ohio" data-type="Manager, 13F filer" data-value="220595" data-period="30-JUN-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, CIK 1007280" tabindex="0" role="button" aria-label="Public Employees Retirement System Of Ohio, manager, 13f filer, filed value $220,595, period 30-JUN-2026, grade A1">
+        <g class="gdrift" style="--dur:4.9s;--del:-0.4s;--dx:2px;--dy:-2px">
+          <circle class="gring" cx="350.0" cy="138.1" r="21"/>
+          <circle cx="350.0" cy="138.1" r="14"/>
+          <text x="350.0" y="171.1" text-anchor="middle">PERS of Ohio</text>
+        </g>
+      </g>
+      <g class="gnode gnode--issuer" data-id="meta" data-deg="2" data-entity="Meta Platforms Inc" data-type="Issuer" data-value="538654377770" data-period="31-MAR-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, 20 filers" tabindex="0" role="button" aria-label="Meta Platforms Inc, issuer, filed value $538,654,377,770, period 31-MAR-2026, grade A1">
+        <g class="gdrift" style="--dur:5.8s;--del:-2.1s;--dx:-2px;--dy:2px">
+          <circle class="gring" cx="357.1" cy="584" r="21"/>
+          <circle cx="357.1" cy="584" r="14"/>
+          <text x="357.1" y="558" text-anchor="middle">Meta Platforms</text>
+        </g>
+      </g>
+      <g class="gnode gnode--issuer" data-id="nvda" data-deg="2" data-entity="NVIDIA Corp" data-type="Issuer" data-value="28987704689" data-period="31-MAR-2026" data-grade="A1" data-source="SEC EDGAR Form 13F-HR, 25 filers" tabindex="0" role="button" aria-label="NVIDIA Corp, issuer, filed value $28,987,704,689, period 31-MAR-2026, grade A1">
+        <g class="gdrift" style="--dur:6.7s;--del:-3.8s;--dx:2px;--dy:2px">
+          <circle class="gring" cx="139.4" cy="67.6" r="21"/>
+          <circle cx="139.4" cy="67.6" r="14"/>
+          <text x="139.4" y="100.6" text-anchor="middle">NVIDIA Corp</text>
+        </g>
+      </g>
+    </svg>
+      </div>
+      <svg class="gate" viewBox="0 0 300 372" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true">
+        <defs>
+          <clipPath id="opening"><path d="M70 168 Q72 112 150 92 Q228 112 230 168 L230 330 L70 330 Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#opening)">
+          <g class="door door-l">
+            <rect class="door" x="70" y="90" width="80" height="242"/>
+            <line class="door-flute" x1="90" y1="94" x2="90" y2="328"/>
+            <line class="door-flute" x1="110" y1="94" x2="110" y2="328"/>
+            <line class="door-flute" x1="130" y1="94" x2="130" y2="328"/>
+            <polygon class="door-star" points="150,148 141.6,175.7 127.4,173.4 129.7,187.6 141.6,216.3 150,244"/>
+          </g>
+          <g class="door door-r">
+            <rect class="door" x="150" y="90" width="80" height="242"/>
+            <line class="door-seam" x1="150.6" y1="94" x2="150.6" y2="328"/>
+            <line class="door-flute" x1="170" y1="94" x2="170" y2="328"/>
+            <line class="door-flute" x1="190" y1="94" x2="190" y2="328"/>
+            <line class="door-flute" x1="210" y1="94" x2="210" y2="328"/>
+            <polygon class="door-star" points="150,148 158.4,175.7 172.6,173.4 170.3,187.6 198,196 170.3,204.4 172.6,218.6 158.4,216.3 150,244"/>
+          </g>
+        </g>
+        <path d="M40 150 A110 110 0 0 1 260 150 L236 150 A86 86 0 0 0 64 150 Z"/>
+        <line x1="225.9" y1="109.6" x2="247.1" y2="98.4"/><line x1="198.1" y1="78.7" x2="211.5" y2="58.8"/>
+        <line x1="101.9" y1="78.7" x2="88.5" y2="58.8"/><line x1="74.1" y1="109.6" x2="52.9" y2="98.4"/>
+        <path class="keystone" d="M124 30 L176 30 L162 64 L138 64 Z"/>
+        <rect x="32" y="150" width="46" height="18"/><line x1="40" y1="168" x2="40" y2="330"/><line x1="70" y1="168" x2="70" y2="330"/><line x1="55" y1="172" x2="55" y2="326"/><rect x="32" y="330" width="46" height="20"/><line x1="28" y1="344" x2="82" y2="344"/>
+        <rect x="222" y="150" width="46" height="18"/><line x1="230" y1="168" x2="230" y2="330"/><line x1="260" y1="168" x2="260" y2="330"/><line x1="245" y1="172" x2="245" y2="326"/><rect x="222" y="330" width="46" height="20"/><line x1="218" y1="344" x2="272" y2="344"/>
+        <path d="M70 168 Q72 112 150 92 Q228 112 230 168"/>
+        <line x1="95" y1="158" x2="95" y2="276"/><line x1="205" y1="158" x2="205" y2="276"/>
+        <path d="M95 276 L205 276 L230 330 L70 330 Z"/>
+        <line x1="70" y1="330" x2="205" y2="276"/><line x1="230" y1="330" x2="95" y2="276"/>
+      </svg>
+      <p class="inscription" aria-hidden="true">Pedo mellon a minno</p>
+      <div class="vault-title"><h2 id="vault-h">The vault opens onto the ontology.</h2></div>
+      <p class="vault-hint">Scroll to part the doors. Hover or tab a node to assay it.</p>
+    </div>
+    <div class="bay wrap">
+      <div class="bay-grid">
+        <div class="readout" id="readout" aria-live="polite">
+          <h3>Evidence readout</h3>
+          <dl class="tnum">
+            <dt>Entity</dt><dd id="ro-entity">X-Energy Inc</dd>
+            <dt>Type</dt><dd id="ro-type">Issuer</dd>
+            <dt>Filed value</dt><dd id="ro-value">$2,914,871,214</dd>
+            <dt>Period</dt><dd id="ro-period">30-JUN-2026</dd>
+            <dt>Grade</dt><dd id="ro-grade" class="grade">A1</dd>
+            <dt>Source</dt><dd id="ro-source">SEC EDGAR Form 13F-HR, 143 filers</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="bay-note">Fifteen entities from the live corpus, positioned by their filed relationships. This is a curated constellation, not the whole hoard: the full surface answers through the API and MCP, one receipt at a time.</p>
+          <div class="bay-legend">
+            <span><i class="lg-solid" aria-hidden="true"></i>filed position, stated in a 13F</span>
+            <span><i class="lg-dash" aria-hidden="true"></i>inferred, co-filing at one issuer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- spine -->
+  <section class="systems wrap" id="systems" aria-labelledby="sys-h">
+    <h2 id="sys-h">Four systems.<br>One sovereign spine.</h2>
+    <ol class="system-list">
+      <li class="system-row">
+        <span class="sys-idx">/0.1</span>
+        <h3 class="sys-name">The Vault</h3>
+        <p class="sys-say">375 GB owned outright: <b>510,677,371 persons</b>, 8,360,945 companies, 24,556,066 filed 13F holdings, 77,576 filings, 11,772 named managers. Byte-exact, as of 2026-12-25.</p>
+      </li>
+      <li class="system-row">
+        <span class="sys-idx">/0.2</span>
+        <h3 class="sys-name">The Gate</h3>
+        <p class="sys-say">A per-pull API and an MCP server of <b>sixteen tools</b>. Per-caller keys, per-caller metering, cache hits free. No seats, ever.</p>
+      </li>
+      <li class="system-row">
+        <span class="sys-idx">/0.3</span>
+        <h3 class="sys-name">The Ledger</h3>
+        <p class="sys-say">Every claim names its document. Every absence carries its denominator. Every pull returns a receipt: <b>SHA-256, Admiralty grade, replayable</b>.</p>
+      </li>
+      <li class="system-row">
+        <span class="sys-idx">/0.4</span>
+        <h3 class="sys-name">The Walk</h3>
+        <p class="sys-say">Ownership paths between any two entities, traced edge by edge back to <b>the filing that states them</b>.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- specimen -->
+  <section class="specimen-wrap wrap" id="receipt" aria-labelledby="spec-h">
+    <div class="specimen-head">
+      <h2 id="spec-h">One document.<br>One hallmark.</h2>
+      <p class="specimen-kicker">A real position from the current filing period, assayed the way every pull arrives.</p>
+    </div>
+    <article class="specimen">
+      <div>
+        <p class="spec-claim">Amazon Com Inc, CIK 1018724, reports a <span class="money">$1,208,766,365</span> position in X-Energy Inc.</p>
+        <dl class="spec-fields tnum">
+          <dt>Period</dt><dd>30-JUN-2026</dd>
+          <dt>Document</dt><dd>SEC EDGAR Form 13F-HR</dd>
+          <dt>Corpus pull</dt><dd>24,556,066 holdings rows searched</dd>
+          <dt>Receipt</dt><dd>sha-256 of the canonical payload, below</dd>
+        </dl>
+        <div class="spec-hash">
+          <p class="lbl">SHA-256, canonical payload</p>
+          <p class="hash" id="hash-line">88452511980bd794b31f646cc28dd757b81681cd67e28f6dffe9409af6fe220b</p>
+        </div>
+      </div>
+      <div class="spec-side">
+        <p class="hallmark">A1 <small>source completely reliable, confirmed by filing</small></p>
+        <div class="spec-replay">
+          <h4>Replay this pull</h4>
+          <pre>curl -H <b>"Authorization: Bearer $MV_KEY"</b> \
+  https://api.moriavault.com/v1/13f/X-Energy%20Inc</pre>
+        </div>
+        <div class="spec-replay">
+          <h4>Or ask the gate directly</h4>
+          <pre>{
+  <b>"tool"</b>: "sec_13f_holders",
+  <b>"arguments"</b>: {
+    "company": "X-Energy Inc",
+    "period": "30-JUN-2026"
+  }
+}</pre>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- access -->
+  <section class="access wrap" id="access" aria-labelledby="acc-h">
+    <div class="access-head">
+      <h2 id="acc-h">Access.</h2>
+      <p>Priced per pull, not per person. No seats, no subscriptions. A cache hit costs nothing.</p>
+    </div>
+    <ul class="price-list tnum">
+      <li class="price-row"><span class="price-name">Search</span><span class="price-say">entity resolution across the corpus</span><span class="price-val">$0.10</span></li>
+      <li class="price-row"><span class="price-name">Verified contact</span><span class="price-say">graded contact row, fence-filtered</span><span class="price-val">$0.15</span></li>
+      <li class="price-row"><span class="price-name">People search</span><span class="price-say">seven-rail cross-corpus fan-out</span><span class="price-val">$0.50</span></li>
+      <li class="price-row"><span class="price-name">Accredited page</span><span class="price-say">25 named investors, ranked by sold</span><span class="price-val">$1.00</span></li>
+      <li class="price-row"><span class="price-name">Company page</span><span class="price-say">rounds, holders, C-suite in one pull</span><span class="price-val">$2.00</span></li>
+      <li class="price-row"><span class="price-name">Bulk index</span><span class="price-say">the private-capital leaderboard, 5,216 issuers</span><span class="price-val">$5.00</span></li>
+      <li class="price-row"><span class="price-name">Cache hit</span><span class="price-say">a pull you already paid for</span><span class="price-val free">$0.00</span></li>
+    </ul>
+    <div class="access-foot">
+      <p>Connect through MCP with a per-caller bearer key, sixteen tools, metered at the same rates.</p>
+      <a class="link-draw" href="compare/index.html">Compare against the incumbents</a>
+    </div>
+  </section>
+</main>
+
+<!-- colophon -->
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colo-grid">
+      <div class="colo-mark">
+        <svg viewBox="0 0 300 372" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M40 150 A110 110 0 0 1 260 150 L236 150 A86 86 0 0 0 64 150 Z"/><path d="M124 30 L176 30 L162 64 L138 64 Z"/><rect x="32" y="150" width="46" height="18"/><line x1="40" y1="168" x2="40" y2="330"/><line x1="70" y1="168" x2="70" y2="330"/><rect x="32" y="330" width="46" height="20"/><rect x="222" y="150" width="46" height="18"/><line x1="230" y1="168" x2="230" y2="330"/><line x1="260" y1="168" x2="260" y2="330"/><rect x="222" y="330" width="46" height="20"/><path d="M70 168 Q72 112 150 92 Q228 112 230 168"/><path d="M95 276 L205 276 L230 330 L70 330 Z"/><polygon points="150.0,148.0 158.4,175.7 172.6,173.4 170.3,187.6 198.0,196.0 170.3,204.4 172.6,218.6 158.4,216.3 150.0,244.0 141.6,216.3 129.7,187.6 127.4,173.4 141.6,175.7"/></svg>
+        <span class="colo-tag">A TRUSTED GATE TO IDENTITY</span>
+      </div>
+      <div class="colo-meta">
+        <p>Corpus census as of 2026-12-25: 510,677,371 persons, 8,360,945 companies, 24,556,066 filed 13F holdings across 77,576 filings by 11,772 named managers.</p>
+        <p>Holder rows exist for 2,276 of 168,927 issuers. Coverage is stated with its denominator; absences are reported, not hidden.</p>
+        <p>Corrections: <a href="mailto:hello@moriavault.com">hello@moriavault.com</a></p>
+      </div>
+    </div>
+    <div class="colo-bottom">
+      <span>&copy; 2026 Moria Vault</span>
+      <button class="motion-toggle" id="motion-toggle" type="button">Motion: full</button>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="vault-data">{"numbers":{"persons":510677371,"companies":8360945,"holdings_13f":24556066,"filings_13f":77576,"named_managers":11772,"issuers_with_holders":2276,"issuers_total":168927,"as_of":"2026-12-25","latest_13f_period":"30-JUN-2026"},"graph":{"nodes":[{"id":"xe","label":"X-Energy Inc","type":"issuer","value":2914871214,"n":143,"period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR, 143 filers","x":500,"y":320,"r":26,"deg":12},{"id":"m1018724","label":"Amazon Com Inc","type":"manager","value":1208766365,"cik":"1018724","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":500.0,"y":110.0,"r":10,"deg":1},{"id":"m1607512","label":"Segra Capital Management, Llc","type":"manager","value":265774476,"cik":"1607512","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":650.0,"y":138.1,"r":10,"deg":1},{"id":"m1697748","label":"ARK Investment Management LLC","type":"manager","value":99361493,"cik":"1697748","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":650.0,"y":501.9,"r":10,"deg":1},{"id":"m937567","label":"Ontario Teachers Pension Plan Board","type":"manager","value":155407173,"cik":"937567","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":759.8,"y":215.0,"r":10,"deg":1},{"id":"m869178","label":"Van Eck Associates Corp","type":"manager","value":130757992,"cik":"869178","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":800.0,"y":320.0,"r":10,"deg":1},{"id":"m1603466","label":"Point72 Asset Management, L.P.","type":"manager","value":104451619,"cik":"1603466","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":759.8,"y":425.0,"r":10,"deg":1},{"id":"m29915","label":"Dow Chemical Co /De/","type":"manager","value":69630282,"cik":"29915","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":240.2,"y":425.0,"r":10,"deg":1},{"id":"m1423053","label":"Citadel Advisors Llc","type":"manager","value":51088077,"cik":"1423053","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":200.0,"y":320.0,"r":10,"deg":1},{"id":"m2012383","label":"BlackRock, Inc.","type":"manager","value":80781559,"cik":"2012383","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":500.0,"y":530.0,"r":14,"deg":2},{"id":"m1595888","label":"Jane Street Group, Llc","type":"manager","value":76680687,"cik":"1595888","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":350.0,"y":501.9,"r":14,"deg":2},{"id":"m1166588","label":"Bnp Paribas Financial Markets","type":"manager","value":4975340,"cik":"1166588","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":240.2,"y":215.0,"r":14,"deg":3},{"id":"m1007280","label":"Public Employees Retirement System Of Ohio","type":"manager","value":220595,"cik":"1007280","period":"30-JUN-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR","x":350.0,"y":138.1,"r":14,"deg":3},{"id":"meta","label":"Meta Platforms Inc","type":"issuer","value":538654377770,"n":20,"period":"31-MAR-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR, 20 filers","x":357.1,"y":584,"r":14,"deg":2},{"id":"nvda","label":"NVIDIA Corp","type":"issuer","value":28987704689,"n":25,"period":"31-MAR-2026","grade":"A1","source":"SEC EDGAR Form 13F-HR, 25 filers","x":139.4,"y":67.6,"r":14,"deg":2}],"edges":[{"a":"m1018724","b":"xe","kind":"filed","value":1208766365,"period":"30-JUN-2026"},{"a":"m1607512","b":"xe","kind":"filed","value":265774476,"period":"30-JUN-2026"},{"a":"m1697748","b":"xe","kind":"filed","value":99361493,"period":"30-JUN-2026"},{"a":"m937567","b":"xe","kind":"filed","value":155407173,"period":"30-JUN-2026"},{"a":"m869178","b":"xe","kind":"filed","value":130757992,"period":"30-JUN-2026"},{"a":"m1603466","b":"xe","kind":"filed","value":104451619,"period":"30-JUN-2026"},{"a":"m29915","b":"xe","kind":"filed","value":69630282,"period":"30-JUN-2026"},{"a":"m1423053","b":"xe","kind":"filed","value":51088077,"period":"30-JUN-2026"},{"a":"m2012383","b":"xe","kind":"filed","value":80781559,"period":"30-JUN-2026"},{"a":"m1595888","b":"xe","kind":"filed","value":76680687,"period":"30-JUN-2026"},{"a":"m1166588","b":"xe","kind":"filed","value":4975340,"period":"30-JUN-2026"},{"a":"m1007280","b":"xe","kind":"filed","value":220595,"period":"30-JUN-2026"},{"a":"m2012383","b":"meta","kind":"filed","value":72396676256,"period":"31-MAR-2026"},{"a":"m1595888","b":"meta","kind":"filed","value":20068317945,"period":"31-MAR-2026"},{"a":"m1166588","b":"nvda","kind":"filed","value":6450372352,"period":"31-MAR-2026"},{"a":"m1007280","b":"nvda","kind":"filed","value":1717390571,"period":"31-MAR-2026"},{"a":"m1166588","b":"m1007280","kind":"inferred","note":"co-filed NVIDIA Corp, 31-MAR-2026"}]},"receipt":{"payload":{"claim":"Amazon Com Inc reports a 13F position in X-Energy Inc","holder_cik":"1018724","issuer":"X-Energy Inc","value_usd":1208766365,"period":"30-JUN-2026","source":"SEC EDGAR Form 13F-HR","grade":"A1","as_of":"2026-12-25"},"canonical":"{\"as_of\":\"2026-12-25\",\"claim\":\"Amazon Com Inc reports a 13F position in X-Energy Inc\",\"grade\":\"A1\",\"holder_cik\":\"1018724\",\"issuer\":\"X-Energy Inc\",\"period\":\"30-JUN-2026\",\"source\":\"SEC EDGAR Form 13F-HR\",\"value_usd\":1208766365}","sha256":"88452511980bd794b31f646cc28dd757b81681cd67e28f6dffe9409af6fe220b"}}</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var root = document.documentElement;
+  var DATA = JSON.parse(document.getElementById('vault-data').textContent);
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var stored = null;
+  try { stored = localStorage.getItem('mv-motion'); } catch (e) { stored = null; }
+  var wantMotion = !mqReduce.matches && stored !== 'off';
+
+  /* ── graph interactivity (no library required) ─────────────────────────── */
+  var svg = document.getElementById('graph');
+  var ro = {
+    entity: document.getElementById('ro-entity'),
+    type: document.getElementById('ro-type'),
+    value: document.getElementById('ro-value'),
+    period: document.getElementById('ro-period'),
+    grade: document.getElementById('ro-grade'),
+    source: document.getElementById('ro-source')
+  };
+  var nodes = Array.prototype.slice.call(svg.querySelectorAll('.gnode'));
+  var edges = Array.prototype.slice.call(svg.querySelectorAll('.gedge'));
+  var pinned = null;
+
+  function fmtUSD(v) { return '$' + v.toLocaleString('en-US'); }
+
+  function activate(node) {
+    var d = node.dataset;
+    ro.entity.textContent = d.entity;
+    ro.type.textContent = d.type;
+    ro.value.textContent = fmtUSD(Number(d.value));
+    ro.period.textContent = d.period;
+    ro.grade.textContent = d.grade;
+    ro.source.textContent = d.source;
+    svg.classList.add('has-active');
+    nodes.forEach(function (n) { n.classList.toggle('is-active', n === node); });
+    edges.forEach(function (e) {
+      e.classList.toggle('lit', e.dataset.a === d.id || e.dataset.b === d.id);
+    });
+  }
+  function release() {
+    if (pinned) { activate(pinned); return; }
+    svg.classList.remove('has-active');
+    nodes.forEach(function (n) { n.classList.remove('is-active'); });
+    edges.forEach(function (e) { e.classList.remove('lit'); });
+  }
+  nodes.forEach(function (n) {
+    n.addEventListener('pointerenter', function () { activate(n); });
+    n.addEventListener('focus', function () { activate(n); });
+    n.addEventListener('click', function () { pinned = (pinned === n) ? null : n; activate(n); });
+    n.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pinned = (pinned === n) ? null : n; activate(n); }
+    });
+  });
+  svg.addEventListener('pointerleave', release);
+
+  /* pause idle motion while the graph is offscreen */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { svg.classList.toggle('is-paused', !en.isIntersecting); });
+    }, { threshold: 0 }).observe(svg);
+  }
+
+  /* ── motion toggle ─────────────────────────────────────────────────────── */
+  var toggle = document.getElementById('motion-toggle');
+  toggle.textContent = wantMotion ? 'Motion: full' : 'Motion: reduced';
+  toggle.addEventListener('click', function () {
+    try { localStorage.setItem('mv-motion', wantMotion ? 'off' : 'full'); } catch (e) { /* private mode */ }
+    location.reload();
+  });
+
+  /* ── mellon: the authored door film ────────────────────────────────────── */
+  var buffer = '';
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key.length !== 1) return;
+    buffer = (buffer + ev.key.toLowerCase()).slice(-6);
+    if (buffer === 'mellon') { buffer = ''; openVault(); }
+  });
+
+  var gateArmed = false;
+  var doorL = document.querySelector('.door-l');
+  var doorR = document.querySelector('.door-r');
+  var inscription = document.querySelector('.inscription');
+  var keystone = document.querySelector('.keystone');
+
+  function openVault() {
+    var stage = document.getElementById('vault');
+    var instant = !wantMotion || !window.gsap;
+    if (instant) {
+      stage.scrollIntoView();
+      inscription.style.transition = 'opacity .2s linear';
+      inscription.style.opacity = '1';
+      setTimeout(function () { inscription.style.opacity = '0'; }, 2200);
+      return;
+    }
+    if (window.lenis) { window.lenis.scrollTo(stage, { duration: 1.1 }); }
+    else { stage.scrollIntoView({ behavior: 'smooth' }); }
+    if (!gateArmed) return;
+    var tl = window.gsap.timeline({
+      onStart: function () { if (window.gateScrub && window.gateScrub.scrollTrigger) window.gateScrub.scrollTrigger.disable(); },
+      onComplete: function () { if (window.gateScrub && window.gateScrub.scrollTrigger) window.gateScrub.scrollTrigger.enable(); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+    });
+    tl.to([doorL, doorR], { x: 0, duration: 0.5, ease: 'power2.in' })
+      .to(keystone, { stroke: '#7aa2ff', duration: 0.4, ease: 'power2.out' }, 0.1)
+      .to(inscription, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.5)
+      .to(doorL, { x: -118, duration: 1.2, ease: 'expo.inOut' }, 1.0)
+      .to(doorR, { x: 118, duration: 1.2, ease: 'expo.inOut' }, 1.0)
+      .to(inscription, { opacity: 0, duration: 0.6, ease: 'power2.in' }, 1.7)
+      .to(keystone, { stroke: '', duration: 0.6 }, 1.8);
+  }
+
+  /* ── the cinematic layer (GSAP + Lenis, progressive) ───────────────────── */
+  if (!wantMotion || !window.gsap || !window.ScrollTrigger) return;
+  try {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    if (window.SplitText) window.gsap.registerPlugin(window.SplitText);
+    root.classList.add('motion');
+
+    if (window.Lenis) {
+      var lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1.4 });
+      window.lenis = lenis;
+      lenis.on('scroll', window.ScrollTrigger.update);
+      window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      window.gsap.ticker.lagSmoothing(0);
+    }
+
+    /* R2 — hero entrance, world then type then chrome, under 1.4s */
+    var heroTl = window.gsap.timeline({ delay: 0.05 });
+    var heroSplit = null;
+    if (window.SplitText) {
+      heroSplit = new window.SplitText('#hero-h', { type: 'lines', linesClass: 'line' });
+      heroSplit.lines.forEach(function (line) {
+        if (!line.querySelector('span')) {
+          var inner = document.createElement('span');
+          while (line.firstChild) inner.appendChild(line.firstChild);
+          line.appendChild(inner);
+        }
+        window.gsap.set(line.querySelector('span'), { yPercent: 110 });
+      });
+    } else {
+      window.gsap.set('#hero-h', { y: 26 });
+    }
+    heroTl.fromTo('.hero-mark svg', { scale: 1.045, opacity: 0.4 },
+        { scale: 1, opacity: 1, duration: 0.9, ease: 'expo.out' }, 0);
+    if (heroSplit) {
+      heroTl.to(heroSplit.lines.map(function (l) { return l.querySelector('span'); }),
+        { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08,
+          onComplete: function () { heroSplit.revert(); } }, 0.4);
+    } else {
+      heroTl.to('#hero-h', { y: 0, duration: 0.9, ease: 'expo.out' }, 0.4);
+    }
+    heroTl
+      .fromTo('.hero-support', { y: 14 }, { y: 0, duration: 0.35, ease: 'power3.out' }, 0.75)
+      .fromTo('.cta-row', { y: 14 }, { y: 0, duration: 0.35, ease: 'power3.out' }, 0.82)
+      .fromTo('.census-cell', { y: 12 }, { y: 0, duration: 0.35, ease: 'power3.out', stagger: 0.06 }, 0.9);
+
+    /* R3 — the vault-gate moment: scroll is the easing */
+    var gateTl = window.gsap.timeline({
+      scrollTrigger: {
+        trigger: '.vault-stage',
+        start: 'top top',
+        end: '+=120%',
+        pin: true,
+        scrub: true,
+        anticipatePin: 1
+      }
+    });
+    window.gateScrub = gateTl;
+    gateArmed = true;
+    gateTl.fromTo(doorL, { x: 0 }, { x: -118, ease: 'none' }, 0)
+      .fromTo(doorR, { x: 0 }, { x: 118, ease: 'none' }, 0)
+      .fromTo('.vault-interior', { scale: 1.08, opacity: 0.55 },
+        { scale: 1, opacity: 1, ease: 'none' }, 0.15)
+      .fromTo('.vault-hint', { opacity: 1 }, { opacity: 0, ease: 'none' }, 0)
+      .to(keystone, { stroke: '#7aa2ff', ease: 'none' }, 0.55);
+
+    /* R6 — constellation intro: degree order, then edges draw (armed at enter) */
+    var order = nodes.slice().sort(function (a, b) {
+      return Number(b.dataset.deg) - Number(a.dataset.deg);
+    });
+    window.ScrollTrigger.create({
+      trigger: '.vault-stage',
+      start: 'top 62%',
+      once: true,
+      onEnter: function () {
+        window.gsap.set(order, { scale: 0, transformOrigin: 'center', opacity: 0 });
+        var solid = edges.filter(function (e) { return !e.classList.contains('gedge--inf'); });
+        var dashed = edges.filter(function (e) { return e.classList.contains('gedge--inf'); });
+        solid.forEach(function (e) {
+          var len = e.getTotalLength();
+          e.style.strokeDasharray = len + ' ' + len;
+          e.style.strokeDashoffset = len;
+        });
+        window.gsap.to(order, { scale: 1, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.04, clearProps: 'transform,opacity' });
+        window.gsap.to(solid, {
+          strokeDashoffset: 0, duration: 1.0, ease: 'power2.out', stagger: 0.03, delay: 0.25,
+          onComplete: function () {
+            window.gsap.set(solid, { clearProps: 'strokeDashoffset' });
+            solid.forEach(function (e) { e.style.strokeDasharray = ''; });
+          }
+        });
+        window.gsap.fromTo(dashed, { opacity: 0.1 }, { opacity: 1, duration: 0.8, delay: 0.6, clearProps: 'opacity' });
+      }
+    });
+
+    /* R4 — section reveals, fire once, armed at enter */
+    var revealGroups = [
+      { sel: '.system-row', from: { y: 18 } },
+      { sel: '.price-row', from: { y: 14 } },
+      { sel: '.bay-note, .bay-legend span', from: { y: 14 } },
+      { sel: '.colo-meta p', from: { y: 12 } }
+    ];
+    revealGroups.forEach(function (g) {
+      var els = document.querySelectorAll(g.sel);
+      window.ScrollTrigger.create({
+        trigger: els[0],
+        start: 'top 86%',
+        once: true,
+        onEnter: function () {
+          window.gsap.from(els, {
+            y: g.from.y, duration: 0.6, ease: 'power3.out',
+            stagger: { each: 0.08, total: 0.6 }
+          });
+        }
+      });
+    });
+
+    /* masked line rise on section headings */
+    document.querySelectorAll('#sys-h, #spec-h, #acc-h').forEach(function (h) {
+      if (!window.SplitText) return;
+      var st = new window.SplitText(h, { type: 'lines', linesClass: 'line' });
+      st.lines.forEach(function (line) {
+        if (!line.querySelector('span')) {
+          var inner = document.createElement('span');
+          while (line.firstChild) inner.appendChild(line.firstChild);
+          line.appendChild(inner);
+        }
+      });
+      window.ScrollTrigger.create({
+        trigger: h,
+        start: 'top 88%',
+        once: true,
+        onEnter: function () {
+          window.gsap.to(st.lines.map(function (l) { return l.querySelector('span'); }),
+            { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08,
+              onComplete: function () { st.revert(); } });
+        }
+      });
+    });
+
+    /* R5 — receipt: un-clip, counter-settle, then the hash decodes */
+    window.ScrollTrigger.create({
+      trigger: '.specimen',
+      start: 'top 82%',
+      once: true,
+      onEnter: function () {
+        window.gsap.to('.specimen', {
+          clipPath: 'inset(0% 0%)', scale: 1, duration: 1.2, ease: 'expo.out'
+        });
+        var hashEl = document.getElementById('hash-line');
+        var final = hashEl.textContent.trim();
+        var chars = '0123456789abcdef';
+        var t0 = null;
+        function frame(t) {
+          if (t0 === null) t0 = t;
+          var el = t - t0;
+          var out = '';
+          var settled = true;
+          for (var i = 0; i < final.length; i++) {
+            var local = el - i * 20;
+            if (local >= 200) { out += final[i]; }
+            else if (local >= 0) { out += chars.charAt((Math.random() * 16) | 0); settled = false; }
+            else { out += chars.charAt((Math.random() * 16) | 0); settled = false; }
+          }
+          hashEl.textContent = out;
+          if (!settled) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+    });
+  } catch (err) {
+    root.classList.remove('motion');
+  }
+});
+</script>
+</body>
+</html>
