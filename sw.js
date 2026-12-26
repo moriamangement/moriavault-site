@@ -11,7 +11,7 @@ const SHELL = [
   "integrations/", "integrations/clay.html", "integrations/instantly.html", "integrations/apollo.html",
   "data/edges.json", "llms.txt"
 ];
-const CACHE = "moria-vault-v7";
+const CACHE = "moria-vault-v8";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

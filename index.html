@@ -266,7 +266,7 @@ vault.querySelector(".scene").addEventListener("click",openVault);
 document.addEventListener("keydown",function(e){if(!opened&&/^[a-z]$/i.test(e.key)&&document.activeElement!==mellon){mellon.focus();}});
 document.body.style.overflow="hidden";
 /* ---------- concierge engine ---------- */
-var EDGE="https://brfwgc-ip-90-201-48-201.tunnelmole.net";
+var EDGE="https://api.moriavault.com";
 var DEMO=JSON.parse(document.getElementById("demo-island").textContent);
 var chat=document.getElementById("chat"),results=document.getElementById("results"),handoff=document.getElementById("handoff");
 var brief={goal:null,investorType:null,checkSize:null,minSold:null,geo:null,state:null,sector:null,entity:null,from:null,to:null,exclusions:null,depth:"quick"};
