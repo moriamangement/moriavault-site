@@ -257,6 +257,21 @@ footer .fm,footer .prov{color:var(--dim)!important}
 # receipts, not rows — every value carries grade + source + as_of:
 curl -H "Authorization: Bearer mv_f5330299c58cbfd082ef5ca75495cad2" \
   "https://zealand-postings-excited-hotels.trycloudflare.com/v1/company/x-energy.com/holders?limit=5"</code></pre>
+<h2 id="replay">Bitemporal replay</h2>
+<p>Every row already carries its knowledge dates (<code>verified_at</code>, <code>acquired_at</code>).
+Now you can ask the past: pass <code>?as_of=YYYY-MM-DD</code> on
+<code>/v1/people</code>, <code>/v1/person/{id}</code>, <code>/v1/person/{id}/contacts</code>,
+<code>/v1/company/{name}</code>, <code>/v1/company/{name}/holders</code> or <code>/v1/judge</code>
+and the response is filtered to what the vault knew on that date — rows with no recorded
+knowledge date are excluded from past views, never guessed in. The envelope gains
+<code>as_of_view</code> plus an <code>as_of_receipt</code> naming which tables were filtered
+and which are current-state only. Routes whose data has no knowledge-date column answer
+HTTP 400 with the table list rather than pretending. Replay queries never cross-serve the
+cache. Example — the same company, three dates:</p>
+<pre><code>curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders"            # 50 holders (today)
+curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders?as_of=2026-08-01"  # 35 (Aug-24 batch invisible)
+curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders?as_of=2025-01-01"  # 0 (nothing known then)</code></pre>
+
 <h2>Principles</h2>
 <table><tbody>
 <tr><td style="width:190px"><b>Receipts, not rows</b></td><td>Every value returns with grade, source, evidence URL, verified_at, receipt_id. A response without receipts is a bug.</td></tr>
