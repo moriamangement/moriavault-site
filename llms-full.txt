@@ -29,6 +29,18 @@ as_of (date). Charged only on verified value; misses and cache hits return
 credits_charged: 0, always. List endpoints are LIMIT-capped and echo the
 enumeration cap; 404 responses carry the search denominator, never a bare miss.
 
+BITEMPORAL REPLAY (live)
+Pass ?as_of=YYYY-MM-DD (GET) or "as_of" in the POST body to ask "what did you
+know on <date>?" Supported on: /v1/company/{name} (dossier), /v1/company/{name}
+/holders, /v1/person/{id}, /v1/person/{id}/contacts, /v1/people, /v1/judge.
+Rows are filtered to their knowledge date <= as_of; rows with no recorded
+knowledge date are excluded from past views. The response gains as_of_view and
+an as_of_receipt naming which tables were filtered and which are current-state
+only. Routes without a knowledge-date column (search, screen, accredited, 13f,
+index, walk, company_page) answer HTTP 400 with the table list rather than
+pretending. Distinct from the envelope as_of field (data freshness of today's
+view). Replay queries never cross-serve the cache.
+
 ENDPOINT REFERENCE
 Base: current live edge host is published on the docs page (api.moriavault.com planned as the permanent base; a preview host rotates -
 see docs.html). All keys rate-limited to 60 req/min (429). Auth: bearer key,
