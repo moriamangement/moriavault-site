@@ -1,0 +1,3739 @@
+{
+ "aaron ratner": {
+  "name_norm": "aaron ratner",
+  "person_ids": [
+   18759262,
+   19473661,
+   23046879,
+   23121466,
+   39595581
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "nokia",
+    "title": "Account Manager - Central Region T-Mobile",
+    "seniority": "manager",
+    "period": "2012-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Ali Ghodsi": {
+  "name_norm": "ali ghodsi",
+  "person_ids": [
+   4465,
+   13128217,
+   49902524,
+   60665064,
+   88637001
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Ali Ghodsi",
+    "company": "\ud83c\udfe2 Databricks",
+    "stake": null,
+    "instrument": "Common Stock",
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": "CEO and Co-founder",
+    "seniority": "founder",
+    "period": "2016-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "amanda li": {
+  "name_norm": "amanda li",
+  "person_ids": [
+   4087097,
+   5481609,
+   5647886,
+   5829072,
+   5983739
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "harrods aviation limited",
+    "title": "Operations Controller (Permenant)",
+    "seniority": "entry",
+    "period": "2015-11-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Andrew Lambert": {
+  "name_norm": "andrew lambert",
+  "person_ids": [
+   6697071,
+   8767596,
+   16133820,
+   20661324,
+   23059382
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "HashiCorp",
+    "title": "Sales",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Andy Konwinski": {
+  "name_norm": "andy konwinski",
+  "person_ids": [
+   275628,
+   43328045
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": "Founder and Vice President",
+    "seniority": "founder",
+    "period": "2013-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Antonio Gracias": {
+  "name_norm": "antonio gracias",
+  "person_ids": [
+   8370,
+   68468694,
+   69258846,
+   69526002,
+   100735152
+  ],
+  "boards": [
+   {
+    "role": "Vivek Pattipati",
+    "company": "\ud83c\udfe2 Aalo Atomics",
+    "source": 8
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Antonio Gracias",
+    "company": "\ud83c\udfe2 SpaceX",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Alghanim Industries",
+    "title": "Workshop Supervisor",
+    "seniority": "manager",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Arthur Johnson": {
+  "name_norm": "arthur johnson",
+  "person_ids": [
+   676198,
+   4399623,
+   4978897,
+   6880842,
+   10582359
+  ],
+  "boards": [
+   {
+    "role": "Director",
+    "company": "Ikon Office Solutions",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Lockheed Martin",
+    "title": "Retired",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Barbara Cifali": {
+  "name_norm": "barbara cifali",
+  "person_ids": [
+   79615836,
+   324656342
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Stripe",
+    "title": "Partner",
+    "seniority": "partner",
+    "period": "2000-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Barbara Matthews": {
+  "name_norm": "barbara matthews",
+  "person_ids": [
+   13969,
+   8003329,
+   8761492,
+   23208955,
+   25102378
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Barbara Matthews",
+    "company": "\ud83c\udfe2 Remote",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "QBE Insurance",
+    "title": "Underwriting Team Leader",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Bavesh Patel": {
+  "name_norm": "bavesh patel",
+  "person_ids": [
+   10907801,
+   96156111,
+   187916540,
+   189451150,
+   351323122
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "n.a",
+    "title": "it specialist",
+    "seniority": null,
+    "period": null,
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Ben Horowitz": {
+  "name_norm": "ben horowitz",
+  "person_ids": [
+   291,
+   6082541,
+   27001669,
+   27760469,
+   30045240
+  ],
+  "boards": [
+   {
+    "role": "co-founder and general partner",
+    "company": "Andreessen Horowitz",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Ben Horowitz",
+    "company": "\ud83c\udfe2 Anduril",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Gainsight",
+    "title": "chief of staff",
+    "seniority": null,
+    "period": "2017-06-2017-08",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Bret Johnsen": {
+  "name_norm": "bret johnsen",
+  "person_ids": [
+   8367,
+   10934263,
+   89113574,
+   103110685,
+   106016819
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Bret Johnsen",
+    "company": "\ud83c\udfe2 SpaceX",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 SpaceX",
+    "title": "CFO",
+    "seniority": "c_suite",
+    "period": "2011-05-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Brian Lehman": {
+  "name_norm": "brian lehman",
+  "person_ids": [
+   8158319,
+   10061690,
+   10881444,
+   13609449,
+   14443199
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "EmergenceTek Group Inc.",
+    "title": "President",
+    "seniority": "vp",
+    "period": "2012-09-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Byron Deeter": {
+  "name_norm": "byron deeter",
+  "person_ids": [
+   275495,
+   38383781,
+   91467649
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Bessemer Venture Partners",
+    "title": "Partner",
+    "seniority": "partner",
+    "period": "2005-04-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Carmel Galvin": {
+  "name_norm": "carmel galvin",
+  "person_ids": [
+   16966,
+   88388353,
+   88560326,
+   88639873,
+   89007596
+  ],
+  "boards": [
+   {
+    "role": "Board Member ",
+    "company": "KAR Auction Services",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Glassdoor",
+    "title": "Chief Human Resources Officer",
+    "seniority": "c_suite",
+    "period": "2016-04-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Chee Chew": {
+  "name_norm": "chee chew",
+  "person_ids": [
+   1044103,
+   12016242,
+   25105368,
+   34002303,
+   39685934
+  ],
+  "boards": [
+   {
+    "role": "Trustee",
+    "company": "Franklin W. Olin College of Engineering",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "IBM",
+    "title": "Manager, Asia Pacific Project Management Office",
+    "seniority": "manager",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Christa Davies": {
+  "name_norm": "christa davies",
+  "person_ids": [
+   278879,
+   76904328,
+   103264596,
+   110823004,
+   114386821
+  ],
+  "boards": [
+   {
+    "role": "Trustee",
+    "company": "Museum of Science and Industry Chicago",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Quick Release (Automotive) Ltd",
+    "title": "Project Analyst",
+    "seniority": "entry",
+    "period": "2017-05-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Claire Johnson": {
+  "name_norm": "claire johnson",
+  "person_ids": [
+   4815,
+   4412943,
+   5445781,
+   6442929,
+   6533977
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Claire Johnson",
+    "company": "\ud83c\udfe2 Deel",
+    "stake": null,
+    "instrument": "Common Stock",
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Geldards LLP",
+    "title": "Partner",
+    "seniority": "partner",
+    "period": "2013-09-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Daniel Weinstein": {
+  "name_norm": "daniel weinstein",
+  "person_ids": [
+   589468,
+   6627786,
+   7585552,
+   17423620,
+   18361419
+  ],
+  "boards": [
+   {
+    "role": "director",
+    "company": "Environmental Law Institute",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Daniel Weinstein",
+    "company": "VERTAL INTERNATIONAL LIMITED",
+    "stake": null,
+    "instrument": "officer/shareholder (ICIJ)",
+    "source": 21,
+    "conf": 0.75
+   }
+  ],
+  "work": [
+   {
+    "company": "Netsuite Inc",
+    "title": "Professional Services Principal Technical Consultant at NetSuite",
+    "seniority": "entry",
+    "period": "2018-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Danika Lyon": {
+  "name_norm": "danika lyon",
+  "person_ids": [
+   82141824,
+   455096417
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "goodwyn/powell",
+    "title": "principal",
+    "seniority": null,
+    "period": "2015-01-01-2015-07",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Darryl Carbonaro": {
+  "name_norm": "darryl carbonaro",
+  "person_ids": [
+   92740851,
+   94947227,
+   109171507,
+   114087430,
+   126575089
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "No Org Bucket Account",
+    "title": "Head of Legal",
+    "seniority": "head",
+    "period": "2017-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "David Bsc": {
+  "name_norm": "david bsc",
+  "person_ids": [
+   7135612,
+   7363226,
+   8233083,
+   8529582,
+   9865831
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Safety Control Ltd (UK)",
+    "title": "Operations Manager",
+    "seniority": "manager",
+    "period": "2017-04-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "David Conte": {
+  "name_norm": "david conte",
+  "person_ids": [
+   276577,
+   8345782,
+   27555713,
+   36105227,
+   37136053
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Accenture plc",
+    "title": "Senior Executive",
+    "seniority": "senior",
+    "period": "2007-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "David Harris": {
+  "name_norm": "david harris",
+  "person_ids": [
+   4140,
+   4514332,
+   4691899,
+   4901982,
+   4905870
+  ],
+  "boards": [
+   {
+    "role": "PRESIDENT/ CHIEF COMPLIANCE OFFICER - INTERIM",
+    "company": "Source Ventures",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "David Harris",
+    "company": "\ud83c\udfe2 Crusoe",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Tesla Consultants Limited",
+    "title": "Consulting Engineer (Protection Specialist)",
+    "seniority": "entry",
+    "period": "1996-11-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Dawn Lambeth": {
+  "name_norm": "dawn lambeth",
+  "person_ids": [
+   53443632,
+   168871687,
+   438839888
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Valdosta State University",
+    "title": "assistant professor",
+    "seniority": null,
+    "period": null,
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Derek Chu": {
+  "name_norm": "derek chu",
+  "person_ids": [
+   19210,
+   14342914,
+   19978793,
+   25491925,
+   33410333
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "UBS AG",
+    "title": "Director, Process Excellence/Project Consulting & Business Intelligence",
+    "seniority": "director",
+    "period": "2017-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Deval Patrick": {
+  "name_norm": "deval patrick",
+  "person_ids": [
+   281536,
+   33606771,
+   93687997,
+   232757381,
+   473625104
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "Achieve, Inc.",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "hill & barlow",
+    "title": "partner",
+    "seniority": "[\"partner\"]",
+    "period": "1986-1994",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Dhivya Suryadevara": {
+  "name_norm": "dhivya suryadevara",
+  "person_ids": [
+   15612,
+   65530618,
+   342983198
+  ],
+  "boards": [
+   {
+    "role": "DIRECTOR & CHIEF INVESTMENT OFFICER",
+    "company": "general motors",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Dhivya Suryadevara",
+    "company": "\ud83c\udfe2 Scale AI",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "general motors",
+    "title": "Vice President, Corporate Finance",
+    "seniority": "vp",
+    "period": "2017-07-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Diane Greene": {
+  "name_norm": "diane greene",
+  "person_ids": [
+   275950,
+   6658784,
+   20034240,
+   20836420,
+   24975280
+  ],
+  "boards": [
+   {
+    "role": "Director",
+    "company": "INTUIT INC.",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Making Waves Boatel",
+    "title": "Owner",
+    "seniority": "owner",
+    "period": "2004-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "DONALD HARRISON": {
+  "name_norm": "donald harrison",
+  "person_ids": [
+   8371,
+   27553449,
+   31873334,
+   33745293,
+   36196787
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "DONALD HARRISON",
+    "company": "\ud83c\udfe2 SpaceX",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "buchanan hauling  rigging inc",
+    "title": "Accounts Receivable",
+    "seniority": "entry",
+    "period": "2010-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Donna Dubinsky": {
+  "name_norm": "donna dubinsky",
+  "person_ids": [
+   281535,
+   4655132,
+   28687474,
+   136709901,
+   163737155
+  ],
+  "boards": [
+   {
+    "role": "Corporation Fellow",
+    "company": "Yale University",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "simply orderly",
+    "title": "owner",
+    "seniority": "[\"owner\"]",
+    "period": "2012",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Elena Donio": {
+  "name_norm": "elena donio",
+  "person_ids": [
+   10337,
+   80267861,
+   97708797,
+   104951267,
+   106583286
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Elena Donio",
+    "company": "\ud83c\udfe2 Cerebras Systems",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "axiom",
+    "title": "CEO",
+    "seniority": "c_suite",
+    "period": "2016-11-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Elon Musk": {
+  "name_norm": "elon musk",
+  "person_ids": [
+   110,
+   109273699,
+   109741715,
+   110013761,
+   110848931
+  ],
+  "boards": [
+   {
+    "role": "Robyn Denholm (Chairman), Ira Ehrenpreis, Antonio Gracias, Kimbal Musk",
+    "company": "Tesla",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Elon Musk",
+    "company": "\ud83c\udfe2 Anduril",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Erebor",
+    "title": "",
+    "seniority": null,
+    "period": null,
+    "source": 27
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Erika Rottenberg": {
+  "name_norm": "erika rottenberg",
+  "person_ids": [
+   281537,
+   92255347,
+   94211794,
+   453265595
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "computer services for teachers",
+    "title": "co-founder",
+    "seniority": "[\"owner\"]",
+    "period": "1986-1989",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Erin Reilly": {
+  "name_norm": "erin reilly",
+  "person_ids": [
+   4798507,
+   8990120,
+   10073595,
+   10299164,
+   10812216
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "STARBUCKS CORP",
+    "title": "Manager Quality Assurance/Regulatory Affairs",
+    "seniority": null,
+    "period": null,
+    "source": 33
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Fiona Johnston": {
+  "name_norm": "fiona johnston",
+  "person_ids": [
+   271467,
+   15644830,
+   18033672,
+   21360929,
+   29962584
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Fiona Johnston",
+    "company": "False",
+    "stake": null,
+    "instrument": "portfolio (dm:deep_dive_results.jsonl)",
+    "source": 27,
+    "conf": 0.5
+   }
+  ],
+  "work": [
+   {
+    "company": "Hurstville Aquatic Leisure Centre",
+    "title": "Yoga Instructor",
+    "seniority": "entry",
+    "period": "2005-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "George Hu": {
+  "name_norm": "george hu",
+  "person_ids": [
+   11780,
+   11443073,
+   14525724,
+   17877571,
+   18191576
+  ],
+  "boards": [
+   {
+    "role": "Board Member ",
+    "company": "Yelp",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "George Hu",
+    "company": "\ud83c\udfe2 Fireworks AI",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Shanghai Trueland",
+    "title": "\u9ad8\u7ea7\u5546\u52a1\u7ecf\u7406",
+    "seniority": "entry",
+    "period": "2010-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Greg Brockman": {
+  "name_norm": "greg brockman",
+  "person_ids": [
+   275473,
+   12702517,
+   15349088,
+   18598229,
+   37567591
+  ],
+  "boards": [
+   {
+    "role": "Co-founder and CEO",
+    "company": "OpenAI",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "REMAX LTD.",
+    "title": "Real Estate Agent",
+    "seniority": "entry",
+    "period": "2009-02-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Gwynne Shotwell": {
+  "name_norm": "gwynne shotwell",
+  "person_ids": [
+   111,
+   8684075,
+   88695860,
+   88791476,
+   89987704
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "Aerospace Industries Association",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Gwynne Shotwell",
+    "company": "\ud83c\udfe2 Anduril",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 SpaceX",
+    "title": "President",
+    "seniority": "vp",
+    "period": "2002-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Heather Akuiyibo": {
+  "name_norm": "heather akuiyibo",
+  "person_ids": [
+   8272838,
+   475458121
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "bloomspot.com",
+    "title": "director",
+    "seniority": "[\"director\"]",
+    "period": "2010-04-2011-03",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Ion Stoica": {
+  "name_norm": "ion stoica",
+  "person_ids": [
+   206,
+   12803308,
+   33513661,
+   88526030,
+   89902810
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Ion Stoica",
+    "company": "\ud83c\udfe2 Anduril",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": null,
+    "seniority": null,
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jack Stark": {
+  "name_norm": "jack stark",
+  "person_ids": [
+   953546,
+   17406382,
+   33618010,
+   43530669,
+   44374921
+  ],
+  "boards": [
+   {
+    "role": "Trustee",
+    "company": "Claremont McKenna College",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "CONTINENTAL RESOURCES LTD",
+    "title": "Sr. VP Exploration",
+    "seniority": "vp",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jake Carey-Rand": {
+  "name_norm": "jake carey-rand",
+  "person_ids": [
+   39631942,
+   212931771
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "AKAMAI TECHNOLOGIES INC",
+    "title": "manager, emea cloud service providers",
+    "seniority": "[\"manager\"]",
+    "period": "2016-01-01",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "James O'Connor": {
+  "name_norm": "james o'connor",
+  "person_ids": [
+   35814,
+   4767349,
+   5308946,
+   5539776,
+   6136776
+  ],
+  "boards": [
+   {
+    "role": "Chairman",
+    "company": "REPUBLIC SERVICES, INC.",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "James O'Connor",
+    "company": "J.P. Morgan",
+    "stake": null,
+    "instrument": "employee",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "Veolia Ireland",
+    "title": "Electrical Technician",
+    "seniority": "entry",
+    "period": "2012-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jeff Epstein": {
+  "name_norm": "jeff epstein",
+  "person_ids": [
+   278216,
+   5785635,
+   21918096,
+   27077031,
+   31376890
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "commscope",
+    "title": "Portfolio Marketing Manager",
+    "seniority": "manager",
+    "period": "2014-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jeff Immelt": {
+  "name_norm": "jeff immelt",
+  "person_ids": [
+   155114,
+   184842048
+  ],
+  "boards": [
+   {
+    "role": "Venture Partner, New Enterprise Associates (NEA); Chairman & CEO, GE, 2001 - 2017",
+    "company": "J",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Jeff Immelt",
+    "company": "J",
+    "stake": null,
+    "instrument": "worked_at",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "new enterprise associates (nea)",
+    "title": "venture partner",
+    "seniority": "[\"partner\"]",
+    "period": "2018",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jeffrey Lawson": {
+  "name_norm": "jeffrey lawson",
+  "person_ids": [
+   6951814,
+   9991522,
+   12709655,
+   17660115,
+   26865631
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Bendix Commercial Vehicle Systems LLC",
+    "title": "Sr. Software Engineer",
+    "seniority": "senior",
+    "period": "2011-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jennifer NA": {
+  "name_norm": "jennifer na",
+  "person_ids": [
+   4931705,
+   11232903,
+   40862161,
+   45792756,
+   89041169
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Parsley Energy",
+    "title": "HR Generalist",
+    "seniority": "entry",
+    "period": "2018-02-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jigar Shah": {
+  "name_norm": "jigar shah",
+  "person_ids": [
+   13210,
+   4876776,
+   6673236,
+   6774190,
+   6864928
+  ],
+  "boards": [
+   {
+    "role": "Trustee",
+    "company": "Keystone Policy Center",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Jigar Shah",
+    "company": "\ud83c\udfe2 Nexthop AI",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "PINNACLE FOODS INCORPORATED",
+    "title": "Sr. Tax Accountant",
+    "seniority": "senior",
+    "period": "2013-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jim McGeever": {
+  "name_norm": "jim mcgeever",
+  "person_ids": [
+   23479382,
+   103005814,
+   110669224,
+   114949041,
+   116478893
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Netsuite Inc",
+    "title": "EVP NetSuite Global Business Unit",
+    "seniority": "vp",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jinnah Hosein": {
+  "name_norm": "jinnah hosein",
+  "person_ids": [
+   88448467,
+   89659662,
+   89748273,
+   90435297,
+   91765078
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 SpaceX",
+    "title": "Vice President Software Engineering",
+    "seniority": "vp",
+    "period": "2014-07-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "John Collison": {
+  "name_norm": "john collison",
+  "person_ids": [
+   17896,
+   5414390,
+   13025346,
+   21252391,
+   29169310
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "John Collison",
+    "company": "BLUEWATER (MALTA) LIMITED",
+    "stake": null,
+    "instrument": "officer/shareholder (ICIJ)",
+    "source": 21,
+    "conf": 0.75
+   }
+  ],
+  "work": [
+   {
+    "company": "Meddlers",
+    "title": "VP Sales",
+    "seniority": "vp",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Jonathan Chadwick": {
+  "name_norm": "jonathan chadwick",
+  "person_ids": [
+   18883,
+   4088399,
+   5165928,
+   6279196,
+   10533344
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "F5 Networks, Inc.",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "CBS Interactive Inc.",
+    "title": "Sub Editor",
+    "seniority": "entry",
+    "period": "2015-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Judy Bornstein": {
+  "name_norm": "judy bornstein",
+  "person_ids": [
+   78216441,
+   220226773,
+   447420597
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "generate capital",
+    "title": "Chief Financial Officer",
+    "seniority": "c_suite",
+    "period": "2017-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Julie Drake": {
+  "name_norm": "julie drake",
+  "person_ids": [
+   6639524,
+   10537267,
+   12052315,
+   12798201,
+   16061103
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Steele Canyon High School",
+    "title": "Head Gymnastics Coach",
+    "seniority": "head",
+    "period": "2014-12-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Julie Poutre": {
+  "name_norm": "julie poutre",
+  "person_ids": [
+   17426021,
+   18937021,
+   466235209
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "nek broadcastings",
+    "title": "sales",
+    "seniority": null,
+    "period": "1989-05-1996-08",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Karyn Smith": {
+  "name_norm": "karyn smith",
+  "person_ids": [
+   6709057,
+   6866344,
+   7111491,
+   13020424,
+   19248817
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "POWELL LTD",
+    "title": "Office Admin",
+    "seniority": "entry",
+    "period": "2013-11-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Katelyn Miller": {
+  "name_norm": "katelyn miller",
+  "person_ids": [
+   5220052,
+   5571030,
+   6625984,
+   8363666,
+   8741805
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "New Relic",
+    "title": "Enterprise Sales Representative",
+    "seniority": "entry",
+    "period": "2018-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Katy Searcy": {
+  "name_norm": "katy searcy",
+  "person_ids": [
+   55263413,
+   311719775,
+   345959870
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "pet center marginal e petz - o seu pet center de estima\u00e7\u00e3o",
+    "title": "veterinary technician",
+    "seniority": null,
+    "period": null,
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Kelli Ryan": {
+  "name_norm": "kelli ryan",
+  "person_ids": [
+   8659744,
+   11391636,
+   13528609,
+   14873594,
+   28515124
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Twilio",
+    "title": "HR Business Partner (R&D)",
+    "seniority": "partner",
+    "period": "2016-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Kenneth Fox": {
+  "name_norm": "kenneth fox",
+  "person_ids": [
+   277347,
+   4477324,
+   8528368,
+   19773013,
+   26675692
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Philips",
+    "title": "Vendor Relations Manager",
+    "seniority": "manager",
+    "period": "2011-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Khozema Shipchandler": {
+  "name_norm": "khozema shipchandler",
+  "person_ids": [
+   278215,
+   120729829,
+   121496634,
+   124303749,
+   126602570
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "GENERAL ELECTRIC CO",
+    "title": "CFO",
+    "seniority": "C-Suite",
+    "period": null,
+    "source": 30
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Kimbal Musk": {
+  "name_norm": "kimbal musk",
+  "person_ids": [
+   276054,
+   43509883,
+   96923114,
+   109711429,
+   113727028
+  ],
+  "boards": [
+   {
+    "role": "Board Member",
+    "company": "Tesla",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Kimbal Musk",
+    "company": "Tesla",
+    "stake": null,
+    "instrument": "ownership",
+    "source": 30,
+    "conf": 0.85
+   }
+  ],
+  "work": [
+   {
+    "company": "Big Green",
+    "title": "Co-Founder",
+    "seniority": "founder",
+    "period": "2004-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Kristin Richmond": {
+  "name_norm": "kristin richmond",
+  "person_ids": [
+   993482,
+   5824152,
+   7344027,
+   17059352,
+   23496600
+  ],
+  "boards": [
+   {
+    "role": "member",
+    "company": "White House Council for Community Solutions",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Elgin Community College",
+    "title": "Director of HR Information Systems",
+    "seniority": "director",
+    "period": "2014-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Kristine Janhunen": {
+  "name_norm": "kristine janhunen",
+  "person_ids": [
+   92667053,
+   169197299
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "larcen consulting group",
+    "title": "chief operations officer",
+    "seniority": "[\"cxo\"]",
+    "period": "2013-11-01",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Lawrence Williams": {
+  "name_norm": "lawrence williams",
+  "person_ids": [
+   562058,
+   6495905,
+   9887211,
+   10052841,
+   10880719
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Lawrence Williams",
+    "company": "L.P.W. REALTY LLC",
+    "stake": null,
+    "instrument": "officer/shareholder (ICIJ)",
+    "source": 21,
+    "conf": 0.75
+   }
+  ],
+  "work": [
+   {
+    "company": "FINANCIAL FREEDOM INC",
+    "title": "Lead Document Specialist",
+    "seniority": "manager",
+    "period": "2006-12-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Luciana Lixandru": {
+  "name_norm": "luciana lixandru",
+  "person_ids": [
+   276375,
+   38524375,
+   325220276
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Miro",
+    "title": "board member",
+    "seniority": "[\"partner\"]",
+    "period": "2018-09",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Luke Nosek": {
+  "name_norm": "luke nosek",
+  "person_ids": [
+   275486,
+   94027145,
+   95345875,
+   95508821,
+   98858089
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Luke Nosek",
+    "company": "GigaFund",
+    "stake": null,
+    "instrument": "Cofounder",
+    "source": 30,
+    "conf": 0.85
+   }
+  ],
+  "work": [
+   {
+    "company": "Founders Fund",
+    "title": "Partner",
+    "seniority": "partner",
+    "period": "2006-04-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Lynn Jurich": {
+  "name_norm": "lynn jurich",
+  "person_ids": [
+   987165,
+   58394667,
+   98219686,
+   108485351,
+   110569577
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Sunrun Inc.",
+    "title": "CEO",
+    "seniority": "c_suite",
+    "period": "2007-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Marc Boroditsky": {
+  "name_norm": "marc boroditsky",
+  "person_ids": [
+   1117763,
+   23388946,
+   470161525
+  ],
+  "boards": [
+   {
+    "role": "Director",
+    "company": "OneSpan Inc.",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "whiptail part of cisco",
+    "title": "advisor",
+    "seniority": null,
+    "period": "2010-07-2013-10",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Marc Lobree": {
+  "name_norm": "marc lobree",
+  "person_ids": [
+   8402500
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": "Partner Engineering, Solutions Architect",
+    "seniority": "partner",
+    "period": "2017-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Marissa Kerum": {
+  "name_norm": "marissa kerum",
+  "person_ids": [
+   8090623,
+   193993176
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "flavor group, llc",
+    "title": "events coordinator intern",
+    "seniority": "[\"training\"]",
+    "period": "2013-08",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Mark Carney": {
+  "name_norm": "mark carney",
+  "person_ids": [
+   280351,
+   3985410,
+   8773468,
+   9690080,
+   16564159
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "Bank for International Settlements",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "AMGEN INC",
+    "title": "Senior Project Manager (Packaging)",
+    "seniority": "manager",
+    "period": "2016-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Marty Reaume": {
+  "name_norm": "marty reaume",
+  "person_ids": [
+   23535781,
+   103587037,
+   106823664,
+   119318291,
+   332939203
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Twilio",
+    "title": "Chief People Officer",
+    "seniority": "c_suite",
+    "period": "2017-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Matan Friedman": {
+  "name_norm": "matan friedman",
+  "person_ids": [
+   13707838,
+   86375427,
+   140087616
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "mckinsey & company",
+    "title": "business analyst",
+    "seniority": null,
+    "period": "2004-09",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Matei Zaharia": {
+  "name_norm": "matei zaharia",
+  "person_ids": [
+   275681,
+   88394915,
+   88568980,
+   88598352,
+   90154505
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": "CTO",
+    "seniority": "c_suite",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Matt Huang": {
+  "name_norm": "matt huang",
+  "person_ids": [
+   5254,
+   7807674,
+   40205196,
+   41253707,
+   43293232
+  ],
+  "boards": [
+   {
+    "role": "Co-Founder and Managing Partner at Paradigm",
+    "company": "S",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Matt Huang",
+    "company": "\ud83c\udfe2 Kalshi",
+    "stake": null,
+    "instrument": "Common Stock",
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "HotSpots",
+    "title": "founder and chief executive officer",
+    "seniority": "[\"owner\", \"cxo\"]",
+    "period": "2010-04-2012-04",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Matt Lugar": {
+  "name_norm": "matt lugar",
+  "person_ids": [
+   48280425,
+   69077548,
+   79988034,
+   92305102,
+   98375091
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "gruss  co",
+    "title": "Head of Us Business Development",
+    "seniority": "head",
+    "period": "2007-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Michael Moritz": {
+  "name_norm": "michael moritz",
+  "person_ids": [
+   2170,
+   8089416,
+   21570480,
+   23237356,
+   26623580
+  ],
+  "boards": [
+   {
+    "role": "Managing Partner",
+    "company": "Sequoia Capital",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Michael Moritz",
+    "company": "\ud83c\udfe2 Anthropic",
+    "stake": null,
+    "instrument": "Series G Preferred",
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "Sequoia Capital",
+    "title": "Manager, Online Partnerships Group, Sales Strategy and Analysis",
+    "seniority": null,
+    "period": null,
+    "source": 33
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Nam Nguyen": {
+  "name_norm": "nam nguyen",
+  "person_ids": [
+   144322,
+   4630794,
+   5083430,
+   5642616,
+   5701360
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Nam Nguyen",
+    "company": "Morgan Stanley",
+    "stake": null,
+    "instrument": "employee",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "University of Mannheim",
+    "title": "Student",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "nandi chhabra": {
+  "name_norm": "nandi chhabra",
+  "person_ids": [
+   396627438
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "sighten, inc.",
+    "title": "consultant, strategy and operations",
+    "seniority": null,
+    "period": "2015-10-2015-12",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Paris Georgallis": {
+  "name_norm": "paris georgallis",
+  "person_ids": [
+   33421248,
+   100285447,
+   102566141,
+   107896969,
+   123062962
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Databricks",
+    "title": "Vice President Global Services and Education",
+    "seniority": "vp",
+    "period": "2017-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Patricia Walsh": {
+  "name_norm": "patricia walsh",
+  "person_ids": [
+   708299,
+   7696224,
+   7966955,
+   8419126,
+   8717833
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Squire Patton Boggs",
+    "title": "Global Chief HR Officer",
+    "seniority": "c_suite",
+    "period": "2011-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Patrick Collison": {
+  "name_norm": "patrick collison",
+  "person_ids": [
+   8530,
+   11226540,
+   38635168,
+   88467430,
+   88565711
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "Long Now Foundation",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Patrick Collison",
+    "company": "\ud83c\udfe2 Stripe",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 Stripe",
+    "title": "Content Strategist",
+    "seniority": "entry",
+    "period": "2010-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Patrick Malatack": {
+  "name_norm": "patrick malatack",
+  "person_ids": [
+   8733518,
+   489057194
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "twilio inc.",
+    "title": "vice president of product",
+    "seniority": "[\"vp\"]",
+    "period": "2011-06-2016-08",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Paul Whitney": {
+  "name_norm": "paul whitney",
+  "person_ids": [
+   32632876,
+   34256845,
+   41310979,
+   42618162,
+   43106859
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "ART as 1\u00ae / ARTas1, LLC",
+    "title": "VP",
+    "seniority": "vp",
+    "period": "2004-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Peter Sonsini": {
+  "name_norm": "peter sonsini",
+  "person_ids": [
+   4682,
+   92938527
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Peter Sonsini",
+    "company": "\ud83c\udfe2 Databricks",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "New Enterprise Associates",
+    "title": "General Partner",
+    "seniority": "partner",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Pritham Krishnan": {
+  "name_norm": "pritham krishnan",
+  "person_ids": [
+   23233668,
+   88454375,
+   88829297,
+   89917732,
+   89955484
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Persado",
+    "title": "VP, Demand Generation",
+    "seniority": "vp",
+    "period": "2016-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Raj Atluru": {
+  "name_norm": "raj atluru",
+  "person_ids": [
+   4356,
+   109924314,
+   113377252,
+   124409174,
+   351602489
+  ],
+  "boards": [
+   {
+    "role": "board",
+    "company": "Activate Capital Partners",
+    "source": 3
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Raj Atluru",
+    "company": "\ud83c\udfe2 Crusoe",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "\ud83c\udfe2 ElevenLabs",
+    "title": "",
+    "seniority": null,
+    "period": null,
+    "source": 27
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Randy Knaflic": {
+  "name_norm": "randy knaflic",
+  "person_ids": [
+   88398164,
+   88411958,
+   88701833,
+   89167710,
+   89602920
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "teleborder inc",
+    "title": "Advisor",
+    "seniority": "entry",
+    "period": "2014-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Richard Dalzell": {
+  "name_norm": "richard dalzell",
+  "person_ids": [
+   918718,
+   77192133,
+   79399381,
+   80108306,
+   179035598
+  ],
+  "boards": [
+   {
+    "role": "Director",
+    "company": "AOL",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "kmart australia limited",
+    "title": "manager merchandise planning",
+    "seniority": "[\"manager\"]",
+    "period": "1970",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Richard Kauffman": {
+  "name_norm": "richard kauffman",
+  "person_ids": [
+   915443,
+   8009471,
+   13243240,
+   14471570,
+   19150957
+  ],
+  "boards": [
+   {
+    "role": "Trustee",
+    "company": "Brookings Institute",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Richard Kauffman",
+    "company": "Phillips 66",
+    "stake": null,
+    "instrument": "Investor",
+    "source": 30,
+    "conf": 0.85
+   }
+  ],
+  "work": [
+   {
+    "company": "Jefferson County Public Schools",
+    "title": "substitute teacher",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Rick Dalzell": {
+  "name_norm": "rick dalzell",
+  "person_ids": [
+   204213079,
+   218024630,
+   399858988,
+   476115831
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "voyager rv resort",
+    "title": "pool room supervisor",
+    "seniority": "[\"manager\"]",
+    "period": null,
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Rob Peckham": {
+  "name_norm": "rob peckham",
+  "person_ids": [
+   6206085,
+   53003990,
+   95773508,
+   218163796,
+   295879436
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "longboard enterprises",
+    "title": "investment partner",
+    "seniority": "[\"partner\"]",
+    "period": "2014-12-01",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Robert McIntosh": {
+  "name_norm": "robert mcintosh",
+  "person_ids": [
+   48892,
+   8309804,
+   9043757,
+   12323305,
+   12622101
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Robert McIntosh",
+    "company": "services",
+    "stake": null,
+    "instrument": "employee",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "Cox Automotive",
+    "title": "Director Human Resources",
+    "seniority": "director",
+    "period": "2014-08-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Robert Peckham": {
+  "name_norm": "robert peckham",
+  "person_ids": [
+   123740,
+   16171510,
+   27550518,
+   35550041,
+   37879526
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Robert Peckham",
+    "company": "wells fargo",
+    "stake": null,
+    "instrument": "employee",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "Technology Channels Services",
+    "title": "CEO",
+    "seniority": "c_suite",
+    "period": "2009-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Ross Israel": {
+  "name_norm": "ross israel",
+  "person_ids": [
+   26121614,
+   50577922,
+   427300996,
+   472885644
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "duet group",
+    "title": "chief operating officer",
+    "seniority": "[\"cxo\"]",
+    "period": "2003-2005",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Roy Ng": {
+  "name_norm": "roy ng",
+  "person_ids": [
+   280683,
+   7949542,
+   9354624,
+   20071740,
+   21261663
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Standard Chartered Bank",
+    "title": "Product Owner",
+    "seniority": "owner",
+    "period": "2016-06-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "sajid khan": {
+  "name_norm": "sajid khan",
+  "person_ids": [
+   788060,
+   4147614,
+   4345631,
+   4925238,
+   5439637
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Cab Digital Media",
+    "title": "CTO",
+    "seniority": "c_suite",
+    "period": "2017-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Sara Varni": {
+  "name_norm": "sara varni",
+  "person_ids": [
+   33493205,
+   89499379,
+   91080312,
+   96515433,
+   111628909
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Twilio",
+    "title": "CMO",
+    "seniority": "c_suite",
+    "period": "2018-01-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "sarah lovell": {
+  "name_norm": "sarah lovell",
+  "person_ids": [
+   4405802,
+   8539912,
+   13490911,
+   26971998,
+   33212816
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Episcopal Church of the Transfiguration",
+    "title": "Preschool Children's Formation Teacher",
+    "seniority": "entry",
+    "period": "2008-03-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Scott Jacobs": {
+  "name_norm": "scott jacobs",
+  "person_ids": [
+   79301,
+   4399527,
+   5898818,
+   6177444,
+   8967790
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Scott Jacobs",
+    "company": "J.P. Morgan",
+    "stake": null,
+    "instrument": "employee",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "Everest University Online",
+    "title": "Full Time Faculty",
+    "seniority": "entry",
+    "period": "2013-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Scott Shenker": {
+  "name_norm": "scott shenker",
+  "person_ids": [
+   277623,
+   30877672,
+   47589662,
+   164221049,
+   179596899
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "jacksonville sheriff office",
+    "title": "giti rescue mission",
+    "seniority": "entry",
+    "period": "1997-05-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "stephen radomski": {
+  "name_norm": "stephen radomski",
+  "person_ids": [
+   68441263,
+   341904234,
+   446436291
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "incline insurance group",
+    "title": "chief technology officer",
+    "seniority": "[\"cxo\"]",
+    "period": "2020-02",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Steve Jurvetson": {
+  "name_norm": "steve jurvetson",
+  "person_ids": [
+   112,
+   18435634,
+   92797029,
+   94141481,
+   94860156
+  ],
+  "boards": [
+   {
+    "role": "Managing Partner",
+    "company": "TIME Ventures",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Steve Jurvetson",
+    "company": "\ud83c\udfe2 Anduril",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "SPACE EXPLORATION TECHNOLOGIES CORP",
+    "title": "Senior Vice President of Human Resources",
+    "seniority": null,
+    "period": null,
+    "source": 33
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Susan Gonzalez": {
+  "name_norm": "susan gonzalez",
+  "person_ids": [
+   6382,
+   11167260,
+   15161979,
+   15947806,
+   17309092
+  ],
+  "boards": [
+   {
+    "role": "board member",
+    "company": "Mayor Brown's Fund to Advance Buffalo",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Susan Gonzalez",
+    "company": "\ud83c\udfe2 Polymarket",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "nsg delivery services llc",
+    "title": "Owner",
+    "seniority": "owner",
+    "period": "2005-11-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Tess Singha": {
+  "name_norm": "tess singha",
+  "person_ids": [
+   8667640,
+   95889749,
+   357503587
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "robinhood",
+    "title": "head of human resources",
+    "seniority": "[\"manager\"]",
+    "period": "2020-09",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Thomas Martinez": {
+  "name_norm": "thomas martinez",
+  "person_ids": [
+   6510,
+   4474224,
+   5346482,
+   6068793,
+   7231128
+  ],
+  "boards": [],
+  "ownership": [
+   {
+    "holder": "Thomas Martinez",
+    "company": "\ud83c\udfe2 Polymarket",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "STRYKER CORP",
+    "title": "Staff Engineer",
+    "seniority": "entry",
+    "period": "2015-07-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Thorsten Schaeff": {
+  "name_norm": "thorsten schaeff",
+  "person_ids": [
+   277380,
+   37813383,
+   206242380,
+   206338370
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "kulturfenster heidelberg",
+    "title": "sound and light engineer",
+    "seniority": null,
+    "period": "2009-03",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Tim Hughes": {
+  "name_norm": "tim hughes",
+  "person_ids": [
+   6061978,
+   6314651,
+   6516323,
+   7987925,
+   8078907
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Fisikal",
+    "title": "Digital Project Manager",
+    "seniority": "manager",
+    "period": "2014-10-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Timothy Hughes": {
+  "name_norm": "timothy hughes",
+  "person_ids": [
+   8368,
+   4013203,
+   4828946,
+   5707331,
+   6708829
+  ],
+  "boards": [
+   {
+    "role": "Member, Board of Directors",
+    "company": "Little League Baseball Inc",
+    "source": 30
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Timothy Hughes",
+    "company": "\ud83c\udfe2 SpaceX",
+    "stake": null,
+    "instrument": null,
+    "source": 1,
+    "conf": 70.0
+   }
+  ],
+  "work": [
+   {
+    "company": "CHA INC.",
+    "title": "Executive Manager of Social Media and E-Marketing",
+    "seniority": null,
+    "period": null,
+    "source": 33
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Tram Phi": {
+  "name_norm": "tram phi",
+  "person_ids": [
+   276578,
+   27570470,
+   102537641,
+   104644187,
+   106874521
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "Imperva",
+    "title": "Senior Vice President, General Counsel and Secretary",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Vijay Gill": {
+  "name_norm": "vijay gill",
+  "person_ids": [
+   4724343,
+   32752183,
+   33419636,
+   35535838,
+   47625106
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "manav rachna dental college",
+    "title": "Assistant Professor",
+    "seniority": "entry",
+    "period": null,
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "Wayne Marino": {
+  "name_norm": "wayne marino",
+  "person_ids": [
+   18535,
+   48538605,
+   66128758,
+   72121637,
+   84141638
+  ],
+  "boards": [
+   {
+    "role": "Chief Financial Officer at Stripes CFA, CPA",
+    "company": "S",
+    "source": 2
+   }
+  ],
+  "ownership": [
+   {
+    "holder": "Wayne Marino",
+    "company": "S",
+    "stake": null,
+    "instrument": "worked_at",
+    "source": 2,
+    "conf": 0.6
+   }
+  ],
+  "work": [
+   {
+    "company": "Aventura Technologies , Inc.",
+    "title": "--",
+    "seniority": "entry",
+    "period": "2006-05-01",
+    "source": 31
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 1,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "William Gaybrick": {
+  "name_norm": "william gaybrick",
+  "person_ids": [
+   68457575,
+   255246731
+  ],
+  "boards": [],
+  "ownership": [],
+  "work": [
+   {
+    "company": "MileWise",
+    "title": "software engineer",
+    "seniority": null,
+    "period": "2010-08",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 0,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ },
+ "William Sonneborn": {
+  "name_norm": "william sonneborn",
+  "person_ids": [
+   1123369,
+   42550407,
+   501555642
+  ],
+  "boards": [
+   {
+    "role": "Board Member",
+    "company": "EIG CORP.",
+    "source": 30
+   }
+  ],
+  "ownership": [],
+  "work": [
+   {
+    "company": "kolhberg kravis roberts & co",
+    "title": "member of management committee and chief executive officer of kkr asset management",
+    "seniority": "[\"cxo\"]",
+    "period": "2008-08-2013-10",
+    "source": 47
+   }
+  ],
+  "homes": [],
+  "coverage": {
+   "boards": 1,
+   "ownership": 0,
+   "work": 1,
+   "homes": 0
+  }
+ }
+}
