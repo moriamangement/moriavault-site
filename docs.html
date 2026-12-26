@@ -268,9 +268,9 @@ knowledge date are excluded from past views, never guessed in. The envelope gain
 and which are current-state only. Routes whose data has no knowledge-date column answer
 HTTP 400 with the table list rather than pretending. Replay queries never cross-serve the
 cache. Example — the same company, three dates:</p>
-<pre><code>curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders"            # 50 holders (today)
-curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders?as_of=2026-08-01"  # 35 (Aug-24 batch invisible)
-curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://EDGE/v1/company/appfolio%20inc/holders?as_of=2025-01-01"  # 0 (nothing known then)</code></pre>
+<pre><code>curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://zealand-postings-excited-hotels.trycloudflare.com/v1/company/appfolio%20inc/holders"            # 50 holders (today)
+curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://zealand-postings-excited-hotels.trycloudflare.com/v1/company/appfolio%20inc/holders?as_of=2026-08-01"  # 35 (Aug-24 batch invisible)
+curl -H "Authorization: Bearer mv_demo_69b602b1c5078c6f"   "https://zealand-postings-excited-hotels.trycloudflare.com/v1/company/appfolio%20inc/holders?as_of=2025-01-01"  # 0 (nothing known then)</code></pre>
 
 <h2>Principles</h2>
 <table><tbody>
