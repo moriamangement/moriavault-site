@@ -49,7 +49,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <p>Add a column in your Claytable → choose the <b>HTTP API</b> integration → configure as follows. Map the input columns on the left to your table's columns in Clay's request-body template (Clay substitutes row values into the JSON).</p>
 <table><tr><th>Clay setting</th><th>Value</th></tr>
 <tr><td>Method</td><td><code>POST</code></td></tr>
-<tr><td>URL</td><td><code>https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q={{Name}}</code> (current live edge — see docs page)</td></tr>
+<tr><td>URL</td><td><code>https://leokja-ip-90-201-48-201.tunnelmole.net/v1/people?q={{Name}}</code> (current live edge — see docs page)</td></tr>
 <tr><td>Header 1</td><td><code>Authorization: Bearer &lt;mv_key&gt;</code></td></tr>
 <tr><td>Header 2</td><td><code>Content-Type: application/json</code></td></tr>
 <tr><td>Request URL</td><td>Template below — one <code>GET /v1/people?q={{Name}}</code> per Clay row (the column's native mode: one request per row)</td></tr>
@@ -57,14 +57,14 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <tr><td>Test</td><td>Save &amp; Run (10 Rows) first — Clay's documented dry-run ritual; a 10-row test costs ≤ $5.00 at $0.50/row, and misses return <code>credits_charged: 0</code></td></tr></table>
 
 <h3>Request template (Clay HTTP API column, GET)</h3>
-<pre>https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q={{Name}}
+<pre>https://leokja-ip-90-201-48-201.tunnelmole.net/v1/people?q={{Name}}
 
 Headers:
   Authorization: Bearer ***</pre>
 <p>One call per row — Clay's column fills <code>{{Name}}</code> from your table (URL-encode is automatic). The vault answers from every indexed rail: registry, public records, professional profiles, SEC IAPD, FAA registry, accredited universe. For email-anchored rows use <code>/v1/search?q={{Email}}</code> instead.</p>
 
 <h3>Response — real shape (verified against the live route)</h3>
-<pre>GET https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q=jane%20founder
+<pre>GET https://leokja-ip-90-201-48-201.tunnelmole.net/v1/people?q=jane%20founder
 Authorization: Bearer ***
 
 200 OK

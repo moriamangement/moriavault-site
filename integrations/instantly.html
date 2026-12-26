@@ -55,7 +55,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--border);fon
 <h3>1 · Export the leads you're about to send</h3>
 <p>From the Instantly campaign/lead list (CSV export in-app, or the Leads endpoints of API v2 — 273 paths, bearer-key auth, per our teardown, Dec 2026). You need one identity anchor per row: email, or name + company domain, or a LinkedIn URL.</p>
 <h3>2 · Enrich through the vault — one GET per lead</h3>
-<pre>curl "https://3mhmff-ip-90-201-48-201.tunnelmole.net/v1/people?q=sam%20owner" \
+<pre>curl "https://leokja-ip-90-201-48-201.tunnelmole.net/v1/people?q=sam%20owner" \
   -H "Authorization: Bearer $MORIA_KEY"
 
 # per person: rail-by-rail match verdict + for each returned value
