@@ -124,8 +124,8 @@
   },
   "/person/{id}": {
    "get": {
-    "summary": "Person dossier: roles, boards, ownership stakes, homes, contacts, voter, kinship, sanctions",
-    "description": "Employment (interval-bracketed, UNDATED stated), board seats, ownership stakes (cap-table layer, per-stake receipts), homes (deed/property records: sale price/date, assessed value, county, match_confidence), graded contacts, voter roll + address history, kinship, sanctions/PEP screen state. LittleSis-style dossier: company -> board/investors -> this profile.",
+    "summary": "Person dossier: roles, boards, ownership stakes, homes, residence history, contacts, voter, kinship, sanctions",
+    "description": "Employment (interval-bracketed, UNDATED stated), board seats (role, confidence, source receipt), ownership stakes (cap-table layer, per-stake receipts), homes (deed/property records: sale price/date, assessed value, county, match_confidence), residence history (person x address intervals from voter rolls + registry spine, 2.4M people: seen_from/seen_to spans, tier, receipts), graded contacts, voter roll + address history, kinship, sanctions/PEP screen state. LittleSis-style dossier: company -> board/investors -> this profile.",
     "parameters": [
      {
       "name": "id",
@@ -402,8 +402,8 @@
   },
   "/company-page/{key}": {
    "get": {
-    "summary": "Full company map: funding rounds + institutional holders + people",
-    "description": "Crunchbase-grade company page built from SEC Form D round history ($ by date), 13F institutional holders, C-suite/VP people with LinkedIn, NAMED individual investors who signed the rounds (Form D subscribers; emails included only when domain-verified), and CRD-registered placement agents. 3,310 companies mapped. $2.00, grade B.",
+    "summary": "Full company map: funding rounds + institutional holders + board seats + people",
+    "description": "Crunchbase-grade company page built from SEC Form D round history ($ by date), 13F institutional holders, board members from the 6.0M-edge board-seat graph (role, confidence, per-seat receipt; confidence 0.8 = hard evidence, 0.5 = candidate), C-suite/VP people with LinkedIn, NAMED individual investors who signed the rounds (Form D subscribers; emails included only when domain-verified), and CRD-registered placement agents. 4,891 companies mapped. $2.00, grade B.",
     "parameters": [
      {
       "name": "key",

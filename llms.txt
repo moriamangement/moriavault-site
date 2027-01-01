@@ -11,7 +11,7 @@
 - Free: 10 authenticated probes/month; unlimited public demo probes
 - $0.15 per verified contact returned
 - $2.00 per company dossier
-- $2.00 per company-page pull (rounds + 13F holders + people + named investors + placement agents)
+- $2.00 per company-page pull (rounds + 13F holders + board members + people + named investors + placement agents)
 - $0.10 per source-page dork result
 - Bulk/licensing: volume per-pull rates, never per-seat
 

@@ -60,7 +60,10 @@ GET /v1/company/{name}/holders                         $0.15 / verified pull
 
 GET /v1/person/{id}                                    $0.50 / verified pull
   Person dossier: employment history (interval-bracketed, UNDATED stated),
-  board seats, co-seats, graded contacts, voter registration (cohort-verified
+  board seats (role, confidence, source receipt; 6.0M-edge board graph),
+  co-seats, ownership stakes, homes (deed records), residence history
+  (person x address intervals, 2.4M people, seen-from/seen-to spans),
+  graded contacts, voter registration (cohort-verified
   or national name-matched), family/kinship edges, sanctions/PEP screen state.
   Params: id (path, required). 200: graded person record, receipt per field.
 
@@ -101,7 +104,9 @@ GET /v1/13f/{company}                                  $0.15 / verified pull
 GET /v1/company-page/{key}                             $2.00 / verified pull
   Full company map in one pull (Crunchbase-grade page from filed bytes):
   complete Form D round history ($ by date), 13F institutional holders,
-  C-suite/VP people with LinkedIn, named individual investors who signed the
+  board members from the 6.0M-edge board-seat graph (role, confidence,
+  per-seat receipt), C-suite/VP people with LinkedIn, named individual
+  investors who signed the
   rounds (Form D subscribers; emails included only when domain-verified), and
   CRD-registered placement agents who sold the deals. 4,891 companies
   mapped. Params: key (path, required). 200: funding + holders + people +
@@ -149,8 +154,8 @@ billed exactly like a REST client. Tool -> REST route -> price per pull:
   company_dossier         $2.00    full ownership picture for one company
   company_holders         $0.15    ranked holders with shares/pct/as-of
   sec_13f_holders         $0.15    13F institutional holders for a company
-  company_page            $2.00    rounds + holders + people + named
-                                   investors + placement agents in one pull
+  company_page            $2.00    rounds + holders + board members + people
+                                   + named investors + placement agents
   private_capital_index   $5.00    bulk $50M+ Form D leaderboard (5,216)
   accredited_search       $1.00    named accredited investors (732,171)
   person_intel            $0.50    dossier for a person id
